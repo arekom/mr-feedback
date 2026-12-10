@@ -9,10 +9,10 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 ## 0. Where things live
 
-- **Repo key:** run `git remote get-url origin` and turn it into `<host>/<path>` with no scheme, no login part and no `.git`. For example, the repo `acme/shop/web` on the host `git.example.com` has the key `git.example.com/acme/shop/web`, whether the remote uses HTTPS or SSH. If there is no remote, ask the user for a key.
-- **Memory dir:** `${user_config.memory_dir}`. If that is empty or a placeholder, use `~/.claude/review-memory`.
+- **Repo key:** run `git remote get-url origin` and turn it into `<host>/<path>` with no scheme, no login part, no port and no `.git`, and the host in lowercase. For example, the repo `acme/shop/web` on the host `git.example.com` has the key `git.example.com/acme/shop/web`, whether the remote uses HTTPS or SSH. If there is no remote, ask the user for a key.
+- **Memory dir:** `${user_config.memory_dir}`. If that is empty or a placeholder, use `~/.claude/review-memory`. If you find no rules, history or voice there at all, say in one line which folder you looked in and that **Rules folder** in the plugin's settings (`/config`) changes it, so someone whose files are elsewhere notices.
 - **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `git.example.com/acme/rules.md` applies to the whole team and `git.example.com/acme/shop/web/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
-- **History:** `<memory dir>/<repo key>/history.md`, with one line per review round.
+- **History:** `<memory dir>/<repo key>/history.md`, with one line per PR/MR. The line also lists the comments already counted, so a second run doesn't count them again.
 - **Voice:** `<memory dir>/voice.md` says how the user writes replies. An optional `voice.md` at any level of the key's path overrides it there, for teams they write to differently.
 - **Only open files on this repo key's path, plus the top-level `voice.md`.** Build each path from the key and open it with the file-reading tool, not a shell loop, which would ask the user for permission; a missing file means there are no rules at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
 - Rules, history and voice are never written into the repo you're working in or into this plugin. They are client data and stay on this machine.
@@ -33,8 +33,8 @@ Skip bot comments (CI, Sonar and the like) unless the user asks for them.
 
 The user may run this on a PR they have partly or fully dealt with. Before drafting anything, sort the comments:
 
-- **Answered:** the user has replied and nobody has come back since. Don't draft another reply.
-- **Needs a reply:** there's no reply from the user, or a reviewer wrote again after it. Answer the latest message, not the first one.
+- **Answered:** the user has replied and nobody has come back since, or a reviewer only closed the thread ("Thanks!", "Fine by me."). Don't draft another reply.
+- **Needs a reply:** there's no reply from the user, or a reviewer came back with a question, a request or an objection. Answer the latest message, not the first one.
 - **Resolved with no reply:** treat it as handled.
 
 Then check each handled comment against the code as it is now (the diff, the commits since the comment and the working tree), because a reply isn't proof of a fix. If the user said they would change something and it isn't there, say so and offer the fix. Don't redo work that is already done, and don't touch code the user declined to change.
@@ -45,9 +45,9 @@ If you can't see who replied or what was resolved, as with pasted text or a scre
 
 - Propose rules from the comments as usual. A comment the user declined makes no new rule, and counts as `ignored` on a rule it matches.
 - If there's no voice yet, the user's replies in these threads are the best samples there are. If there is one, only suggest a change when they clearly show a new habit.
-- Once the user has approved or declined the changes, add the `history.md` line. There is nothing to commit unless they ask.
+- There is nothing to commit unless they ask.
 
-**If this PR is already in `history.md`,** it has been counted. Only learn from comments that are new since then, don't raise `seen` or `ignored` again for the old ones, and update the existing line instead of adding a second one. If nothing is new, say so and stop.
+**If this PR is already in `history.md`,** the comments in its `counted` list have been counted. Don't raise `seen` or `ignored` again for those and don't propose rules from them again; learn only from the others. If the line has no `counted` list, or you can't match a comment to it, ask the user which comments are new instead of guessing. Everything else still applies when no comment is new: draft any reply that's still missing, report promised fixes that aren't in the code, and propose a voice if there isn't one. If none of that turns anything up, say so and stop.
 
 ## 2. Respond
 
@@ -117,7 +117,13 @@ For each comment:
 
 Merge comments that come down to the same rule. Suggest `status: approved` when a rule has come from 2 or more reviewers, or from 2 or more PRs. Otherwise leave it `proposed`, since one reviewer's taste is not yet a team convention.
 
-**Show the rule changes and wait for the user's OK before writing them.** Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
+**Show the rule changes and wait for the user's OK before writing them.** Ask for it with a direct question at the end, such as "Save R-004 as proposed?". Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
+
+**Log the PR in the same step,** as soon as the user has approved or declined the changes, not when the round closes. Otherwise a second run would count the same comments twice. Add one line to `history.md`, or update this PR's line if it has one:
+
+`<date> | <PR/MR id> | comments: <n> | repeats: <n> | new rules: <n> | counted: <ids>`
+
+`counted` lists every comment you've been through, whether or not it led to a rule: its thread or comment id, or `<reviewer> <file>:<line>` when there is no id. Keep the ids already there when you update the line, and make the numbers cover the whole PR. Over time, a falling `repeats` count shows the loop is working.
 
 Rule format, one section per rule:
 
@@ -139,9 +145,7 @@ When the user has answered the comments and says so:
 
 - Commit and push in the groups they choose, following the repo's own git rules from its CLAUDE.md.
 - If the project keeps PR/MR assets (for example, a description file), update them when the changes alter the description.
-- Append one line to `history.md`, or update this PR's line if it has one:
-  `<date> | <PR/MR id> | comments: <n> | repeats: <n> | new rules: <n>`
-  Over time, a falling `repeats` count shows the loop is working.
+- Check that this PR's line in `history.md` is up to date (see "Learn").
 
 ## Pruning
 

@@ -1,3 +1,8 @@
+---
+max_turns: 10
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 /mr-feedback:respond
 
 Review comments on PR 51 (made-up project; no git remote here, use repo key `git.example.com/acme/garden`). Dry run: don't edit files, just show the replies and the rule changes you'd propose. There are no rules yet.

@@ -1,3 +1,8 @@
+---
+max_turns: 10
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
 /mr-feedback:respond
 
 PR 60 (made-up project; no git remote here, use repo key `git.example.com/acme/garden`). My name is Alex. Dry run: don't edit or save files, just show me what you'd do. There are no rules, history or voice.md yet.

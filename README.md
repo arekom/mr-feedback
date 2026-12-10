@@ -48,7 +48,7 @@ Then:
 1. **Check his work.** Each comment gets a drafted reply and, where it makes sense, a fix. Nothing is committed yet.
 2. **Approve the rules.** He proposes general rules based on the comments and points out repeats. He saves only the ones you approve.
 3. **Post the replies.** He never posts them for you.
-4. **Close the round.** Tell him you're done, and he commits in the groups you choose, pushes and logs the round.
+4. **Close the round.** Tell him you're done, and he commits in the groups you choose and pushes.
 
 **Already answered the review?** Run him anyway. He tells you there's nothing left to reply to, checks that the fixes you promised are in the code, and still learns the rules and your writing style. Running him twice on the same PR doesn't count anything twice.
 
@@ -72,7 +72,7 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 - When two rules conflict, the one closest to the repo wins.
 - He suggests approving a rule once it has come from two reviewers or two PRs.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
-- To keep the files somewhere else, change **Rules folder** in the plugin's settings (`/config`).
+- To keep the files somewhere else, change **Rules folder** in the plugin's settings (`/config`). Before 0.6.0 this was the `MR_FEEDBACK_MEMORY_DIR` variable, which is no longer read. If you used it, put the same path in the setting.
 
 ## Contribute
 

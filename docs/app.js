@@ -18,7 +18,7 @@
     };
     button.onclick = () => set(!playing);
     set(playing);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(box);
+    new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; }).observe(box);
     return ms => new Promise(r => { left = ms; wake = r; });
   };
   const point = (box, hand, el) => {
