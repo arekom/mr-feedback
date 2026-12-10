@@ -15,31 +15,52 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="demo.css?v=1">
 </head>
 <body>
 <header><a class="logo" href="./"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr. Feedback</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
 <main>
   <section class="hero">
-    <h1>Mr. Feedback answers your code review, fixes the code and remembers what your reviewers asked for.</h1>
+    <h1><span class="red">Mr. Feedback</span> answers your code review, fixes the code and remembers what your reviewers asked for.</h1>
     <div class="cta"><a class="btn" href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add to Claude</a><span class="soft">Available in Anthropic’s directory</span></div>
   </section>
   <section class="rows">
     <div class="row wide"><h2>What</h2><div>
-      <p class="big">A free Claude Code plugin. He drafts your replies, fixes the code and keeps the useful comments as rules.</p>
-      <div class="ex">
-        <div><h3>Your reviewer writes <span>on PR 42</span></h3>
-<pre class="code"><span class="n">15</span> {plants.map(p =&gt; (
-<span class="n">16</span>   &lt;li key={p.id}&gt;
-<span class="n">17</span>     &lt;img src={p.photo} /&gt;</pre>
-          <p class="note1"><b>Kim</b>200 photos at once. Lazy‑load them, please.</p>
-<pre class="code"><span class="n">18</span>     &lt;h3&gt;{p.name}&lt;/h3&gt;
-<span class="n">19</span>   &lt;/li&gt;</pre></div>
-        <div><h3>Mr. Feedback hands you</h3>
-          <dl><div><dt>A reply, the way you write</dt><dd>yep, will lazy-load them</dd></div>
-          <div><dt>A fix, not committed yet</dt><dd><pre class="code"><span class="del">- &lt;img src={p.photo} /&gt;</span><span class="add">+ &lt;img src={p.photo} loading="lazy" /&gt;</span></pre></dd></div>
-          <div><dt>A rule, if you approve it</dt><dd>Lazy-load images in long lists</dd></div></dl></div>
-      </div></div></div>
+      <p class="big">A free Claude Code plugin. He drafts your replies, fixes the code and keeps the useful comments as rules.</p></div>
+      <div class="demo" id="demo">
+        <div class="bar"><span class="mono">&gt; <span class="typed">/mr-feedback:respond PR 42</span></span>
+          <span class="state"><span aria-hidden="true">Reading the PR</span><span aria-hidden="true">3 comments found</span><span aria-hidden="true">Answering Kim</span><span aria-hidden="true">Answering Lee</span><span aria-hidden="true">Answering Max</span><span>Ready for you</span></span></div>
+        <div class="pr">
+          <h3>Add the plant list <span>#42</span></h3>
+          <div class="meta"><span class="open">Open</span><span>3 comments to answer<span class="hide"> before you can merge</span></span><code class="hide">plant-list</code></div>
+          <div class="tabs"><span>Conversation<i>3</i></span><span class="opt">Commits<i>2</i></span><span class="opt">Checks<i>4</i></span><span class="on">Files changed<i>1</i></span></div>
+          <div class="cols">
+            <div class="file">
+              <div class="name"><code>PlantList.jsx</code></div>
+              <div class="ln"><b>16</b><i>+</i><span>&lt;li key={p.id}&gt;</span></div>
+              <div class="ln"><b>17</b><i>+</i><span>  &lt;img src={p.photo}<ins> loading="lazy"</ins> /&gt;</span><em class="hide">Fixed</em></div>
+              <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#8250df">K</span><small><b>Kim</b> 2 hours ago</small><p>200 photos at once. Lazy‑load them, please.</p></div>
+                <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">yep, will lazy-load them</span><span class="tag">Draft</span></div></div></div></div>
+              <div class="ln"><b>18</b><i>+</i><span>  &lt;button<ins> aria-label="Water"</ins>&gt;</span><em class="hide">Fixed</em></div>
+              <div class="ln"><b>19</b><i>+</i><span>    &lt;Drop /&gt;</span></div>
+              <div class="ln"><b>20</b><i>+</i><span>  &lt;/button&gt;</span></div>
+              <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#0969da">L</span><small><b>Lee</b> 1 hour ago</small><p>Just an icon. What does it do?</p></div>
+                <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">fair, adding a label</span><span class="tag">Draft</span></div></div></div></div>
+              <div class="ln"><b>21</b><i>+</i><span>&lt;/li&gt;</span></div>
+              <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#bc4c00">M</span><small><b>Max</b> 5 minutes ago</small><p>Rewrite the whole thing in Rust.</p></div>
+                <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">not in this PR :)</span><span class="tag">Draft</span></div></div></div></div>
+            </div>
+            <div class="side">
+              <div class="who"><h4>Reviewers</h4><ul><li><span class="av" style="background:#8250df">K</span>Kim</li><li><span class="av" style="background:#0969da">L</span>Lee</li><li><span class="av" style="background:#bc4c00">M</span>Max</li></ul></div>
+              <div class="rules"><h4>Rules for next time</h4><ul><li>Lazy-load images in long lists<i>asked again</i></li><li>Label icon buttons<i>new</i></li></ul></div>
+            </div>
+          </div>
+        </div>
+        <div class="done"><b>3 replies, 2 fixes and 2 rules to check</b><span>Nothing is posted, committed or saved without you.</span></div>
+        <div class="hat" aria-hidden="true"><svg viewBox="-104 -84 208 104"><path d="M-66 0C-72 -104 72 -104 66 0Z" fill="#17211b"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13" fill="#17211b"/></svg></div>
+      </div>
+      <button class="again" id="again" type="button">Play again</button></div>
     <div class="row"><h2>Why</h2><div><p class="big">Because you’ve heard that comment before.</p><p class="soft note">He keeps the rules for each repo and tells you when a comment is a repeat, so you can stop it coming back.</p></div></div>
     <div class="row"><h2>How</h2><div><p class="big">Give him a link, a screenshot or pasted comments.</p><p class="soft note">He drafts the replies in your style and makes the fixes. You check them. Works with any code host.</p></div></div>
     <div class="row"><h2>Who decides</h2><div><p class="big">You do.</p><p class="soft note">He never posts a reply. He commits when you say the round is done, and saves only the rules you approve.</p></div></div>
@@ -58,5 +79,6 @@
 </main>
 <footer><span>Made by arekom</span><a href="privacy.html">Privacy</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
 <script src="app.js?v=8"></script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>
