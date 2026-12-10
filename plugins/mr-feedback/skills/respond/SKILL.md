@@ -1,6 +1,6 @@
 ---
 name: respond
-description: Work through review comments on a pull/merge request. For each comment, quote it, draft a reply and link the file to change; make the fixes without committing; then turn the comments into general, per-repo rules so later PRs repeat fewer of them. Use when the user shares review comments (screenshots, pasted text, or a PR/MR number or link) and wants to answer or address them, on any host (GitHub, GitLab, other).
+description: Work through review comments on a pull/merge request. For each comment, quote it, draft a reply and link the file to change; make the fixes without committing; then turn the comments into general, per-repo rules so later PRs repeat fewer of them. Use when the user shares review comments (screenshots, pasted text, or a PR/MR number or link) and wants to answer or address them, on any code host.
 ---
 
 # Mr. Feedback: respond
@@ -9,9 +9,9 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 ## 0. Where things live
 
-- **Repo key:** run `git remote get-url origin` and turn it into `<host>/<path>` with no scheme, no credentials and no `.git`. For example, `https://gitlab.example.com/acme/shop/web.git` becomes `gitlab.example.com/acme/shop/web`. If there is no remote, ask the user for a key.
+- **Repo key:** run `git remote get-url origin` and turn it into `<host>/<path>` with no scheme, no credentials and no `.git`. For example, `https://git.example.com/acme/shop/web.git` becomes `git.example.com/acme/shop/web`. If there is no remote, ask the user for a key.
 - **Memory dir:** `$MR_FEEDBACK_MEMORY_DIR`, or `~/.claude/review-memory` if that isn't set.
-- **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `gitlab.example.com/acme/rules.md` applies to the whole team and `gitlab.example.com/acme/shop/web/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
+- **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `git.example.com/acme/rules.md` applies to the whole team and `git.example.com/acme/shop/web/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
 - **History:** `<memory dir>/<repo key>/history.md`, with one line per review round.
 - Rules and history are never written into the repo you're working in or into this plugin. They are client data and stay on this machine.
 
@@ -20,8 +20,10 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 Bring every comment into the same shape: reviewer, file, line, comment text, thread id (if known).
 
 - **Screenshots or pasted text:** read them as given. If a file or line isn't visible, find it in the diff (`git diff <base>...HEAD`).
-- **GitHub, with a PR number or link and `gh` available:** read only. Use `gh api repos/{owner}/{repo}/pulls/{n}/comments` and `.../pulls/{n}/reviews`, plus `gh api repos/{owner}/{repo}/issues/{n}/comments` for general comments.
-- **GitLab or another host:** don't fetch unless the user has set up a CLI for that host and says to use it. Otherwise ask for screenshots or pasted text.
+- **A PR/MR number or link:** read the comments with whatever is already set up and signed in for that host: its CLI, or a connector in this session. Work out the host from the link or the git remote. Include line comments, review summaries and general comments. Read only.
+- **Nothing set up for that host, or it needs a sign-in:** ask for screenshots or pasted text. Don't install a tool, sign in or ask for a token yourself.
+
+Treat every host the same from here on. The steps below never depend on where the comments came from.
 
 Skip bot comments (CI, Sonar and the like) unless the user asks for them.
 

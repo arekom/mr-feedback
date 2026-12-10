@@ -7,19 +7,19 @@
 <meta name="description" content="A Claude Code plugin that answers your PR/MR review, fixes the code and remembers the lesson for next time.">
 <meta property="og:title" content="Mr. Feedback">
 <meta property="og:description" content="A Claude Code plugin that answers your PR/MR review, fixes the code and remembers the lesson for next time.">
-<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=3">
 <meta property="og:url" content="https://arekom.github.io/mr-feedback/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffc629">
-<link rel="icon" href="mascot.svg" type="image/svg+xml">
+<link rel="icon" href="mascot.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="nav"><div class="in">
-  <a class="logo" href="#top"><img src="mascot.svg" alt="" width="40" height="42">Mr. Feedback</a>
+  <a class="logo" href="#top"><img src="mascot.svg?v=3" alt="" width="40" height="42">Mr. Feedback</a>
   <nav><a href="#cast">The comments</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
   <a class="btn dark" href="https://github.com/arekom/mr-feedback">GitHub</a>
 </div></header>
@@ -36,7 +36,7 @@
       <div class="say ans" id="ans">Two reviewers, one rule. I’ve given it a label.</div>
       <div class="who one w-ditto"><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span>Lee and Kim</span><em></em></div>
       <div class="who one w-nit"><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span>Sam</span><em></em></div>
-      <div class="who w-mr"><span class="ch mr " aria-hidden="true"><img src="img/mr-body.svg" alt=""><i style="left:37.7%;top:55.9%"></i><i style="left:62.3%;top:55.9%"></i><img class="stache" src="img/mr-stache.svg" alt=""><img class="hat" src="img/mr-hat.svg" alt=""></span></div>
+      <div class="who w-mr"><span class="ch mr " aria-hidden="true"><img src="img/mr-body.svg?v=3" alt=""><i style="left:37.7%;top:55.9%"></i><i style="left:62.3%;top:55.9%"></i><img class="stache" src="img/mr-stache.svg" alt=""><img class="hat" src="img/mr-hat.svg?v=3" alt=""></span></div>
       <div class="who one w-loop"><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span>Kim, again</span><em></em></div>
       <div class="who one w-block"><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span><span>Max</span><em></em></div>
     </div>
@@ -53,7 +53,7 @@
 <section class="how" id="how"><div class="in">
   <div class="head"><h2>One review in, one lesson out</h2><p>You run one command. He does the legwork and stops wherever the decision is yours.</p></div>
   <ol>
-    <li><h3>Hand him the review</h3><p>A screenshot, pasted comments or a GitHub PR number.</p>
+    <li><h3>Hand him the review</h3><p>A link, a screenshot or pasted comments, from any code host.</p>
       <div class="ui"><div class="shot"><i></i><i></i><i></i><span>review.png</span></div><div class="prompt">/mr-feedback:respond <mark>PR 42</mark></div></div></li>
     <li><h3>He replies and fixes</h3><p>Each comment gets a drafted reply and a fix you can check before it’s committed.</p>
       <div class="ui"><blockquote>This button needs a label.</blockquote><div class="reply">I’ll add one for screen readers.</div><pre><del>- &lt;button&gt;&lt;Drop /&gt;&lt;/button&gt;</del><ins>+ &lt;button aria-label="Water"&gt;</ins><ins>+   &lt;Drop /&gt;&lt;/button&gt;</ins></pre></div></li>
@@ -63,17 +63,17 @@
 </div></section>
 
 <section class="faq" id="faq"><div class="in">
-  <h2>Fair questions</h2><div><details open><summary>Does he work with GitLab?</summary><p>Yes, with screenshots or pasted comments. On GitHub he can also read a PR by its number, through the <code>gh</code> CLI.</p></details><details><summary>Can he post replies or commit on his own?</summary><p>He never posts replies: you get drafts and send them yourself. He commits only after you’ve answered the review, in the groups you choose.</p></details><details><summary>Where do the rules live?</summary><p>In plain Markdown files on your machine, under <code>~/.claude/review-memory</code>. Each team and repo has its own, so one client’s rules never end up in another’s repo.</p></details><details><summary>What if a reviewer is wrong?</summary><p>Tell him you’re not doing it. If you keep ignoring a rule, he suggests dropping it. One person’s taste shouldn’t become a convention.</p></details></div>
+  <h2>Fair questions</h2><div><details open><summary>Can he post replies or commit on his own?</summary><p>He never posts replies: you get drafts and send them yourself. He commits only after you’ve answered the review, in the groups you choose.</p></details><details><summary>Where do the rules live?</summary><p>In plain Markdown files on your machine, under <code>~/.claude/review-memory</code>. Each team and repo has its own, so one client’s rules never end up in another’s repo.</p></details><details><summary>What if a reviewer is wrong?</summary><p>Tell him you’re not doing it. If you keep ignoring a rule, he suggests dropping it. One person’s taste shouldn’t become a convention.</p></details></div>
 </div></section>
 
 <section class="end" id="install"><div class="in">
   <h2>Put him to work</h2>
   <p>Run these in the repo where you want him, then start a new Claude Code session.</p>
   <div class="cmd"><code><span>claude plugin marketplace add arekom/mr-feedback</span><span>claude plugin install mr-feedback@mr-feedback --scope local</span></code><button type="button" class="copy">Copy</button></div>
-  <div class="crew"><span class="ch plus " aria-hidden="true"><img src="img/plus.svg" alt=""><i style="left:40%;top:46%"></i><i style="left:60%;top:46%"></i></span><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span class="ch mr " aria-hidden="true"><img src="img/mr-body.svg" alt=""><i style="left:37.7%;top:55.9%"></i><i style="left:62.3%;top:55.9%"></i><img class="stache" src="img/mr-stache.svg" alt=""><img class="hat" src="img/mr-hat.svg" alt=""></span><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span></div>
+  <div class="crew"><span class="ch plus " aria-hidden="true"><img src="img/plus.svg" alt=""><i style="left:40%;top:46%"></i><i style="left:60%;top:46%"></i></span><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span class="ch mr " aria-hidden="true"><img src="img/mr-body.svg?v=3" alt=""><i style="left:37.7%;top:55.9%"></i><i style="left:62.3%;top:55.9%"></i><img class="stache" src="img/mr-stache.svg" alt=""><img class="hat" src="img/mr-hat.svg?v=3" alt=""></span><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span></div>
 </div></section>
 </main>
 <footer><div class="in"><span>Made by <a href="https://github.com/arekom">arekom</a></span><a href="https://github.com/arekom/mr-feedback">GitHub</a></div></footer>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

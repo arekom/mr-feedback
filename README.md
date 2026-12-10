@@ -36,12 +36,11 @@ Start a new Claude Code session in the repo and run:
 /mr-feedback:respond
 ```
 
-Add the review in whichever form you have it:
+Add the review in whichever form you have it, from any code host:
 
-| Source | What to give him |
-| --- | --- |
-| GitHub | A PR number or link, read through the `gh` CLI |
-| GitLab and others | Screenshots or pasted comments |
+- **A link or a PR/MR number**, if a CLI or connector for your host is already set up
+- **Screenshots**
+- **Pasted comments**
 
 ## How it works
 
@@ -83,7 +82,7 @@ Rules are plain Markdown files on your machine, outside both this repo and the o
 
 ```
 ~/.claude/review-memory/
-└── gitlab.example.com/
+└── git.example.com/
     └── acme/
         ├── rules.md          # the whole team
         └── shop/web/
@@ -97,7 +96,6 @@ When two rules conflict, the one closest to the repo wins. Set `MR_FEEDBACK_MEMO
 
 - [x] `respond`, with rules per team and repo, and pruning of ignored rules
 - [ ] `check`: compares your diff with the rules before you open a PR. It will warn, never block
-- [ ] Fetching comments through other hosts' CLIs, such as `glab`
 
 ## Development
 
