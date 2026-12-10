@@ -19,7 +19,7 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 ## 1. Collect
 
-Bring every comment into the same shape: reviewer, file, line, comment text, thread id (if known).
+Bring every comment into the same shape: reviewer, file, line, comment text, thread id, the replies already in the thread and whether it's resolved (if known).
 
 - **Screenshots or pasted text:** read them as given. If a file or line isn't visible, find it in the diff (`git diff <base>...HEAD`).
 - **A PR/MR number or link:** read the comments with whatever is already set up and signed in for that host: its CLI, or a connector in this session. Work out the host from the link or the git remote. Include line comments, review summaries and general comments. Read only.
@@ -29,9 +29,29 @@ Treat every host the same from here on. The steps below never depend on where th
 
 Skip bot comments (CI, Sonar and the like) unless the user asks for them.
 
+### What's already handled
+
+The user may run this on a PR they have partly or fully dealt with. Before drafting anything, sort the comments:
+
+- **Answered:** the user has replied and nobody has come back since. Don't draft another reply.
+- **Needs a reply:** there's no reply from the user, or a reviewer wrote again after it. Answer the latest message, not the first one.
+- **Resolved with no reply:** treat it as handled.
+
+Then check each handled comment against the code as it is now (the diff, the commits since the comment and the working tree), because a reply isn't proof of a fix. If the user said they would change something and it isn't there, say so and offer the fix. Don't redo work that is already done, and don't touch code the user declined to change.
+
+If you can't see who replied or what was resolved, as with pasted text or a screenshot, go by the code and ask one short question only when it changes what you would do.
+
+**When everything is handled,** start with that: "Nothing left to reply to: 5 of 5 comments are answered." Don't quote every comment and don't invent work. Go straight to "Learn", which matters just as much on a finished PR:
+
+- Propose rules from the comments as usual. A comment the user declined makes no new rule, and counts as `ignored` on a rule it matches.
+- If there's no voice yet, the user's replies in these threads are the best samples there are. If there is one, only suggest a change when they clearly show a new habit.
+- Once the user has approved or declined the changes, add the `history.md` line. There is nothing to commit unless they ask.
+
+**If this PR is already in `history.md`,** it has been counted. Only learn from comments that are new since then, don't raise `seen` or `ignored` again for the old ones, and update the existing line instead of adding a second one. If nothing is new, say so and stop.
+
 ## 2. Respond
 
-For each comment, write:
+For each comment that needs a reply, write:
 
 > quoted comment, with the reviewer's name
 
@@ -119,7 +139,7 @@ When the user has answered the comments and says so:
 
 - Commit and push in the groups they choose, following the repo's own git rules from its CLAUDE.md.
 - If the project keeps PR/MR assets (for example, a description file), update them when the changes alter the description.
-- Append one line to `history.md`:
+- Append one line to `history.md`, or update this PR's line if it has one:
   `<date> | <PR/MR id> | comments: <n> | repeats: <n> | new rules: <n>`
   Over time, a falling `repeats` count shows the loop is working.
 

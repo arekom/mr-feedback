@@ -50,6 +50,8 @@ Then:
 3. **Post the replies.** He never posts them for you.
 4. **Close the round.** Tell him you're done, and he commits in the groups you choose, pushes and logs the round.
 
+**Already answered the review?** Run him anyway. He tells you there's nothing left to reply to, checks that the fixes you promised are in the code, and still learns the rules and your writing style. Running him twice on the same PR doesn't count anything twice.
+
 There's no separate fee. He uses your Claude plan or API account, like any other Claude Code work.
 
 ## Replies that sound like you
