@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Mr. Feedback</title>
+<meta name="description" content="What the Mr. Feedback plugin reads, what it saves on your computer and who else sees it.">
+<meta property="og:title" content="Privacy · Mr. Feedback">
+<meta property="og:description" content="What the Mr. Feedback plugin reads, what it saves on your computer and who else sees it.">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=3">
+<meta property="og:url" content="https://arekom.github.io/mr-feedback/privacy.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc629">
+<link rel="icon" href="mascot.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="./"><img src="mascot.svg?v=3" alt="" width="40" height="42">Mr. Feedback</a>
+  <a class="btn dark" href="https://github.com/arekom/mr-feedback">GitHub</a>
+</div></header>
+<main class="legal"><div class="in">
+  <h1>Privacy</h1>
+  <p class="lead">Mr. Feedback has no server. Nothing he reads or saves is sent to the person who makes him.</p>
+  <p>This policy covers the Mr. Feedback plugin for Claude Code and this website. Both are made by Arkadiusz Komarnicki. Last updated 10 December 2026.</p>
+
+  <h2>What he reads</h2>
+  <ul>
+    <li>The review comments you give him or ask him to fetch, including the reviewers’ names.</li>
+    <li>Code and git history in the repo you’re working in.</li>
+    <li>Up to 20 of your own recent comments in that repo, or replies you paste, to learn how you write.</li>
+    <li>The rules and log he saved earlier for that repo and its team, and your saved writing style.</li>
+  </ul>
+
+  <h2>What he saves</h2>
+  <p>Plain text files on your computer, in <code>~/.claude/review-memory</code> or the folder you choose in the plugin’s settings:</p>
+  <ul>
+    <li><b>Rules:</b> what to do next time, and the names of the reviewers who raised it. Saved only after you approve them.</li>
+    <li><b>Review log:</b> the date, the PR or MR, some totals and the comments already counted. A comment is listed by its id, or by the reviewer’s name, file and line. He adds this once you’ve approved or declined the rules.</li>
+    <li><b>Writing style:</b> notes on how you write, without quoting your messages. Saved only after you approve them.</li>
+  </ul>
+  <p>He uses these files only to answer your reviews and to help you avoid repeat comments.</p>
+
+  <h2>Who else sees it</h2>
+  <ul>
+    <li><b>Anthropic:</b> Claude processes what he reads, as in any Claude Code session. <a href="https://www.anthropic.com/legal/privacy">Anthropic’s privacy policy</a> or your company’s agreement with them applies.</li>
+    <li><b>Your code host:</b> he reads comments with tools you’ve already set up, such as your host’s command line tool. He never posts replies. He commits and pushes code to your repo only when you tell him to.</li>
+  </ul>
+  <p>Nothing is sold or used for advertising. If you install him from Anthropic’s directory, Anthropic may show his maker usage numbers, such as installs and error rates.</p>
+
+  <h2>How long it’s kept</h2>
+  <p>The files stay on your computer until you delete them. You can open, edit or delete them at any time. Uninstalling the plugin doesn’t remove them, so delete the folder too if you want everything gone.</p>
+
+  <h2>This website</h2>
+  <p>It sets no cookies and has no analytics. It’s hosted on GitHub Pages and loads its fonts from Google, so both receive your IP address when you visit. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> and <a href="https://policies.google.com/privacy">Google</a> privacy policies.</p>
+
+  <h2>Children</h2>
+  <p>Mr. Feedback is made for developers and isn’t intended for anyone under 18.</p>
+
+  <h2>Changes and questions</h2>
+  <p>Changes to this policy are published on this page, and <a href="https://github.com/arekom/mr-feedback/commits/main/docs/privacy.html">every earlier version</a> is public. For questions, <a href="https://github.com/arekom/mr-feedback/issues">open an issue on GitHub</a>. Issues are public, so leave out private details.</p>
+</div></main>
+<footer><div class="in"><span>Made by <a href="https://github.com/arekom">arekom</a></span><a href="https://github.com/arekom/mr-feedback">GitHub</a></div></footer>
+</body>
+</html>

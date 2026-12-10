@@ -167,6 +167,15 @@ summary::after { content: "+"; font-size: 32px; font-weight: 500; line-height: 1
 details[open] summary::after { content: "–"; }
 details p { max-width: 38em; padding-bottom: 24px; }
 
+/* privacy */
+.legal { padding-block: clamp(40px, 6vw, 80px) clamp(64px, 8vw, 110px); }
+.legal .in > * { max-width: 42em; }
+.legal h1 { font-size: clamp(44px, 7vw, 80px); }
+.legal .lead { margin: 22px 0 16px; }
+.legal h2 { margin: 44px 0 12px; font-size: 28px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.legal ul { display: grid; gap: 8px; margin-block: 10px; padding-left: 22px; list-style: disc; }
+.legal a { color: inherit; text-underline-offset: 3px; }
+
 /* end */
 .end { background: var(--sun); text-align: center; padding-top: clamp(64px, 8vw, 110px); overflow: hidden; }
 .end h2 { font-size: clamp(48px, 9vw, 116px); }
@@ -180,6 +189,7 @@ details p { max-width: 38em; padding-bottom: 24px; }
 .crew .ch { flex: 0 1 165px; } .crew .mr { flex: 0 1 270px; }
 footer { background: var(--ink); color: #fff; padding-block: 12px 26px; }
 footer .in { display: flex; justify-content: space-between; }
+.links { display: flex; gap: 24px; }
 footer a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {

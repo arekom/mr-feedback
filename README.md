@@ -107,6 +107,10 @@ Please keep him independent of any one code host, and never put real review comm
 
 **Up next:** `check`, which compares your diff with the rules before you open a PR. It will warn, never block.
 
+## Privacy
+
+Mr. Feedback has no server and collects nothing. The [privacy policy](https://arekom.github.io/mr-feedback/privacy.html) says what he reads and saves.
+
 ## License
 
 [MIT](LICENSE)

@@ -28,6 +28,6 @@ Add a PR link, a screenshot or pasted comments, from any code host. If you've al
 
 ## Your data
 
-Rules, history and your writing style are plain Markdown files on your machine, in `~/.claude/review-memory`. The plugin has no server and collects nothing. Claude processes what it reads, as in any Claude Code session.
+Rules, history and your writing style are plain Markdown files on your machine, in `~/.claude/review-memory`. The plugin has no server and collects nothing. Claude processes what it reads, as in any Claude Code session. See the [privacy policy](https://arekom.github.io/mr-feedback/privacy.html).
 
 Full guide and source: https://github.com/arekom/mr-feedback
