@@ -9,8 +9,8 @@
   const clear = () => { anims.forEach(a => a.cancel()); anims = []; bits.forEach(b => b.remove()); bits = []; };
   // position inside the demo, without its border
   const pos = el => { const d = demo.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - d.left - 2, y: r.top - d.top - 2, w: r.width, h: r.height }; };
-  // the hat sits on the top right corner of whatever he's working on
-  const on = el => { const p = pos(el); return { x: p.x + p.w - hat.offsetWidth - 14, y: p.y - hat.offsetHeight + 7 }; };
+  // the hat sits on the top right corner of whatever he's working on, clear of the "Fixed" label
+  const on = el => { const p = pos(el), tag = el !== panel && $('.ln em').offsetWidth; return { x: p.x + p.w - hat.offsetWidth - (tag ? tag + 12 : 14), y: p.y - hat.offsetHeight + 7 }; };
   const at = p => `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)`;
   const rest = () => { hat.style.transform = at(on(panel)); };
 
