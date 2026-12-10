@@ -52,6 +52,12 @@ Then:
 
 There's no separate fee. He uses your Claude plan or API account, like any other Claude Code work.
 
+## Replies that sound like you
+
+He drafts replies the way you write them. He looks at your own earlier comments in the repo if your host's tool is set up, or you can paste 3 to 5 replies you've sent. He shows you what he noticed, such as length, tone and emoji, and saves it only if you agree.
+
+The result is a short `voice.md` next to your rules. It describes habits and never quotes your messages. Edit it whenever you like. If you reword one of his drafts, tell him what you sent and he'll suggest an update.
+
 ## Rules
 
 Rules are plain Markdown files on your machine, kept outside your repos:

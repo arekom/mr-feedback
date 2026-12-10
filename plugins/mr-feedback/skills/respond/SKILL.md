@@ -13,8 +13,9 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 - **Memory dir:** run `printenv MR_FEEDBACK_MEMORY_DIR` as a command of its own. If it prints nothing, use `~/.claude/review-memory`. If the command is blocked, ask the user which folder to use instead of looking around.
 - **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `git.example.com/acme/rules.md` applies to the whole team and `git.example.com/acme/shop/web/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
 - **History:** `<memory dir>/<repo key>/history.md`, with one line per review round.
-- **Only open files on this repo key's path.** Build each path from the key and read it directly; a missing file means there are no rules at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
-- Rules and history are never written into the repo you're working in or into this plugin. They are client data and stay on this machine.
+- **Voice:** `<memory dir>/voice.md` says how the user writes replies. An optional `voice.md` at any level of the key's path overrides it there, for teams they write to differently.
+- **Only open files on this repo key's path, plus the top-level `voice.md`.** Build each path from the key and open it with the file-reading tool, not a shell loop, which would ask the user for permission; a missing file means there are no rules at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
+- Rules, history and voice are never written into the repo you're working in or into this plugin. They are client data and stay on this machine.
 
 ## 1. Collect
 
@@ -34,12 +35,49 @@ For each comment, write:
 
 > quoted comment, with the reviewer's name
 
-**Reply:** one sentence in future tense ("I'll …"), in the user's own drafting style if their CLAUDE.md describes one.
+**Reply:** what the user would type themselves, ready to paste (see "Sound like the user").
 **File:** a link to the file and line to change.
 **Status:** one of `to fix` / `already fixed in <commit>` / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
 **Rule:** the matching existing rule id, or `new`.
 
 Then make the `to fix` changes in the working tree. **Don't commit.** Suggest how to group them into commits, each with a message in the repo's commit style.
+
+### Sound like the user
+
+The user sends these replies under their own name, so a colleague should recognise them. Get the style from the first of these that exists:
+
+1. `voice.md`.
+2. A description of their writing style in their CLAUDE.md.
+3. Replies they have written before. If the host's tool is already set up, find out who is signed in and read up to 20 of that person's own recent comments **in this repo only**, read only. Skip anyone else's comments and any that look generated.
+4. Nothing yet: use the plain default below and, after the replies, ask them once to paste 3 to 5 real replies. Don't hold up the work for it. If they say no, don't ask again this session.
+
+How they write in this chat is a weak hint, since people write to an assistant differently than to colleagues. Never learn from the reviewers' comments or from your own drafts.
+
+From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice.md` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Never put in a sentence of theirs, whole or lightly reworded, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that echo one:
+
+```markdown
+# Voice
+- language: English; Polish when the reviewer writes in Polish
+- length: a few words, one sentence at most
+- style: lowercase, no full stop at the end, contractions
+- openers: yep, sure, or straight to the point
+- agrees: says what they'll do, nothing else
+- pushes back: gives the reason first, then offers an alternative
+- emoji: sometimes 👍, never more than one
+- avoids: thanking for every comment
+```
+
+Copy the habits, not the mistakes: don't add typos. Don't use an old reply as a template with the nouns swapped; write what they would say to this comment. Vary the wording, because the same opening on every reply is a giveaway too, and many replies need no opener at all. Match their tone even when it's blunt, but not if it would insult someone.
+
+**Default, when there is no voice yet:** one short, plain sentence in the reviewer's language that says what will change, such as "I'll add a label."
+
+**In any voice,** leave out what makes a reply sound generated, unless the user really writes that way: praise for the comment ("Great catch!"), repeating the comment back, a list of everything that changed, reasons nobody asked for, formal linking words, and long dashes. Add a reason only when you disagree or the change isn't what they asked for.
+
+Style never changes the facts. Don't say something is fixed, tested or checked if it isn't. If the user normally writes "done" or "fixed", use it, and remind them once to post those replies after the push.
+
+**Learn from edits.** When the user rewords a draft or says what they sent instead, compare the two. If the difference is a habit and not a one-off, propose one change to `voice.md`.
+
+### Posting
 
 Never post replies to the host yourself. If the user wants that later, show each exact reply and get approval first.
 
