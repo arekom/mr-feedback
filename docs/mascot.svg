@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 460 492" role="img" aria-labelledby="t">
+  <title id="t">Mr. Feedback: a speech bubble with a bowler hat, a monocle, a curly-brace moustache and an angle-bracket bow tie, holding a red pencil</title>
+  <style>
+    .hat { transform-origin: 120px 130px; }
+    .eye { transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hat { animation: tip 8s ease-in-out infinite; }
+      .eye { animation: blink 8s linear infinite; }
+    }
+    @keyframes tip { 0%, 40%, 54%, 100% { transform: none; } 45%, 49% { transform: translateY(-16px) rotate(-12deg); } }
+    @keyframes blink { 0%, 20%, 22%, 70%, 72%, 100% { transform: none; } 21%, 71% { transform: scaleY(.1); } }
+  </style>
+  <defs>
+    <path id="bubble" d="M130 126H300A70 70 0 0 1 370 196V306A70 70 0 0 1 300 376H158C140 398 112 412 74 414C92 398 98 382 96 366A70 70 0 0 1 60 306V196A70 70 0 0 1 130 126Z"/>
+    <clipPath id="inside"><use href="#bubble"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1f1a30" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- legs and shoes -->
+    <path d="M192 376V458M262 376V458"/>
+    <path d="M192 474H154C154 458 170 452 192 452ZM262 474H300C300 458 284 452 262 452Z" fill="#1f1a30"/>
+    <!-- left arm, hand on hip -->
+    <path d="M62 262C20 270 14 314 60 322"/>
+    <!-- body -->
+    <use href="#bubble" fill="#fff" stroke="none"/>
+    <path d="M330 110C356 220 330 340 200 390H390V110Z" fill="#e6e2f5" stroke="none" clip-path="url(#inside)"/>
+    <use href="#bubble"/>
+    <!-- right arm and pencil -->
+    <path d="M370 296C404 298 416 276 412 236"/>
+    <g transform="translate(414 196) rotate(14)" stroke-width="8">
+      <path d="M-13 -62H13V50H-13Z" fill="#f4502f"/>
+      <path d="M-13 -62L0 -96L13 -62Z" fill="#ffe9c7"/>
+      <path d="M-13 50H13V68H-13Z" fill="#ffb3c7"/>
+    </g>
+    <circle cx="412" cy="214" r="15" fill="#fff" stroke-width="10"/>
+    <!-- monocle -->
+    <path d="M304 222C340 244 348 288 334 326" stroke="#f4502f" stroke-width="5"/>
+    <circle cx="272" cy="212" r="33" fill="#fff" stroke="#f4502f" stroke-width="9"/>
+    <!-- eyebrows -->
+    <path d="M136 176C144 168 158 166 168 170" stroke-width="9"/>
+    <!-- moustache: a curly brace on its side -->
+    <path d="M122 244C120 274 136 282 166 280C194 278 210 282 213 304C216 282 232 278 260 280C290 282 306 274 304 244" stroke-width="18"/>
+    <!-- bow tie: >< -->
+    <path d="M166 324L200 345L166 366M260 324L226 345L260 366" stroke="#f4502f" stroke-width="13"/>
+    <circle cx="213" cy="345" r="8" fill="#1f1a30" stroke="none"/>
+  </g>
+  <g fill="#1f1a30">
+    <circle class="eye" cx="154" cy="212" r="13"/>
+    <circle class="eye" cx="272" cy="212" r="13"/>
+  </g>
+  <!-- bowler hat -->
+  <g class="hat">
+    <g transform="rotate(-5 215 120)">
+      <path d="M126 120C120 -2 310 -2 304 120Z" fill="#1f1a30"/>
+      <path d="M125 92C180 102 250 102 305 92L304 122H126Z" fill="#f4502f"/>
+      <path d="M160 70C166 48 180 38 196 34" fill="none" stroke="#6a6290" stroke-width="9" stroke-linecap="round"/>
+      <path d="M84 108C110 128 320 128 346 108C356 132 330 144 215 144C100 144 74 132 84 108Z" fill="#1f1a30"/>
+    </g>
+  </g>
+</svg>

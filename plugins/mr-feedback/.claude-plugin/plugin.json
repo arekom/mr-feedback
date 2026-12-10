@@ -1,0 +1,6 @@
+{
+  "name": "mr-feedback",
+  "version": "0.2.0",
+  "description": "Turns PR/MR review comments into replies, fixes and per-repo rules, so the next PR repeats fewer of them.",
+  "author": { "name": "Arkadiusz Komarnicki" }
+}
