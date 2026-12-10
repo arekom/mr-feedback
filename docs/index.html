@@ -29,17 +29,19 @@
   <p class="lead">Mr. Feedback is a Claude Code plugin. He answers your PR review, fixes the code and keeps the lessons as rules for next time.</p>
   <div class="cta"><a class="btn dark" href="#install">Install him</a><a class="btn line" href="https://github.com/arekom/mr-feedback">View on GitHub</a></div>
   <div class="stage" id="stage" data-who="ditto">
-    <div class="bar"><b>Plant watering app, PR 42</b><span>Example</span></div>
-    <div class="set">
+    <div class="bar"><b>Plant watering app, PR 42</b><button type="button" id="pause" aria-label="Pause the demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5 2.5 17 10 5 17.5z"/></svg></button></div>
+    <p class="vh">Demo: Mr. Feedback works through four review comments. Two reviewers ask for a label on an icon button, so he fixes it and saves a rule. A request for a greener icon is fixed without a rule. A repeated comment about loading all photos at once sharpens an existing rule. A request to rewrite the app in Rust is left to you.</p>
+    <div class="set" aria-hidden="true">
       <div class="say ask" id="ask"><b>Lee and Kim</b><span>This button is just an icon. Screen readers can’t tell what it does.</span></div>
-      <div class="say ans" id="ans" aria-live="polite">Two reviewers, one rule. I’ve given it a label.</div>
-      <button class="who w-ditto" data-i="0" type="button"><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span>Lee and Kim</span></button>
-      <button class="who w-nit" data-i="1" type="button"><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span>Sam</span></button>
+      <div class="say ans" id="ans">Two reviewers, one rule. I’ve given it a label.</div>
+      <div class="who one w-ditto"><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span>Lee and Kim</span><em></em></div>
+      <div class="who one w-nit"><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span>Sam</span><em></em></div>
       <div class="who w-mr"><span class="ch mr " aria-hidden="true"><img class="arm" src="img/mr-arm.svg" alt=""><img src="img/mr-body.svg" alt=""><i style="left:34%;top:46.2%"></i><i style="left:58.75%;top:46.2%"></i><img class="hat" src="img/mr-hat.svg" alt=""></span></div>
-      <button class="who w-loop" data-i="2" type="button"><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span>Kim, again</span></button>
-      <button class="who w-block" data-i="3" type="button"><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span><span>Max</span></button>
+      <div class="who one w-loop"><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span>Kim, again</span><em></em></div>
+      <div class="who one w-block"><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span><span>Max</span><em></em></div>
     </div>
-    <div class="act"><p id="note">Save “Label icon buttons” as a rule?</p><div><button type="button" class="btn line" id="no">Skip</button><button type="button" class="btn red" id="yes">Save rule</button></div></div>
+    <div class="act" aria-hidden="true"><p id="note">Save “Label icon buttons” as a rule?</p><div><span class="btn line" id="no">Skip</span><span class="btn red" id="yes">Save rule</span></div></div>
+    <svg id="hand" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2v23l6-5 4 10 5-2-4-10h8z"/></svg>
   </div>
 </div></section>
 
