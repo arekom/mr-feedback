@@ -99,7 +99,7 @@ button.who > span:last-child { display: block; }
 .ui blockquote, .reply { max-width: 88%; padding: 11px 16px; border-radius: 18px; line-height: 1.35; }
 .ui blockquote { align-self: flex-start; background: #ded3ff; border-bottom-left-radius: 4px; }
 .reply { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
-.ui pre { overflow-x: auto; padding: 12px 0; border-radius: 16px; background: #fff; font: 400 14px/1.75 var(--mono); }
+.ui pre { overflow-x: auto; padding: 12px 0; border-radius: 16px; background: #fff; font: 400 14px/1.75 var(--mono); font-variant-ligatures: none; }
 .ui pre > * { display: block; padding-inline: 16px; text-decoration: none; }
 del { color: #a12a10; background: #ffe6df; } ins { color: #0b6330; background: #d9f7e4; }
 .rule { position: relative; display: grid; gap: 8px; padding: 22px 20px 66px; border-radius: 18px; background: var(--sun); font: 400 14px/1.5 var(--mono); }

@@ -5,10 +5,10 @@
 
   // The review: one entry per comment, with his answer and what you can decide.
   const beats = [
-    { who: 'ditto', by: 'Lee and Kim', ask: 'These two tests only differ by input. Merge them with it.each.', ans: 'Two reviewers, one rule. I’ve merged the tests.', note: 'Save “Merge near-duplicate tests” as a rule?', yes: ['Save rule', 'Saved. I’ll remember that.'], no: ['Skip', 'Skipped. Nothing saved.'] },
-    { who: 'nit', by: 'Sam', ask: 'I’d call this prop items, not cartItems.', ans: 'That’s only about this prop. I’ll rename it, no rule needed.', note: 'Fixed, and the rules stay as they are.', yes: ['Next comment'] },
-    { who: 'loop', by: 'Kim, again', ask: 'cart.empty.title is empty in Arabic. Again.', ans: 'That’s a repeat of R-001. I’ll add a draft and sharpen the rule.', note: 'Update R-001 with the sharper wording?', yes: ['Update rule', 'Updated. That’s 3 times now.'], no: ['Skip', 'Skipped. R-001 stays as it was.'] },
-    { who: 'block', by: 'Max', ask: 'Rewrite this whole file with classes.', ans: 'The rest of the repo uses hooks, so this one’s your call.', note: 'Make the change Max asked for?', yes: ['Do it', 'On it. You’ll see it before it’s committed.'], no: ['Leave it', 'Left as it is. Here’s a polite reply for Max.'] },
+    { who: 'ditto', by: 'Lee and Kim', ask: 'This button is just an icon. Screen readers can’t tell what it does.', ans: 'Two reviewers, one rule. I’ve given it a label.', note: 'Save “Label icon buttons” as a rule?', yes: ['Save rule', 'Saved. I’ll remember that.'], no: ['Skip', 'Skipped. Nothing saved.'] },
+    { who: 'nit', by: 'Sam', ask: 'Could the leaf icon be a bit greener?', ans: 'That’s only about this icon. I’ll tweak it, no rule needed.', note: 'Fixed, and the rules stay as they are.', yes: ['Next comment'] },
+    { who: 'loop', by: 'Kim, again', ask: 'All 200 plant photos load at once. Again.', ans: 'That’s a repeat of R-001. I’ll lazy-load them and sharpen the rule.', note: 'Update R-001 with the sharper wording?', yes: ['Update rule', 'Updated. That’s 3 times now.'], no: ['Skip', 'Skipped. R-001 stays as it was.'] },
+    { who: 'block', by: 'Max', ask: 'Rewrite the whole app in Rust.', ans: 'It waters plants and it works. This one’s your call.', note: 'Rewrite it in Rust?', yes: ['Do it', 'On it. You’ll see it before it’s committed.'], no: ['Leave it', 'Left as it is. Here’s a polite reply for Max.'] },
   ];
   const stage = $('#stage'), ask = $('#ask'), ans = $('#ans'), note = $('#note'), yes = $('#yes'), no = $('#no'), mr = $('.w-mr .mr');
   let at = 0, next = 0, auto = 0, busy = false;

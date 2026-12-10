@@ -29,17 +29,17 @@
   <p class="lead">Mr. Feedback is a Claude Code plugin. He answers your PR review, fixes the code and keeps the lessons as rules for next time.</p>
   <div class="cta"><a class="btn dark" href="#install">Install him</a><a class="btn line" href="https://github.com/arekom/mr-feedback">View on GitHub</a></div>
   <div class="stage" id="stage" data-who="ditto">
-    <div class="bar"><b>Review of PR 42</b><span>Made-up example</span></div>
+    <div class="bar"><b>Plant watering app, PR 42</b><span>Example</span></div>
     <div class="set">
-      <div class="say ask" id="ask"><b>Lee and Kim</b><span>These two tests only differ by input. Merge them with it.each.</span></div>
-      <div class="say ans" id="ans" aria-live="polite">Two reviewers, one rule. I’ve merged the tests.</div>
+      <div class="say ask" id="ask"><b>Lee and Kim</b><span>This button is just an icon. Screen readers can’t tell what it does.</span></div>
+      <div class="say ans" id="ans" aria-live="polite">Two reviewers, one rule. I’ve given it a label.</div>
       <button class="who w-ditto" data-i="0" type="button"><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span>Lee and Kim</span></button>
       <button class="who w-nit" data-i="1" type="button"><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span>Sam</span></button>
       <div class="who w-mr"><span class="ch mr " aria-hidden="true"><img class="arm" src="img/mr-arm.svg" alt=""><img src="img/mr-body.svg" alt=""><i style="left:34%;top:46.2%"></i><i style="left:58.75%;top:46.2%"></i><img class="hat" src="img/mr-hat.svg" alt=""></span></div>
       <button class="who w-loop" data-i="2" type="button"><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span>Kim, again</span></button>
       <button class="who w-block" data-i="3" type="button"><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span><span>Max</span></button>
     </div>
-    <div class="act"><p id="note">Save “Merge near-duplicate tests” as a rule?</p><div><button type="button" class="btn line" id="no">Skip</button><button type="button" class="btn red" id="yes">Save rule</button></div></div>
+    <div class="act"><p id="note">Save “Label icon buttons” as a rule?</p><div><button type="button" class="btn line" id="no">Skip</button><button type="button" class="btn red" id="yes">Save rule</button></div></div>
   </div>
 </div></section>
 
@@ -54,14 +54,14 @@
     <li><h3>Hand him the review</h3><p>A screenshot, pasted comments or a GitHub PR number.</p>
       <div class="ui"><div class="shot"><i></i><i></i><i></i><span>review.png</span></div><div class="prompt">/mr-feedback:respond <mark>PR 42</mark></div></div></li>
     <li><h3>He replies and fixes</h3><p>Each comment gets a drafted reply and a fix you can check before it’s committed.</p>
-      <div class="ui"><blockquote>Use it.each here.</blockquote><div class="reply">I’ll merge them into one table.</div><pre><del>- it('handles 404', …)</del><del>- it('handles 500', …)</del><ins>+ it.each([404, 500])(…)</ins></pre></div></li>
+      <div class="ui"><blockquote>This button needs a label.</blockquote><div class="reply">I’ll add one for screen readers.</div><pre><del>- &lt;button&gt;&lt;Drop /&gt;&lt;/button&gt;</del><ins>+ &lt;button aria-label="Water"&gt;</ins><ins>+   &lt;Drop /&gt;&lt;/button&gt;</ins></pre></div></li>
     <li><h3>You approve the rule</h3><p>Say yes and it’s there for the next review. Say no and it’s gone.</p>
-      <div class="ui"><div class="rule"><b>R-004 Merge near-duplicate tests</b><span>seen: 2 (Lee, Kim)</span><span>check: tests that differ only by input</span><em>approved</em></div></div></li>
+      <div class="ui"><div class="rule"><b>R-004 Label icon buttons</b><span>seen: 2 (Lee, Kim)</span><span>check: buttons with an icon and no aria-label</span><em>approved</em></div></div></li>
   </ol>
 </div></section>
 
 <section class="faq" id="faq"><div class="in">
-  <h2>Fair questions</h2><div><details open><summary>Does he work with GitLab?</summary><p>Yes, with screenshots or pasted comments. On GitHub he can read a PR by its number through the <code>gh</code> CLI. Reading GitLab directly is planned.</p></details><details><summary>Can he post replies or commit on his own?</summary><p>He never posts replies: you get drafts and send them yourself. He commits only after you’ve answered the review, in the groups you choose.</p></details><details><summary>Where do the rules live?</summary><p>In plain Markdown files on your machine, under <code>~/.claude/review-memory</code>. Each team and repo has its own, so one client’s rules never end up in another’s repo.</p></details><details><summary>What if a reviewer is wrong?</summary><p>Tell him you’re not doing it. If you keep ignoring a rule, he suggests dropping it. One person’s taste shouldn’t become a convention.</p></details><details><summary>Is he finished?</summary><p>Not yet. <code>/mr-feedback:respond</code> is ready to try. Next is <code>/mr-feedback:check</code>, which will compare your changes with the rules before you open a PR.</p></details></div>
+  <h2>Fair questions</h2><div><details open><summary>Does he work with GitLab?</summary><p>Yes, with screenshots or pasted comments. On GitHub he can also read a PR by its number, through the <code>gh</code> CLI.</p></details><details><summary>Can he post replies or commit on his own?</summary><p>He never posts replies: you get drafts and send them yourself. He commits only after you’ve answered the review, in the groups you choose.</p></details><details><summary>Where do the rules live?</summary><p>In plain Markdown files on your machine, under <code>~/.claude/review-memory</code>. Each team and repo has its own, so one client’s rules never end up in another’s repo.</p></details><details><summary>What if a reviewer is wrong?</summary><p>Tell him you’re not doing it. If you keep ignoring a rule, he suggests dropping it. One person’s taste shouldn’t become a convention.</p></details></div>
 </div></section>
 
 <section class="end" id="install"><div class="in">

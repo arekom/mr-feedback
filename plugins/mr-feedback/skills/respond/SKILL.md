@@ -44,8 +44,8 @@ Never post replies to the host yourself. If the user wants that later, show each
 
 Turn the comments into **general rules**, not notes about one line:
 
-- Good: "Reuse existing test mocks and constants instead of repeating literals."
-- Bad: "Use `generalErrorMock` in line 42 of `useLookup.test.ts`."
+- Good: "Give every icon-only button an accessible label."
+- Bad: "Add `aria-label` in line 42 of `WaterButton.tsx`."
 
 For each comment:
 
@@ -61,13 +61,13 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 Rule format, one section per rule:
 
 ```markdown
-## R-007 Reuse existing test mocks instead of repeating literals
+## R-004 Label icon buttons
 - status: approved
 - seen: 2 (Reviewer A, Reviewer B)
 - ignored: 0
 - last_seen: 2026-12-10
-- check: new tests that repeat a title/message literal that already exists as a mock or const
-- why: keeps tests short; one place to change copy
+- check: buttons with an icon, no text and no aria-label
+- why: screen readers announce them as just "button"
 ```
 
 `check` says what to look for in a diff. It is what the pre-MR check will use later, so make it concrete.

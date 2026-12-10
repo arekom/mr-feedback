@@ -52,22 +52,22 @@ Add the review in whichever form you have it:
 
 ### An example
 
-Two reviewers comment on the same test file (made-up project):
+Two reviewers comment on a plant watering app:
 
-> **Lee:** These two tests are the same apart from the input, use it.each.
+> **Lee:** This button is just an icon. Screen readers can't tell what it does.
 >
-> **Kim:** Same here, this case and the one above only differ by status code, merge them.
+> **Kim:** Same for the edit button, it needs a label.
 
 Both come down to one rule:
 
 ```markdown
-## R-002 Merge near-duplicate tests into a table
+## R-004 Label icon buttons
 - status: approved
 - seen: 2 (Lee, Kim)
 - ignored: 0
 - last_seen: 2026-12-10
-- check: two or more tests that differ only by input or expected value
-- why: shorter tests; a new case is one line
+- check: buttons with an icon, no text and no aria-label
+- why: screen readers announce them as just "button"
 ```
 
 ## You stay in charge
