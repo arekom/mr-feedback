@@ -53,7 +53,7 @@
     await wait(1900);
     ans.style.visibility = '';
     reply(b.ans);
-    replay(mr, 'write');
+    replay(mr, 'talk');
     await wait(1900);
     note.textContent = b.note;
     if (b.pick) {
