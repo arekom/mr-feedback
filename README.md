@@ -5,22 +5,23 @@
 <p align="center">
   <a href="https://arekom.github.io/mr-feedback/">Website</a> ·
   <a href="#install">Install</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#roadmap">Roadmap</a>
+  <a href="#use-it">Use it</a> ·
+  <a href="#contribute">Contribute</a>
 </p>
 
-**Mr. Feedback** is a [Claude Code](https://claude.com/claude-code) plugin that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the comments into rules, so your next PR repeats fewer of them.
+**Mr. Feedback** is an open-source [Claude Code](https://claude.com/claude-code) plugin that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the comments into rules, so your next PR repeats fewer of them.
 
-> [!NOTE]
-> This is an early version. `respond` is ready to try; the pre-PR `check` is [planned](#roadmap).
+He works with any code host, and in the Claude desktop app, the terminal and VS Code.
 
 ## Install
+
+Add the marketplace once:
 
 ```sh
 claude plugin marketplace add arekom/mr-feedback
 ```
 
-Then, from the repo where you want to use it:
+Then install the plugin from the repo where you want to use it:
 
 ```sh
 claude plugin install mr-feedback@mr-feedback --scope local
@@ -30,87 +31,74 @@ claude plugin install mr-feedback@mr-feedback --scope local
 
 ## Use it
 
-Start a new Claude Code session in the repo and run:
+Switch to your PR's branch, start a new Claude Code session and run:
 
 ```
 /mr-feedback:respond
 ```
 
-Add the review in whichever form you have it, from any code host:
+Add the review in any of these forms:
 
 - **A link or a PR/MR number**, if a CLI or connector for your host is already set up
 - **Screenshots**
 - **Pasted comments**
 
-## How it works
+Then:
 
-1. **Collect.** He puts every comment into the same shape: reviewer, file, line and text.
-2. **Respond.** For each one, he quotes it, drafts a one-sentence reply and links the file. He makes the fixes without committing them.
-3. **Learn.** He turns the comments into general rules and points out the ones that repeat an existing rule.
-4. **Close the round.** Once you've replied to the reviewers, he commits in the groups you choose and logs how many comments were repeats.
+1. **Check his work.** Each comment gets a drafted reply and, where it makes sense, a fix. Nothing is committed yet.
+2. **Approve the rules.** He proposes general rules based on the comments and points out repeats. He saves only the ones you approve.
+3. **Post the replies.** He never posts them for you.
+4. **Close the round.** Tell him you're done, and he commits in the groups you choose, pushes and logs the round.
 
-### An example
+There's no separate fee. He uses your Claude plan or API account, like any other Claude Code work.
 
-Two reviewers comment on a plant watering app:
+## Rules
 
-> **Lee:** This button is just an icon. Screen readers can't tell what it does.
->
-> **Kim:** Same for the edit button, it needs a label.
-
-Both come down to one rule:
-
-```markdown
-## R-004 Label icon buttons
-- status: approved
-- seen: 2 (Lee, Kim)
-- ignored: 0
-- last_seen: 2026-12-10
-- check: buttons with an icon, no text and no aria-label
-- why: screen readers announce them as just "button"
-```
-
-## You stay in charge
-
-- **He never posts replies.** You get drafts and send them yourself.
-- **He doesn't save or change a rule until you say yes.**
-- **One reviewer's taste isn't a convention.** He suggests approving a rule once it has come from two reviewers or two PRs.
-- **Rules can expire.** If you keep ignoring a rule, he suggests demoting or retiring it. Add `locked: true` to keep one for good.
-
-## Where the rules live
-
-Rules are plain Markdown files on your machine, outside both this repo and the one under review:
+Rules are plain Markdown files on your machine, kept outside your repos:
 
 ```
-~/.claude/review-memory/
-└── git.example.com/
-    └── acme/
-        ├── rules.md          # the whole team
-        └── shop/web/
-            ├── rules.md      # this repo only
-            └── history.md    # one line per review round
+~/.claude/review-memory/<host>/<team>/rules.md          # the whole team
+~/.claude/review-memory/<host>/<team>/<repo>/rules.md   # one repo
 ```
 
-When two rules conflict, the one closest to the repo wins. Set `MR_FEEDBACK_MEMORY_DIR` to keep the files somewhere else.
+- When two rules conflict, the one closest to the repo wins.
+- He suggests approving a rule once it has come from two reviewers or two PRs.
+- If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
+- Set `MR_FEEDBACK_MEMORY_DIR` to keep the files somewhere else.
 
-## Roadmap
+## Contribute
 
-- [x] `respond`, with rules per team and repo, and pruning of ignored rules
-- [ ] `check`: compares your diff with the rules before you open a PR. It will warn, never block
+Bug reports, ideas and pull requests are welcome. For anything bigger than a small fix, [open an issue](https://github.com/arekom/mr-feedback/issues) first so we can agree on the approach.
 
-## Development
+1. Fork and clone the repo.
+2. Load your copy of the plugin in any project:
 
-Load the plugin straight from a clone:
+   ```sh
+   claude --plugin-dir /path/to/mr-feedback/plugins/mr-feedback
+   ```
 
-```sh
-git clone https://github.com/arekom/mr-feedback.git
-claude --plugin-dir ./mr-feedback/plugins/mr-feedback
-```
+3. Make your change:
 
-Check the manifests and run the evals from the repo root:
+   | What | Where |
+   |---|---|
+   | What he does | `plugins/mr-feedback/skills/respond/SKILL.md` |
+   | Tests | `plugins/mr-feedback/evals/` |
+   | Website | `docs/` |
 
-```sh
-claude plugin validate .
-claude plugin eval plugins/mr-feedback --runs 1
-```
+4. Check it from the repo root:
 
-The evals call Claude on your own account. Their test data is made up; please keep real review comments out of this repo.
+   ```sh
+   claude plugin validate .
+   claude plugin eval plugins/mr-feedback --runs 1
+   ```
+
+   The eval uses your own Claude account.
+5. Open a pull request that says what changed and why.
+
+Please keep him independent of any one code host, and never put real review comments, client names or private code in issues, tests or examples.
+
+**Up next:** `check`, which compares your diff with the rules before you open a PR. It will warn, never block.
+
+## License
+
+[MIT](LICENSE)
