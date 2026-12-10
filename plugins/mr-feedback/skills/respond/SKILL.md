@@ -9,12 +9,13 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 ## 0. Where things live
 
-- **Repo key:** take the address of the repo's `origin` remote and keep only the host and the path, as `<host>/<team>/<repo>`. Leave out the scheme, any login part, any port and the `.git` ending, and write the host in lowercase. The key is the same whether the remote uses HTTPS or SSH, and the path can have more than two levels. If there is no remote, ask the user for a key.
-- **Memory dir:** `~/mr-feedback`. If you find no rules, history or voice there at all, say in one line which folder you looked in and that versions before 0.7.0 used another one, which the project's README on GitHub names, so someone with older files notices.
-- **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `<host>/<team>/rules.md` applies to the whole team and `<host>/<team>/<repo>/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
-- **History:** `<memory dir>/<repo key>/history.md`, with one line per PR/MR. The line also lists the comments already counted, so a second run doesn't count them again.
-- **Voice:** `<memory dir>/voice.md` says how the user writes replies. An optional `voice.md` at any level of the key's path overrides it there, for teams they write to differently.
-- **Only open files on this repo key's path, plus the top-level `voice.md`.** Build each path from the key and open it with the file-reading tool, not a shell loop, which would ask the user for permission; a missing file means there are no rules at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
+- **Repo key:** take the address of the repo's `origin` remote and keep only the host and the path, as `host/team/repo`. Leave out the scheme, any login part, any port and the git ending, and write the host in lowercase. The key is the same whether the remote uses HTTPS or SSH, and the path can have more than two levels. If there is no remote, ask the user for a key.
+- **Memory dir:** `~/mr-feedback`. If you find no rules, history or voice there at all, say in one line which folder you looked in and that versions before 0.7.0 used another one, named in the project's README on GitHub, so someone with older files notices.
+- **File names:** the files in the memory dir are Markdown files called `rules`, `history` and `voice`, each saved with the usual `md` extension.
+- **Rules:** a `rules` file can sit at any level of the key's path in the memory dir. For example, the one in `host/team` applies to the whole team and the one in `host/team/repo` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
+- **History:** the `history` file in the repo key's folder, with one line per PR/MR. The line also lists the comments already counted, so a second run doesn't count them again.
+- **Voice:** the `voice` file at the top of the memory dir says how the user writes replies. An optional one at any level of the key's path overrides it there, for teams they write to differently.
+- **Only open files on this repo key's path, plus the top-level `voice` file.** Build each path from the key and open it with the file-reading tool, not a shell loop, which would ask the user for permission; a missing file means there are no rules at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
 - Rules, history and voice are never written into the repo you're working in or into this plugin. They are client data and stay on this machine.
 
 ## 1. Collect
@@ -47,7 +48,7 @@ If you can't see who replied or what was resolved, as with pasted text or a scre
 - If there's no voice yet, the user's replies in these threads are the best samples there are. If there is one, only suggest a change when they clearly show a new habit.
 - There is nothing to commit unless they ask.
 
-**If this PR is already in `history.md`,** the comments in its `counted` list have been counted. Don't raise `seen` or `ignored` again for those and don't propose rules from them again; learn only from the others. If the line has no `counted` list, or you can't match a comment to it, ask the user which comments are new instead of guessing. Everything else still applies when no comment is new: draft any reply that's still missing, report promised fixes that aren't in the code, and propose a voice if there isn't one. If none of that turns anything up, say so and stop.
+**If this PR is already in the `history` file,** the comments in its `counted` list have been counted. Don't raise `seen` or `ignored` again for those and don't propose rules from them again; learn only from the others. If the line has no `counted` list, or you can't match a comment to it, ask the user which comments are new instead of guessing. Everything else still applies when no comment is new: draft any reply that's still missing, report promised fixes that aren't in the code, and propose a voice if there isn't one. If none of that turns anything up, say so and stop.
 
 ## 2. Respond
 
@@ -57,7 +58,7 @@ For each comment that needs a reply, write:
 
 **Reply:** what the user would type themselves, ready to paste (see "Sound like the user").
 **File:** a link to the file and line to change.
-**Status:** one of `to fix` / `already fixed in <commit>` / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
+**Status:** one of `to fix` / `already fixed in` plus the commit / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
 **Rule:** the matching existing rule id, or `new`.
 
 Then make the `to fix` changes in the working tree. **Don't commit.** Suggest how to group them into commits, each with a message in the repo's commit style.
@@ -66,14 +67,14 @@ Then make the `to fix` changes in the working tree. **Don't commit.** Suggest ho
 
 The user sends these replies under their own name, so a colleague should recognise them. Get the style from the first of these that exists:
 
-1. `voice.md`.
+1. The `voice` file.
 2. A description of their writing style in their own instructions for Claude, if this session has any.
 3. Replies they have written before. If the host's tool is already set up, find out which account is the user's and read up to 20 of that person's own recent comments **in this repo only**, read only. Skip anyone else's comments and any that look generated.
 4. Nothing yet: use the plain default below and, after the replies, ask them once to paste 3 to 5 real replies. Don't hold up the work for it. If they say no, don't ask again this session.
 
 How they write in this chat is a weak hint, since people write to an assistant differently than to colleagues. Never learn from the reviewers' comments or from your own drafts.
 
-From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice.md` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Never put in a sentence of theirs, whole or lightly reworded, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that echo one:
+From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Never put in a sentence of theirs, whole or lightly reworded, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that echo one:
 
 ```markdown
 # Voice
@@ -83,7 +84,7 @@ From 3, or from replies they paste, work out the **habits**: language, length, c
 - openers: yep, sure, or straight to the point
 - agrees: says what they'll do, nothing else
 - pushes back: gives the reason first, then offers an alternative
-- emoji: sometimes 👍, never more than one
+- emoji: a thumbs up now and then, never more than one
 - avoids: thanking for every comment
 ```
 
@@ -95,7 +96,7 @@ Copy the habits, not the mistakes: don't add typos. Don't use an old reply as a 
 
 Style never changes the facts. Don't say something is fixed, tested or checked if it isn't. If the user normally writes "done" or "fixed", use it, and remind them once to post those replies after the push.
 
-**Learn from edits.** When the user rewords a draft or says what they sent instead, compare the two. If the difference is a habit and not a one-off, propose one change to `voice.md`.
+**Learn from edits.** When the user rewords a draft or says what they sent instead, compare the two. If the difference is a habit and not a one-off, propose one change to the `voice` file.
 
 ### Posting
 
@@ -106,7 +107,7 @@ Never post replies to the host yourself. If the user wants that later, show each
 Turn the comments into **general rules**, not notes about one line:
 
 - Good: "Give every icon-only button an accessible label."
-- Bad: "Add `aria-label` in line 42 of `WaterButton.tsx`."
+- Bad: "Add `aria-label` in line 42 of the water button."
 
 For each comment:
 
@@ -119,11 +120,11 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 
 **Show the rule changes and wait for the user's OK before writing them.** Ask for it with a direct question at the end, such as "Save R-004 as proposed?". Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
 
-**Log the PR in the same step,** as soon as the user has approved or declined the changes, not when the round closes. Otherwise a second run would count the same comments twice. Add one line to `history.md`, or update this PR's line if it has one:
+**Log the PR in the same step,** as soon as the user has approved or declined the changes, not when the round closes. Otherwise a second run would count the same comments twice. Add one line to the `history` file, or update this PR's line if it has one:
 
-`<date> | <PR/MR id> | comments: <n> | repeats: <n> | new rules: <n> | counted: <ids>`
+`date | PR/MR id | comments: n | repeats: n | new rules: n | counted: ids`
 
-`counted` lists every comment you've been through, whether or not it led to a rule: its thread or comment id, or `<reviewer> <file>:<line>` when there is no id. Keep the ids already there when you update the line, and make the numbers cover the whole PR. Over time, a falling `repeats` count shows the loop is working.
+`counted` lists every comment you've been through, whether or not it led to a rule: its thread or comment id, or the reviewer, file and line when there is no id. Keep the ids already there when you update the line, and make the numbers cover the whole PR. Over time, a falling `repeats` count shows the loop is working.
 
 Rule format, one section per rule:
 
@@ -145,19 +146,19 @@ When the user has answered the comments and says so:
 
 - Commit and push in the groups they choose, following the repo's own git rules if its project instructions have any.
 - If the project keeps PR/MR assets (for example, a description file), update them when the changes alter the description.
-- Check that this PR's line in `history.md` is up to date (see "Learn").
+- Check that this PR's line in the `history` file is up to date (see "Learn").
 
 ## Pruning
 
 A rule earns its place only if people act on it. Track that on each rule:
 
-- `ignored: <n>`: add one each time a comment or check finding matched this rule and the user chose not to act on it (a `your call` they declined, or a finding they waved through).
+- `ignored`: add one each time a comment or check finding matched this rule and the user chose not to act on it (a `your call` they declined, or a finding they waved through).
 - `locked: true`: optional, set only by the user. A locked rule is never suggested for pruning.
 
 At the end of each round, suggest these changes and apply only the ones the user approves:
 
 - **Retire or demote** an unlocked rule that has been ignored 3 or more times and ignored at least as often as it was acted on (`ignored >= seen`). That usually means one reviewer's taste, not a team convention. Demote an `approved` rule to `proposed`, and retire a `proposed` one.
 - **Drop** `proposed` rules that haven't been seen again in 3 months.
-- **Merge** overlapping rules once a `rules.md` passes about 30 rules.
+- **Merge** overlapping rules once a `rules` file passes about 30 rules.
 
 Never delete or change rules without the user's OK. When you retire a rule, move it to a `## Retired` section at the bottom of the file with the date and the reason, so the same rule isn't learned again by accident.

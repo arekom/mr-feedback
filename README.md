@@ -90,14 +90,14 @@ Bug reports, ideas and pull requests are welcome. For anything bigger than a sma
    | What | Where |
    |---|---|
    | What he does | `plugins/mr-feedback/skills/respond/SKILL.md` |
-   | Tests | `plugins/mr-feedback/evals/` |
+   | Tests | `evals/` |
    | Website | `docs/` |
 
 4. Check it from the repo root:
 
    ```sh
    claude plugin validate .
-   claude plugin eval plugins/mr-feedback --runs 1
+   ./scripts/eval.sh --runs 1
    ```
 
    The eval uses your own Claude account.
