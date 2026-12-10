@@ -4,97 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mr. Feedback</title>
-<meta name="description" content="A Claude Code plugin that answers your PR/MR review, fixes the code and remembers the lesson for next time.">
+<meta name="description" content="A free Claude Code plugin that answers your code review, fixes the code and remembers what your reviewers asked for.">
 <meta property="og:title" content="Mr. Feedback">
-<meta property="og:description" content="A Claude Code plugin that answers your PR/MR review, fixes the code and remembers the lesson for next time.">
-<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=3">
+<meta property="og:description" content="A free Claude Code plugin that answers your code review, fixes the code and remembers what your reviewers asked for.">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=4">
 <meta property="og:url" content="https://arekom.github.io/mr-feedback/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffc629">
-<link rel="icon" href="mascot.svg?v=3" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="hat.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
-<header class="nav"><div class="in">
-  <a class="logo" href="#top"><img src="mascot.svg?v=3" alt="" width="40" height="42">Mr. Feedback</a>
-  <nav><a href="#cast">The comments</a><a href="#how">How it works</a><a href="#faq">Questions</a></nav>
-  <a class="btn dark" href="https://github.com/arekom/mr-feedback">GitHub</a>
-</div></header>
-<main id="top">
-<section class="hero"><div class="in">
-  <h1>Your reviewers said it <span class="once">once<svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 17C50 5 130 3 196 10C140 12 70 17 34 26C80 20 130 19 168 22"/></svg></span>. He remembers.</h1>
-  <p class="lead">Mr. Feedback is a Claude Code plugin. He answers your PR review, fixes the code and keeps the lessons as rules for next time.</p>
-  <div class="cta"><a class="btn dark" href="#install">Install him</a><a class="btn line" href="https://github.com/arekom/mr-feedback">View on GitHub</a></div>
-  <div class="stage" id="stage" data-who="ditto">
-    <div class="bar"><b>Plant watering app, PR 42</b><button type="button" class="pause" id="pause" aria-label="Pause the demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5 2.5 17 10 5 17.5z"/></svg></button></div>
-    <p class="vh">Demo: Mr. Feedback works through four review comments. Two reviewers ask for a label on an icon button, so he fixes it and saves a rule. A request for a greener icon is fixed without a rule. A repeated comment about loading all photos at once sharpens an existing rule. A request to rewrite the app in Rust is left to you.</p>
-    <div class="set" aria-hidden="true">
-      <div class="say ask" id="ask"><b>Lee and Kim</b><span>This button is just an icon. Screen readers can’t tell what it does.</span></div>
-      <div class="say ans" id="ans">Two reviewers, one rule. I’ve given it a label.</div>
-      <div class="who one w-ditto"><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span>Lee and Kim</span><em></em></div>
-      <div class="who one w-nit"><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span>Sam</span><em></em></div>
-      <div class="who w-mr"><span class="ch mr " aria-hidden="true"><img src="img/mr-body.svg?v=3" alt=""><i style="left:37.7%;top:55.9%"></i><i style="left:62.3%;top:55.9%"></i><img class="stache" src="img/mr-stache.svg" alt=""><img class="hat" src="img/mr-hat.svg?v=3" alt=""></span></div>
-      <div class="who one w-loop"><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span>Kim, again</span><em></em></div>
-      <div class="who one w-block"><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span><span>Max</span><em></em></div>
-    </div>
-    <div class="act" aria-hidden="true"><p id="note">Save “Label icon buttons” as a rule?</p><div><span class="btn line" id="no">Skip</span><span class="btn red" id="yes">Save rule</span></div></div>
-    <svg class="hand" id="hand" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2v23l6-5 4 10 5-2-4-10h8z"/></svg>
-  </div>
-</div></section>
-
-<section class="cast" id="cast"><div class="in">
-  <div class="head"><h2>He’s met every kind of comment</h2><p>Not every remark deserves a rule. He knows which ones do. Poke them, they don’t bite.</p></div>
-  <ul><li class="c-plus"><button type="button" data-say="New here! Be gentle."><span class="pop" aria-hidden="true">New here! Be gentle.</span><span class="ch plus " aria-hidden="true"><img src="img/plus.svg" alt=""><i style="left:40%;top:46%"></i><i style="left:60%;top:46%"></i></span><span class="vh">Say hi to the new one</span></button><h3>The new one</h3><p>Nobody has raised it before.</p><p class="does">He proposes a rule and waits for your yes.</p></li><li class="c-ditto"><button type="button" data-say="What they said. What they said."><span class="pop" aria-hidden="true">What they said. What they said.</span><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span class="vh">Say hi to the echo</span></button><h3>The echo</h3><p>Two reviewers say the same thing.</p><p class="does">He merges them into one rule and suggests approving it.</p></li><li class="c-loop"><button type="button" data-say="Miss me?"><span class="pop" aria-hidden="true">Miss me?</span><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span class="vh">Say hi to the repeat</span></button><h3>The repeat</h3><p>It came up before, and here it is again.</p><p class="does">He says so, counts it and suggests a sharper rule.</p></li><li class="c-nit"><button type="button" data-say="Just one tiny thing…"><span class="pop" aria-hidden="true">Just one tiny thing…</span><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span class="vh">Say hi to the nit</span></button><h3>The nit</h3><p>A matter of taste, or only about this feature.</p><p class="does">He fixes it and leaves the rules alone.</p></li><li class="c-block"><button type="button" data-say="Rewrite everything."><span class="pop" aria-hidden="true">Rewrite everything.</span><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span><span class="vh">Say hi to the grump</span></button><h3>The grump</h3><p>You don’t agree with this one.</p><p class="does">He marks it as your call and says why.</p></li></ul>
-</div></section>
-
-<section class="how" id="how"><div class="in">
-  <div class="head"><h2>One review in, one lesson out</h2><p>You run one command. He does the legwork and stops wherever the decision is yours.</p></div>
-  <ol>
-    <li><h3>Hand him the review</h3><p>A link, a screenshot or pasted comments, from any code host.</p>
-      <div class="ui"><div class="shot"><i></i><i></i><i></i><span>review.png</span></div><div class="prompt">/mr-feedback:respond <mark>PR 42</mark></div></div></li>
-    <li><h3>He replies and fixes</h3><p>Each comment gets a drafted reply and a fix you can check before it’s committed.</p>
-      <div class="ui"><blockquote>This button needs a label.</blockquote><div class="reply">I’ll add one for screen readers.</div><pre><del>- &lt;button&gt;&lt;Drop /&gt;&lt;/button&gt;</del><ins>+ &lt;button aria-label="Water"&gt;</ins><ins>+   &lt;Drop /&gt;&lt;/button&gt;</ins></pre></div></li>
-    <li><h3>You approve the rule</h3><p>Say yes and it’s there for the next review. Say no and it’s gone.</p>
-      <div class="ui"><div class="rule"><b>R-004 Label icon buttons</b><span>seen: 2 (Lee, Kim)</span><span>check: buttons with an icon and no aria-label</span><em>approved</em></div></div></li>
-  </ol>
-</div></section>
-
-<section class="learn" id="style"><div class="in">
-  <div class="head"><h2>He learns how you write</h2><p>The replies go out under your name, so they should sound like you and not like a robot.</p></div>
-  <div class="duo">
-    <ol>
-      <li><h3>From your real replies</h3><p>He looks at your own past comments in that repo, or you paste 3 to 5 replies you’ve sent.</p></li>
-      <li><h3>You approve it</h3><p>He shows you the habits he noticed, such as length, tone, emoji and how you push back. He saves them only if you agree.</p></li>
-      <li class="now"><h3>From your edits</h3><p>Tell him what you really sent, and he suggests an update.</p></li>
-    </ol>
-    <div class="scene" id="scene" data-step="3">
-      <p class="vh">Demo: Mr. Feedback reads three short replies you’ve sent, notes your habits and saves them when you agree. He then drafts “yep, will lazy-load them”. You send “yep, on it 👍” instead, and he adds that to his notes.</p>
-      <button type="button" class="pause" id="pause2" aria-label="Pause the writing style demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/><path class="i-play" d="M5 2.5 17 10 5 17.5z"/></svg></button>
-      <div class="past" aria-hidden="true"><b>Replies you’ve sent</b><p>yep, missed that one. will fix</p><p>will do 👍</p><p>hm, it’s max 10 items. ok to leave?</p></div>
-      <div class="thread" aria-hidden="true"><div class="say from"><b>Kim</b>All the plant photos load at once.</div><div class="say draft sent"><b id="label">You sent</b><span id="typed">yep, on it 👍</span></div></div>
-      <div class="say hush" id="hush" aria-hidden="true">Sound like you?</div>
-      <div class="reader" aria-hidden="true"><span class="ch mr " aria-hidden="true"><img src="img/mr-body.svg?v=3" alt=""><i style="left:37.7%;top:55.9%"></i><i style="left:62.3%;top:55.9%"></i><img class="stache" src="img/mr-stache.svg" alt=""><img class="hat" src="img/mr-hat.svg?v=3" alt=""></span></div>
-      <div class="book" aria-hidden="true"><b>Your style</b><ul><li class="in3">short, all lowercase</li><li class="in3">one emoji at most</li><li class="in3">gives a reason, then asks</li><li class="in3">no “Great catch!”</li><li class="in3 new">likes “on it”</li></ul><span class="btn dark" id="keep">Save</span><em class="on">saved</em></div>
-      <svg class="hand" id="hand2" viewBox="0 0 28 32" aria-hidden="true"><path d="M3 2v23l6-5 4 10 5-2-4-10h8z"/></svg>
-    </div>
-  </div>
-</div></section>
-
-<section class="faq" id="faq"><div class="in">
-  <h2>Fair questions</h2><div><details open><summary>Can he post replies or commit on his own?</summary><p>He never posts replies: you get drafts and send them yourself. He commits only after you’ve answered the review, in the groups you choose.</p></details><details><summary>Where do the rules live?</summary><p>In plain Markdown files on your machine, under <code>~/mr-feedback</code>. Each team and repo has its own, so one client’s rules never end up in another’s repo.</p></details><details><summary>What if a reviewer is wrong?</summary><p>Tell him you’re not doing it. If you keep ignoring a rule, he suggests dropping it. One person’s taste shouldn’t become a convention.</p></details></div>
-</div></section>
-
-<section class="end" id="install"><div class="in">
-  <h2>Put him to work</h2>
-  <p>Run these in the repo where you want him, then start a new Claude Code session.</p>
-  <div class="cmd"><code><span>claude plugin marketplace add arekom/mr-feedback</span><span>claude plugin install mr-feedback@mr-feedback --scope local</span></code><button type="button" class="copy">Copy</button></div>
-  <div class="crew"><span class="ch plus " aria-hidden="true"><img src="img/plus.svg" alt=""><i style="left:40%;top:46%"></i><i style="left:60%;top:46%"></i></span><span class="ch ditto " aria-hidden="true"><img src="img/ditto.svg" alt=""><i style="left:20%;top:39%"></i><i style="left:35%;top:39%"></i><i style="left:65%;top:39%"></i><i style="left:80%;top:39%"></i></span><span class="ch mr " aria-hidden="true"><img src="img/mr-body.svg?v=3" alt=""><i style="left:37.7%;top:55.9%"></i><i style="left:62.3%;top:55.9%"></i><img class="stache" src="img/mr-stache.svg" alt=""><img class="hat" src="img/mr-hat.svg?v=3" alt=""></span><span class="ch loop " aria-hidden="true"><img src="img/loop.svg" alt=""><i style="left:40%;top:70%"></i><i style="left:58%;top:70%"></i></span><span class="ch nit " aria-hidden="true"><img src="img/nit.svg" alt=""><i style="left:41%;top:63%"></i><i style="left:59%;top:63%"></i></span><span class="ch block " aria-hidden="true"><img src="img/block.svg" alt=""><i style="left:38%;top:54%"></i><i style="left:62%;top:54%"></i></span></div>
-</div></section>
+<header><a class="logo" href="./"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr. Feedback</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
+<main>
+  <section class="hero">
+    <h1>Mr. Feedback answers your code review, fixes the code and remembers what your reviewers asked for.</h1>
+    <div class="cta"><a class="btn" href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add to Claude</a><span class="soft">Available in Anthropic’s directory</span></div>
+  </section>
+  <section class="rows">
+    <div class="row wide"><h2>What</h2><div>
+      <p class="big">A free Claude Code plugin. He drafts your replies, fixes the code and keeps the useful comments as rules.</p>
+      <div class="ex">
+        <div><h3>Your reviewer writes <span>on PR 42</span></h3>
+<pre class="code"><span class="n">15</span> {plants.map(p =&gt; (
+<span class="n">16</span>   &lt;li key={p.id}&gt;
+<span class="n">17</span>     &lt;img src={p.photo} /&gt;</pre>
+          <p class="note1"><b>Kim</b>200 photos at once. Lazy‑load them, please.</p>
+<pre class="code"><span class="n">18</span>     &lt;h3&gt;{p.name}&lt;/h3&gt;
+<span class="n">19</span>   &lt;/li&gt;</pre></div>
+        <div><h3>Mr. Feedback hands you</h3>
+          <dl><div><dt>A reply, the way you write</dt><dd>yep, will lazy-load them</dd></div>
+          <div><dt>A fix, not committed yet</dt><dd><pre class="code"><span class="del">- &lt;img src={p.photo} /&gt;</span><span class="add">+ &lt;img src={p.photo} loading="lazy" /&gt;</span></pre></dd></div>
+          <div><dt>A rule, if you approve it</dt><dd>Lazy-load images in long lists</dd></div></dl></div>
+      </div></div></div>
+    <div class="row"><h2>Why</h2><div><p class="big">Because you’ve heard that comment before.</p><p class="soft note">He keeps the rules for each repo and tells you when a comment is a repeat, so you can stop it coming back.</p></div></div>
+    <div class="row"><h2>How</h2><div><p class="big">Give him a link, a screenshot or pasted comments.</p><p class="soft note">He drafts the replies in your style and makes the fixes. You check them. Works with any code host.</p></div></div>
+    <div class="row"><h2>Who decides</h2><div><p class="big">You do.</p><p class="soft note">He never posts a reply. He commits when you say the round is done, and saves only the rules you approve.</p></div></div>
+    <div class="row"><h2>Where it’s kept</h2><div><p class="big">On your computer, in plain text files.</p><p class="soft note">He has no server. Each repo has its own rules, so one client’s never turn up in another’s.</p></div></div>
+    <div class="row"><h2>How much</h2><div><p class="big">Nothing extra.</p><p class="soft note">He uses your Claude plan or API account, like the rest of your Claude Code work.</p></div></div>
+    <div class="row" id="install"><h2>Install</h2><div>
+      <p class="big">Add him from Anthropic’s directory.</p>
+      <div class="cta"><a class="btn" href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add to Claude</a></div>
+      <div class="then"><p>Then start Claude Code on your PR’s branch and type:</p>
+        <div class="cmd"><code>/mr-feedback:respond</code><button class="copy" type="button">Copy</button></div></div>
+      <details><summary>Using an API key, or don’t see him in Claude Code?</summary>
+        <p class="soft note">The directory adds him through your claude.ai account. Without one, type this in Claude Code instead:</p>
+        <div class="cmd"><code>/plugin install mr-feedback --marketplace arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div></details>
+    </div></div>
+  </section>
 </main>
-<footer><div class="in"><span>Made by <a href="https://github.com/arekom">arekom</a></span><span class="links"><a href="privacy.html">Privacy</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></span></div></footer>
-<script src="app.js?v=5"></script>
+<footer><span>Made by arekom</span><a href="privacy.html">Privacy</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
+<script src="app.js?v=8"></script>
 </body>
 </html>

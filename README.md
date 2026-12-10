@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback with four review comments. Your reviewers said it once. He remembers." width="100%"></a>
+  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback, with a bowler hat. Answers your code review, fixes the code and remembers what your reviewers asked for." width="100%"></a>
 </p>
 
 <p align="center">
@@ -15,19 +15,21 @@ He works with any code host, and in the Claude desktop app, the terminal and VS 
 
 ## Install
 
-Add the marketplace once:
+**[Add to Claude](https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory)**
 
-```sh
-claude plugin marketplace add arekom/mr-feedback
+Mr. Feedback is available in Anthropic's directory. Press **Add**, then start Claude Code signed in with the same claude.ai account. If he isn't there yet, run `/reload-plugins`.
+
+**Using an API key, or want him in one repo only?** Type this in Claude Code instead. It needs version 2.1.275 or later.
+
+```
+/plugin install mr-feedback --marketplace arekom/mr-feedback
 ```
 
-Then install the plugin from the repo where you want to use it:
+To turn him on in a single repo, run this in your terminal from that repo. The setting goes into `.claude/settings.local.json`, so keep that file out of git.
 
 ```sh
-claude plugin install mr-feedback@mr-feedback --scope local
+claude plugin install mr-feedback --marketplace arekom/mr-feedback --scope local
 ```
-
-`--scope local` turns the plugin on for you in that repo only. The setting goes into `.claude/settings.local.json`, so keep that file out of git.
 
 ## Use it
 
