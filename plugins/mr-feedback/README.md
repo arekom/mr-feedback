@@ -22,7 +22,7 @@ Add a PR link, a screenshot or pasted comments, from any code host. If you've al
 
 ## What he does on his own
 
-- He reads review comments with the tools you already have signed in, and edits files in your working folder.
+- He reads review comments with the tools you already have set up, and edits files in your working folder.
 - He never posts replies, and commits or pushes only when you tell him to.
 - He saves rules and your writing style only after you approve them.
 

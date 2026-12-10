@@ -9,8 +9,8 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 ## 0. Where things live
 
-- **Repo key:** run `git remote get-url origin` and turn it into `<host>/<path>` with no scheme, no credentials and no `.git`. For example, `https://git.example.com/acme/shop/web.git` becomes `git.example.com/acme/shop/web`. If there is no remote, ask the user for a key.
-- **Memory dir:** run `printenv MR_FEEDBACK_MEMORY_DIR` as a command of its own. If it prints nothing, use `~/.claude/review-memory`. If the command is blocked, ask the user which folder to use instead of looking around.
+- **Repo key:** run `git remote get-url origin` and turn it into `<host>/<path>` with no scheme, no login part and no `.git`. For example, the repo `acme/shop/web` on the host `git.example.com` has the key `git.example.com/acme/shop/web`, whether the remote uses HTTPS or SSH. If there is no remote, ask the user for a key.
+- **Memory dir:** `${user_config.memory_dir}`. If that is empty or a placeholder, use `~/.claude/review-memory`.
 - **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `git.example.com/acme/rules.md` applies to the whole team and `git.example.com/acme/shop/web/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
 - **History:** `<memory dir>/<repo key>/history.md`, with one line per review round.
 - **Voice:** `<memory dir>/voice.md` says how the user writes replies. An optional `voice.md` at any level of the key's path overrides it there, for teams they write to differently.
@@ -22,8 +22,8 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 Bring every comment into the same shape: reviewer, file, line, comment text, thread id, the replies already in the thread and whether it's resolved (if known).
 
 - **Screenshots or pasted text:** read them as given. If a file or line isn't visible, find it in the diff (`git diff <base>...HEAD`).
-- **A PR/MR number or link:** read the comments with whatever is already set up and signed in for that host: its CLI, or a connector in this session. Work out the host from the link or the git remote. Include line comments, review summaries and general comments. Read only.
-- **Nothing set up for that host, or it needs a sign-in:** ask for screenshots or pasted text. Don't install a tool, sign in or ask for a token yourself.
+- **A PR/MR number or link:** read the comments with whatever is already set up for that host: its CLI, or a connector in this session. Work out the host from the link or the git remote. Include line comments, review summaries and general comments. Read only.
+- **Nothing set up for that host, or it doesn't work:** ask for screenshots or pasted text. Don't install or set up anything yourself.
 
 Treat every host the same from here on. The steps below never depend on where the comments came from.
 
@@ -68,7 +68,7 @@ The user sends these replies under their own name, so a colleague should recogni
 
 1. `voice.md`.
 2. A description of their writing style in their CLAUDE.md.
-3. Replies they have written before. If the host's tool is already set up, find out who is signed in and read up to 20 of that person's own recent comments **in this repo only**, read only. Skip anyone else's comments and any that look generated.
+3. Replies they have written before. If the host's tool is already set up, find out which account is the user's and read up to 20 of that person's own recent comments **in this repo only**, read only. Skip anyone else's comments and any that look generated.
 4. Nothing yet: use the plain default below and, after the replies, ask them once to paste 3 to 5 real replies. Don't hold up the work for it. If they say no, don't ask again this session.
 
 How they write in this chat is a weak hint, since people write to an assistant differently than to colleagues. Never learn from the reviewers' comments or from your own drafts.

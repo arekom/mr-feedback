@@ -72,7 +72,7 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 - When two rules conflict, the one closest to the repo wins.
 - He suggests approving a rule once it has come from two reviewers or two PRs.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
-- Set `MR_FEEDBACK_MEMORY_DIR` to keep the files somewhere else.
+- To keep the files somewhere else, change **Rules folder** in the plugin's settings (`/config`).
 
 ## Contribute
 
