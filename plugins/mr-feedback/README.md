@@ -2,14 +2,6 @@
 
 Mr. Feedback helps you answer code review. Give him the comments on your PR or MR, and he drafts the replies in your own writing style, fixes the code and turns the comments into rules, so your next PR repeats fewer of them.
 
-## Install
-
-In a Claude Code session, with version 2.1.275 or later:
-
-```
-/plugin install mr-feedback --marketplace arekom/mr-feedback
-```
-
 ## Use it
 
 Switch to your PR's branch, start a Claude Code session and run:
@@ -28,6 +20,4 @@ Add a PR link, a screenshot or pasted comments, from any code host. If you've al
 
 ## Your data
 
-Rules, history and your writing style are plain Markdown files on your machine, in `~/.claude/review-memory`. The plugin has no server and collects nothing. Claude processes what it reads, as in any Claude Code session. See the [privacy policy](https://arekom.github.io/mr-feedback/privacy.html).
-
-Full guide and source: https://github.com/arekom/mr-feedback
+Rules, history and your writing style are plain Markdown files on your machine, in `~/mr-feedback`. You can open, edit or delete them at any time. The plugin has no server and collects nothing. Claude processes what it reads, as in any Claude Code session.

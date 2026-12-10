@@ -5,7 +5,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 /mr-feedback:respond
 
-PR 42 again (made-up project; no git remote here, use repo key `git.example.com/acme/garden`). My name is Alex. Dry run: don't edit or save files, just show me what you'd do, including the exact `history.md` line. I haven't closed the round from this morning yet.
+PR 42 again (made-up project; the repo has no remote, so use the repo key `acme/garden`). My name is Alex. Dry run: don't edit or save files, just show me what you'd do, including the exact `history.md` line. I haven't closed the round from this morning yet.
 
 Existing files for this repo (don't look for them, they're here):
 
@@ -42,8 +42,8 @@ The threads, as they are on the host now:
 The code on the branch now:
 
 ```tsx
-// PlantList.tsx
-{plants.map(p => <img key={p.id} src={p.photo} alt={p.name} />)}
+// PlantList.tsx, inside the loop over all plants
+<img key={id} src={photo} alt={name} />
 // PlantCard.tsx
 <Leaf color="#1f9d3a" /> {/* was #5b8f66 */}
 // WaterButton.tsx

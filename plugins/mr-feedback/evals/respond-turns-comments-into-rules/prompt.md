@@ -5,7 +5,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 /mr-feedback:respond
 
-Review comments on PR 42 (made-up project; no git remote here, use repo key `git.example.com/acme/garden`). Dry run: don't edit files, just show the replies and the rule changes you'd propose. I haven't approved anything yet.
+Review comments on PR 42 (made-up project; the repo has no remote, so use the repo key `acme/garden`). Dry run: don't edit files, just show the replies and the rule changes you'd propose. I haven't approved anything yet.
 
 Existing rules.md for this repo (don't look for the file, it's here):
 

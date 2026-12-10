@@ -1,7 +1,7 @@
 {
   "name": "mr-feedback",
   "displayName": "Mr. Feedback",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Turns PR/MR review comments into replies, fixes and per-repo rules, so the next PR repeats fewer of them.",
   "author": {
     "name": "Arkadiusz Komarnicki"
@@ -14,16 +14,8 @@
     "pull-request",
     "review-comments"
   ],
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./assets/icon.png",
   "documentationUrl": "https://github.com/arekom/mr-feedback#readme",
   "privacyPolicyUrl": "https://arekom.github.io/mr-feedback/privacy.html",
-  "supportUrl": "https://github.com/arekom/mr-feedback/issues",
-  "userConfig": {
-    "memory_dir": {
-      "type": "directory",
-      "title": "Rules folder",
-      "description": "Where he keeps your rules, history and writing style. Leave it as it is unless you want them somewhere else.",
-      "default": "~/.claude/review-memory"
-    }
-  }
+  "supportUrl": "https://github.com/arekom/mr-feedback/issues"
 }

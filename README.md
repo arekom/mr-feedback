@@ -65,14 +65,14 @@ The result is a short `voice.md` next to your rules. It describes habits and nev
 Rules are plain Markdown files on your machine, kept outside your repos:
 
 ```
-~/.claude/review-memory/<host>/<team>/rules.md          # the whole team
-~/.claude/review-memory/<host>/<team>/<repo>/rules.md   # one repo
+~/mr-feedback/<host>/<team>/rules.md          # the whole team
+~/mr-feedback/<host>/<team>/<repo>/rules.md   # one repo
 ```
 
 - When two rules conflict, the one closest to the repo wins.
 - He suggests approving a rule once it has come from two reviewers or two PRs.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
-- To keep the files somewhere else, change **Rules folder** in the plugin's settings (`/config`). Before 0.6.0 this was the `MR_FEEDBACK_MEMORY_DIR` variable, which is no longer read. If you used it, put the same path in the setting.
+- Before 0.7.0 the files were in `~/.claude/review-memory`, or in the folder you had set yourself. If you have files there, copy everything inside that folder to `~/mr-feedback`.
 
 ## Contribute
 
@@ -102,6 +102,8 @@ Bug reports, ideas and pull requests are welcome. For anything bigger than a sma
 
    The eval uses your own Claude account.
 5. Open a pull request that says what changed and why.
+
+Anthropic's directory refuses plugins whose files contain shell commands, web addresses, settings file names or Claude Code options, so keep those out of `plugins/mr-feedback/`. This README is fine.
 
 Please keep him independent of any one code host, and never put real review comments, client names or private code in issues, tests or examples.
 

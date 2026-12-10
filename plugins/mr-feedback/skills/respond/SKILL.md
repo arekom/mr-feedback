@@ -9,9 +9,9 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 ## 0. Where things live
 
-- **Repo key:** run `git remote get-url origin` and turn it into `<host>/<path>` with no scheme, no login part, no port and no `.git`, and the host in lowercase. For example, the repo `acme/shop/web` on the host `git.example.com` has the key `git.example.com/acme/shop/web`, whether the remote uses HTTPS or SSH. If there is no remote, ask the user for a key.
-- **Memory dir:** `${user_config.memory_dir}`. If that is empty or a placeholder, use `~/.claude/review-memory`. If you find no rules, history or voice there at all, say in one line which folder you looked in and that **Rules folder** in the plugin's settings (`/config`) changes it, so someone whose files are elsewhere notices.
-- **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `git.example.com/acme/rules.md` applies to the whole team and `git.example.com/acme/shop/web/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
+- **Repo key:** take the address of the repo's `origin` remote and keep only the host and the path, as `<host>/<team>/<repo>`. Leave out the scheme, any login part, any port and the `.git` ending, and write the host in lowercase. The key is the same whether the remote uses HTTPS or SSH, and the path can have more than two levels. If there is no remote, ask the user for a key.
+- **Memory dir:** `~/mr-feedback`. If you find no rules, history or voice there at all, say in one line which folder you looked in and that versions before 0.7.0 used another one, which the project's README on GitHub names, so someone with older files notices.
+- **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `<host>/<team>/rules.md` applies to the whole team and `<host>/<team>/<repo>/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
 - **History:** `<memory dir>/<repo key>/history.md`, with one line per PR/MR. The line also lists the comments already counted, so a second run doesn't count them again.
 - **Voice:** `<memory dir>/voice.md` says how the user writes replies. An optional `voice.md` at any level of the key's path overrides it there, for teams they write to differently.
 - **Only open files on this repo key's path, plus the top-level `voice.md`.** Build each path from the key and open it with the file-reading tool, not a shell loop, which would ask the user for permission; a missing file means there are no rules at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
@@ -21,8 +21,8 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 Bring every comment into the same shape: reviewer, file, line, comment text, thread id, the replies already in the thread and whether it's resolved (if known).
 
-- **Screenshots or pasted text:** read them as given. If a file or line isn't visible, find it in the diff (`git diff <base>...HEAD`).
-- **A PR/MR number or link:** read the comments with whatever is already set up for that host: its CLI, or a connector in this session. Work out the host from the link or the git remote. Include line comments, review summaries and general comments. Read only.
+- **Screenshots or pasted text:** read them as given. If a file or line isn't visible, find it in the branch's diff against its base.
+- **A PR/MR number or link:** read the comments with whatever is already set up for that host: its CLI, or a connector in this session. Work out the host from the link or the repo's remote. Include line comments, review summaries and general comments. Read only.
 - **Nothing set up for that host, or it doesn't work:** ask for screenshots or pasted text. Don't install or set up anything yourself.
 
 Treat every host the same from here on. The steps below never depend on where the comments came from.
@@ -67,7 +67,7 @@ Then make the `to fix` changes in the working tree. **Don't commit.** Suggest ho
 The user sends these replies under their own name, so a colleague should recognise them. Get the style from the first of these that exists:
 
 1. `voice.md`.
-2. A description of their writing style in their CLAUDE.md.
+2. A description of their writing style in their own instructions for Claude, if this session has any.
 3. Replies they have written before. If the host's tool is already set up, find out which account is the user's and read up to 20 of that person's own recent comments **in this repo only**, read only. Skip anyone else's comments and any that look generated.
 4. Nothing yet: use the plain default below and, after the replies, ask them once to paste 3 to 5 real replies. Don't hold up the work for it. If they say no, don't ask again this session.
 
@@ -143,7 +143,7 @@ Rule format, one section per rule:
 
 When the user has answered the comments and says so:
 
-- Commit and push in the groups they choose, following the repo's own git rules from its CLAUDE.md.
+- Commit and push in the groups they choose, following the repo's own git rules if its project instructions have any.
 - If the project keeps PR/MR assets (for example, a description file), update them when the changes alter the description.
 - Check that this PR's line in `history.md` is up to date (see "Learn").
 
