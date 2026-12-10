@@ -10,9 +10,10 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 ## 0. Where things live
 
 - **Repo key:** run `git remote get-url origin` and turn it into `<host>/<path>` with no scheme, no credentials and no `.git`. For example, `https://git.example.com/acme/shop/web.git` becomes `git.example.com/acme/shop/web`. If there is no remote, ask the user for a key.
-- **Memory dir:** `$MR_FEEDBACK_MEMORY_DIR`, or `~/.claude/review-memory` if that isn't set.
+- **Memory dir:** run `printenv MR_FEEDBACK_MEMORY_DIR` as a command of its own. If it prints nothing, use `~/.claude/review-memory`. If the command is blocked, ask the user which folder to use instead of looking around.
 - **Rules:** a `rules.md` file can sit at any level of the key's path in the memory dir. For example, `git.example.com/acme/rules.md` applies to the whole team and `git.example.com/acme/shop/web/rules.md` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
 - **History:** `<memory dir>/<repo key>/history.md`, with one line per review round.
+- **Only open files on this repo key's path.** Build each path from the key and read it directly; a missing file means there are no rules at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
 - Rules and history are never written into the repo you're working in or into this plugin. They are client data and stay on this machine.
 
 ## 1. Collect
@@ -35,7 +36,7 @@ For each comment, write:
 
 **Reply:** one sentence in future tense ("I'll …"), in the user's own drafting style if their CLAUDE.md describes one.
 **File:** a link to the file and line to change.
-**Status:** one of `to fix` / `already fixed in <commit>` / `your call` (for comments you think are wrong or that need a decision; say why in a few words).
+**Status:** one of `to fix` / `already fixed in <commit>` / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
 **Rule:** the matching existing rule id, or `new`.
 
 Then make the `to fix` changes in the working tree. **Don't commit.** Suggest how to group them into commits, each with a message in the repo's commit style.
@@ -51,7 +52,7 @@ Turn the comments into **general rules**, not notes about one line:
 
 For each comment:
 
-- **It matches an existing rule:** increase its `seen` count, add the reviewer, and update `last_seen`. Say clearly that this is a **repeat**. A repeat means the rule failed to prevent the comment, so suggest a sharper wording for it.
+- **It matches an existing rule:** increase its `seen` count, add the reviewer if they aren't listed yet, and update `last_seen`. Say clearly that this is a **repeat**. A repeat means the rule failed to prevent the comment, so suggest a sharper wording for it.
 - **It matches a retired rule** (in the `## Retired` section): say so, along with why it was retired, and ask whether to bring it back rather than learning it again as new.
 - **It's new:** propose it with `status: proposed`.
 - **It's a one-off about this feature only** (requirements, naming of one thing): don't make a rule. Say so.
