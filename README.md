@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback: remembers what your reviewers said, so your next PR gets fewer repeats" width="100%"></a>
+  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback with four review comments. Your reviewers said it once. He remembers." width="100%"></a>
 </p>
 
 <p align="center">
