@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/demo.gif" alt="Three review comments come in. Mr. Feedback drafts the replies, suggests which rules to keep, then catches the same mistake on the next branch." width="100%"></a>
+  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback, with a bowler hat. Your next PR should be better than your last. A Claude Code plugin that learns from your PR reviews." width="100%"></a>
 </p>
 
 <p align="center">
