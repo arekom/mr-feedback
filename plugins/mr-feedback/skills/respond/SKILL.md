@@ -32,7 +32,7 @@ Skip bot comments (CI, Sonar and the like) unless the user asks for them.
 
 ### Someone else's PR
 
-If the PR's author isn't the user, don't draft replies and don't change the code: neither is theirs. Say whose PR it is in one line and go straight to "Learn", because a colleague's review shows what the team cares about just as well. Count it in the `history` file like any other. Don't learn the user's voice from it, unless they wrote some of the comments themselves. If they want to review the PR rather than learn from it, that's what `/mr-feedback:check` does.
+If the PR's author isn't the user, don't draft replies and don't change the code: neither is theirs. Say whose PR it is in one line and go straight to "Learn", because a colleague's review shows what the team cares about just as well. Count it in the `history` file like any other. Don't learn the user's voice from it, unless they wrote some of the comments themselves. If they want to review the PR rather than learn from it, that's what Mr. Feedback's `check` command does.
 
 If the user is taking the PR over, or says so, treat it as their own. If you can't tell whose it is, as with pasted text, assume it's theirs.
 
@@ -74,7 +74,7 @@ Then make the `to fix` changes in the working tree. **Don't commit.** Suggest ho
 The user sends these replies under their own name, so a colleague should recognise them. Get the style from the first of these that exists:
 
 1. The `voice` file, from the deepest level that has one.
-2. A description of their writing style in their own instructions for Claude, if this session has any.
+2. A description of their writing style in their own instructions for you, if this session has any.
 3. Replies they have written before. If the host's tool is already set up, find out which account is the user's and read up to 20 of that person's own recent comments **in this repo only**, read only. Skip anyone else's comments and any that look generated.
 4. Nothing yet: use the plain default below and, after the replies, ask them once to paste 3 to 5 real replies. Don't hold up the work for it. If they say no, don't ask again this session.
 
@@ -153,7 +153,7 @@ Each rule is its own section: a second-level heading with its id and a short nam
 - check: buttons with an icon, no text and no aria-label
 - why: screen readers announce them as just "button"
 
-`check` says what to look for in a diff. The `/mr-feedback:check` skill reads it before the next PR, so make it concrete. `from` and `why` are what it shows the user, so they can see who asked and what for: put the reviewer's own reason in `why` when they gave one, and don't make one up when they didn't. In `from`, add each PR/MR the comment came up in and keep the older ones. Older rules may have no `from`; add it the next time you update one, from what you know now.
+`check` says what to look for in a diff. Mr. Feedback's `check` command reads it before the next PR, so make it concrete. `from` and `why` are what it shows the user, so they can see who asked and what for: put the reviewer's own reason in `why` when they gave one, and don't make one up when they didn't. In `from`, add each PR/MR the comment came up in and keep the older ones. Older rules may have no `from`; add it the next time you update one, from what you know now.
 
 ## 4. Close the round
 

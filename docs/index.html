@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mr. Feedback: a Claude Code plugin that learns from your PR reviews</title>
-<meta name="description" content="Address PR feedback, keep your team’s coding conventions as rules and check your next PR against them. Free and open source for Claude Code.">
-<meta property="og:title" content="Mr. Feedback: a Claude Code plugin that learns from your PR reviews">
-<meta property="og:description" content="Address PR feedback, keep your team’s coding conventions as rules and check your next PR against them. Free and open source for Claude Code.">
-<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=5">
+<title>Mr. Feedback: a plugin for Claude Code and Codex that learns from your PR reviews</title>
+<meta name="description" content="Address PR feedback, keep your team’s coding conventions as rules and check your next PR against them. Free and open source for Claude Code and Codex.">
+<meta property="og:title" content="Mr. Feedback: a plugin for Claude Code and Codex that learns from your PR reviews">
+<meta property="og:description" content="Address PR feedback, keep your team’s coding conventions as rules and check your next PR against them. Free and open source for Claude Code and Codex.">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=6">
 <meta property="og:url" content="https://arekom.github.io/mr-feedback/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -23,8 +23,8 @@
 <main>
   <section class="hero">
     <h1>Your next PR should be <span class="red">better</span> than your last.</h1>
-    <p class="lead">Mr.&nbsp;Feedback is a Claude Code plugin that helps you address review comments and remembers what your team cares about, from coding conventions to the feedback that keeps coming up.</p>
-    <div class="cta"><a class="btn" href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add to Claude</a><button class="btn" type="button" disabled>Add to Codex <span class="badge">Coming soon</span></button><span class="soft">Free and open source.</span></div>
+    <p class="lead">Mr.&nbsp;Feedback is a plugin for Claude Code and Codex that helps you address review comments and remembers what your team cares about, from coding conventions to the feedback that keeps coming up.</p>
+    <div class="cta"><a class="btn" href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add to Claude</a><a class="btn" href="#codex">Add to Codex</a><span class="soft">Free and open source.</span></div>
   </section>
   <section class="rows">
     <div class="row"><h2>What</h2><div class="scene">
@@ -102,14 +102,14 @@
         </div>
       </div>
       <p class="soft note more">Reviewing someone else’s PR? Give <code>check</code> the link and it drafts comments for them instead, in your writing style. You post the ones you agree with.</p></div></div>
-    <div class="row"><h2>Why</h2><div><p class="big">You’ve had this comment before.</p><p class="soft note">Claude can already fix PR comments if you paste them in. It just doesn’t have a list of what your reviewers have asked for in this repo, with the parts you didn’t agree with left out.</p><p class="soft note">If the same comment turns up again anyway, Mr.&nbsp;Feedback tells you it’s a repeat and suggests a clearer rule.</p></div></div>
-    <div class="row"><h2>How</h2><div><p class="big">Use it with your existing workflow.</p><p class="soft note">After a review, pass in a PR link, drop in a screenshot or just paste the comments into Claude Code. For a link, Claude Code needs a CLI or connector for your code host. The other two work wherever your team hosts its code.</p><p class="soft note">Already have a few PRs behind you? Run it on one you’ve finished, or on a colleague’s. It’ll go straight to the rules, so you don’t have to start from scratch.</p></div></div>
+    <div class="row"><h2>Why</h2><div><p class="big">You’ve had this comment before.</p><p class="soft note">Claude and Codex can already fix PR comments if you paste them in. They just don’t have a list of what your reviewers have asked for in this repo, with the parts you didn’t agree with left out.</p><p class="soft note">If the same comment turns up again anyway, Mr.&nbsp;Feedback tells you it’s a repeat and suggests a clearer rule.</p></div></div>
+    <div class="row"><h2>How</h2><div><p class="big">Use it with your existing workflow.</p><p class="soft note">After a review, pass in a PR link, drop in a screenshot or just paste the comments. For a link, you need a CLI or connector for your code host. The other two work wherever your team hosts its code.</p><p class="soft note">Already have a few PRs behind you? Run it on one you’ve finished, or on a colleague’s. It’ll go straight to the rules, so you don’t have to start from scratch.</p></div></div>
     <div class="row"><h2>Who decides</h2><div><p class="big">It’s still your PR.</p><p class="soft note">You review the changes, choose what gets committed or pushed and post the replies yourself. Rules aren’t saved until you’ve said yes. If you keep ignoring one, Mr.&nbsp;Feedback will suggest dropping it.</p></div></div>
     <div class="row"><h2>Where it’s kept</h2><div class="scene"><p class="big">It’s just Markdown.</p><p class="soft note">Rules live in <code>~/mr-feedback</code> on your machine, next to a short file about how you write. Open, edit or delete them whenever you like.</p><p class="soft note">What works in one repo might not be how another team does things, so every team and repo gets its own file. If two rules disagree, the repo’s wins.</p>
       <div class="scopes"><div class="saved"><div class="path"><code>acme/rules.md</code><span>Whole team</span></div><div class="md"><p>Add a test with every bug fix</p><p>Ask before adding a dependency</p></div></div>
         <div class="saved"><div class="path"><code>acme/shop/rules.md</code><span>One repo</span></div><div class="md"><p>Keep API calls in hooks</p><p>Use TanStack Query for server state</p></div></div></div>
-      <p class="soft note">There’s no Mr.&nbsp;Feedback backend and no telemetry in the plugin. Claude still processes your code and comments, same as in any Claude Code session.</p></div></div>
-    <div class="row"><h2>How much</h2><div><p class="big">Nothing extra.</p><p class="soft note">Mr.&nbsp;Feedback is MIT licensed. It runs on your existing Claude subscription or API account, so reviews count towards your normal usage.</p></div></div>
+      <p class="soft note">There’s no Mr.&nbsp;Feedback backend and no telemetry in the plugin. Claude or Codex still processes your code and comments, same as in any other session.</p></div></div>
+    <div class="row"><h2>How much</h2><div><p class="big">Nothing extra.</p><p class="soft note">Mr.&nbsp;Feedback is MIT licensed. It runs on the Claude or OpenAI account you already use, so reviews count towards your normal usage.</p></div></div>
     <div class="row"><h2>Why I built this</h2><div>
       <p class="note">I was already using Claude Code to help me go through PR comments. It was useful, but every new review felt like starting from scratch.</p>
       <p class="note">A lot of the feedback I received wasn’t really about that particular PR. It was about how my team liked to do things, and I wanted Claude to remember some of that.</p>
@@ -126,8 +126,11 @@
       <details><summary>Using an API key, or can’t see it in Claude Code?</summary>
         <p class="soft note">Plugins from the directory sync through your claude.ai account. If you don’t sign in with one, run this in Claude Code 2.1.275 or later instead:</p>
         <div class="cmd"><code>/plugin install mr-feedback --marketplace arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div></details>
-      <p class="soft note more">Using Codex? Support is coming soon.</p>
-      <p class="soft note">The <a href="docs/">docs</a> cover all the commands, the rule format and where everything’s stored.</p>
+      <div class="then" id="codex"><p><b>Using Codex?</b> Run these in your terminal, then start a new session:</p>
+        <div class="cmd"><code>codex plugin marketplace add arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div>
+        <div class="cmd"><code>codex plugin add mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
+        <p>The commands start with a dollar sign there: <code>$mr-feedback:respond</code>, <code>$mr-feedback:check</code> and <code>$mr-feedback:rules</code>.</p></div>
+      <p class="soft note more">The <a href="docs/">docs</a> cover all the commands, the rule format and where everything’s stored.</p>
     </div></div>
   </section>
 </main>

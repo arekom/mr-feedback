@@ -7,7 +7,7 @@
 <meta name="description" content="How to install Mr. Feedback, what /mr-feedback:respond and /mr-feedback:check do, and how rules are stored.">
 <meta property="og:title" content="Docs · Mr. Feedback">
 <meta property="og:description" content="How to install Mr. Feedback, what /mr-feedback:respond and /mr-feedback:check do, and how rules are stored.">
-<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=5">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=6">
 <meta property="og:url" content="https://arekom.github.io/mr-feedback/docs/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -24,22 +24,26 @@
     <p class="lead">Three commands and a folder of Markdown files. Here’s what each one does.</p>
     <nav aria-label="On this page"><ul class="toc"><li><a href="#install">Install</a></li><li><a href="#respond">/mr-feedback:respond</a></li><li><a href="#check">/mr-feedback:check</a></li><li><a href="#rules-command">/mr-feedback:rules</a></li><li><a href="#rules">Rules</a></li><li><a href="#files">Files</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove">Update or remove</a></li></ul></nav></section>
   <section class="rows">
-    <div class="row" id="install"><h2>Install</h2><div class="doc"><h3>From Anthropic’s directory</h3>
+    <div class="row" id="install"><h2>Install</h2><div class="doc"><h3>Claude Code, from Anthropic’s directory</h3>
 <p><a href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add it to Claude</a>, then start a new session in Claude Code, signed in with the same claude.ai account. Sessions you already had open may not show the commands. In the terminal, you can run <code>/reload-plugins</code> instead.</p>
 <p>If your terminal uses a different Claude account, install it there too: run <code>/plugin</code> and search for “feedback”.</p>
-<h3>From GitHub</h3>
+<h3>Claude Code, from GitHub</h3>
 <p>Use this if you work with an API key. Run it in Claude Code 2.1.275 or later:</p>
 <div class="cmd"><code>/plugin install mr-feedback --marketplace arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div>
-<h3>In one repo only</h3>
+<h3>Claude Code, in one repo only</h3>
 <p>Run this in your terminal from that repo. It needs Claude Code 2.1.292 or later, and the setting goes into <code>.claude/settings.local.json</code>, so keep that file out of git.</p>
 <div class="cmd"><code>claude plugin install mr-feedback --marketplace arekom/mr-feedback --scope local</code><button class="copy" type="button">Copy</button></div>
-<h3>In Codex</h3>
-<p>Coming soon. For now, Mr.&nbsp;Feedback works in Claude Code.</p></div></div>
+<h3 id="codex">Codex</h3>
+<p>Run these in your terminal, then start a new Codex session:</p>
+<div class="cmd"><code>codex plugin marketplace add arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div>
+<div class="cmd"><code>codex plugin add mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
+<p>In Codex the commands start with a dollar sign: <code>$mr-feedback:respond</code>, <code>$mr-feedback:check</code> and <code>$mr-feedback:rules</code>. Everything else on this page works the same way. Your rules live outside the repo, so Codex asks before it saves them.</p>
+<p>Both apps use the same files, so rules you save in one are there in the other.</p></div></div>
     <div class="row" id="respond"><h2><code>/mr-feedback:respond</code></h2><div class="doc"><p class="lead">Run it after a review, on the PR’s branch. It works through the comments with you and suggests rules from them.</p>
 <div class="cmd"><code>/mr-feedback:respond</code><button class="copy" type="button">Copy</button></div>
 <h3>What you can give it</h3>
 <table><thead><tr><th>Input</th><th>Needs</th></tr></thead><tbody>
-<tr><td>A PR or MR link, or its number</td><td>A CLI or connector for your code host that already works in Claude Code</td></tr>
+<tr><td>A PR or MR link, or its number</td><td>A CLI or connector for your code host that already works in Claude Code or Codex</td></tr>
 <tr><td>Screenshots</td><td>Nothing</td></tr>
 <tr><td>Pasted comments</td><td>Nothing</td></tr></tbody></table>
 <h3>What you get</h3>
@@ -139,7 +143,7 @@ R-001 Keep API calls in hooks   approved, raised 3 times (Kim, Lee)
 <p>There’s no built-in sync. The files are yours to copy, but they can contain reviewers’ names, so check before you pass them on.</p>
 <h3>Coming from a version before 0.7.0</h3>
 <p>Files used to be in <code>~/.claude/review-memory</code>, or a folder you’d set. Copy everything inside it to <code>~/mr-feedback</code>.</p></div></div>
-    <div class="row" id="privacy"><h2>Privacy</h2><div class="doc"><p>The plugin has no backend and collects no telemetry. Claude processes your code and comments, as in any Claude Code session. The <a href="../privacy.html">privacy policy</a> lists what’s read and saved.</p></div></div>
+    <div class="row" id="privacy"><h2>Privacy</h2><div class="doc"><p>The plugin has no backend and collects no telemetry. Claude or Codex processes your code and comments, as in any other session. The <a href="../privacy.html">privacy policy</a> lists what’s read and saved.</p></div></div>
     <div class="row" id="remove"><h2>Update or remove</h2><div class="doc"><p>An update takes effect in your next session, and your rules stay as they are. How you update depends on how you installed it.</p>
 <h3>Added with “Add to Claude”</h3>
 <p>It follows your claude.ai account, so start a new session to get the latest version. To remove it, go to your Claude plugin settings.</p>
@@ -152,6 +156,9 @@ R-001 Keep API calls in hooks   approved, raised 3 times (Kim, Lee)
 <div class="cmd"><code>claude plugin update mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
 <div class="cmd"><code>claude plugin uninstall mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
 <p>If you installed it for one repo, add <code>--scope local</code>.</p>
+<h3>In Codex</h3>
+<div class="cmd"><code>codex plugin marketplace upgrade mr-feedback</code><button class="copy" type="button">Copy</button></div>
+<div class="cmd"><code>codex plugin remove mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
 <h3>Your rules</h3>
 <p>Removing the plugin leaves <code>~/mr-feedback</code> in place, so delete that folder too if you don’t want to keep your rules.</p>
 <p>Something not working? <a href="https://github.com/arekom/mr-feedback/issues">Open an issue on GitHub</a>.</p></div></div>

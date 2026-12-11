@@ -16,7 +16,7 @@ You only compare changes with saved rules. You are not a reviewer: don't look fo
 - **Only open files on this repo key's path, plus the top-level `voice` file.** Build each path from the key. First check which of them exist: one plain file listing that names each full path, hides the errors for missing ones and always succeeds, with no loop. That way a first run doesn't show errors. Then open only the ones that exist, with the file-reading tool. A missing file means there are no rules at that level, so don't mention it. Never list or search the folder: rules from other teams and clients live next to these.
 - **Which count:** check `approved` and `proposed` rules. Leave out everything under `## Retired`.
 
-If there are no rules, say which folder you looked in, suggest running `/mr-feedback:respond` on a review they've already been through, and stop. Don't review the code instead.
+If there are no rules, say which folder you looked in, suggest running Mr. Feedback's `respond` command on a review they've already been through, and stop. Don't review the code instead.
 
 ## 2. Find the changes
 

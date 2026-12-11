@@ -1,7 +1,7 @@
 {
   "name": "mr-feedback",
   "displayName": "Mr. Feedback",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "description": "Turns PR/MR review comments into replies, fixes and per-repo rules, and checks your next PR against those rules.",
   "author": {
     "name": "Arkadiusz Komarnicki"

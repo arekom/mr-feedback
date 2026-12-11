@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback, with a bowler hat. Your next PR should be better than your last. A Claude Code plugin that learns from your PR reviews." width="100%"></a>
+  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback, with a bowler hat. Your next PR should be better than your last. A plugin for Claude Code and Codex that learns from your PR reviews." width="100%"></a>
 </p>
 
 <p align="center">
@@ -10,11 +10,13 @@
   <a href="#contribute">Contribute</a>
 </p>
 
-**Mr. Feedback** is an open-source [Claude Code](https://claude.com/claude-code) plugin that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the useful comments into rules. Before you open the next one, he checks it against them.
+**Mr. Feedback** is an open-source plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the useful comments into rules. Before you open the next one, he checks it against them.
 
-He works with any code host, and in the Claude desktop app, the terminal and VS Code. Codex support is coming soon.
+He works with any code host. In Claude, use him in the desktop app, the terminal or VS Code.
 
 ## Install
+
+### In Claude Code
 
 **[Add to Claude](https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory)**
 
@@ -32,11 +34,24 @@ To turn him on in a single repo, run this in your terminal from that repo. It ne
 claude plugin install mr-feedback --marketplace arekom/mr-feedback --scope local
 ```
 
+### In Codex
+
+Run these in your terminal, then start a new Codex session:
+
+```sh
+codex plugin marketplace add arekom/mr-feedback
+codex plugin add mr-feedback@mr-feedback
+```
+
+The commands start with a dollar sign there: `$mr-feedback:respond`, `$mr-feedback:check` and `$mr-feedback:rules`. Your rules live outside the repo, so Codex asks before it saves them. Both apps use the same files.
+
 ### Update
 
 - **Added with "Add to Claude":** start a new session.
 - **Installed from `/plugin` in the terminal:** run `claude plugin update "mr.-feedback@anthropic-plugin-directory"`, then start a new session.
 - **Installed from GitHub:** run `claude plugin update mr-feedback@mr-feedback`, then start a new session.
+
+- **In Codex:** run `codex plugin marketplace upgrade mr-feedback`, then start a new session.
 
 Your rules stay as they are. A new version can take up to an hour to reach Anthropic's directory.
 
@@ -44,7 +59,7 @@ Your rules stay as they are. A new version can take up to an hour to reach Anthr
 
 ### After a review: respond
 
-Switch to your PR's branch, start a new Claude Code session and run:
+Switch to your PR's branch, start a new session and run:
 
 ```
 /mr-feedback:respond
@@ -91,7 +106,7 @@ You can ask him to edit, approve, lock, retire or bring back a rule, or move it 
 
 ### Cost
 
-There's no separate fee. He uses your Claude plan or API account, like any other Claude Code work.
+There's no separate fee. He uses the Claude or OpenAI account you already work with.
 
 ## Replies that sound like you
 
@@ -132,7 +147,8 @@ Bug reports, ideas and pull requests are welcome. For anything bigger than a sma
    |---|---|
    | What he does after a review | `plugins/mr-feedback/skills/respond/SKILL.md` |
    | What he does before a PR | `plugins/mr-feedback/skills/check/SKILL.md` |
-| How he shows and changes rules | `plugins/mr-feedback/skills/rules/SKILL.md` |
+   | How he shows and changes rules | `plugins/mr-feedback/skills/rules/SKILL.md` |
+   | Codex listing and icons | `scripts/codex/` |
    | Tests | `evals/` |
    | Website | `docs/` |
 
@@ -147,6 +163,8 @@ Bug reports, ideas and pull requests are welcome. For anything bigger than a sma
 5. Open a pull request that says what changed and why.
 
 Anthropic's directory refuses plugins whose files contain code blocks, changed images, shell commands, web addresses, settings file names or Claude Code options, so keep those out of `plugins/mr-feedback/`. This README is fine.
+
+For OpenAI's plugin directory, `scripts/codex-zip.sh` builds a ZIP from the same skills, with the Codex listing from `scripts/codex/`.
 
 Please keep him independent of any one code host, and never put real review comments, client names or private code in issues, tests or examples.
 
