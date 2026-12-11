@@ -33,7 +33,7 @@ Copy ids, names and numbers as they are in the file. If a field is missing, leav
 After the lists, add only what applies:
 
 - **Rules that disagree:** name both and say which one is used. The one closer to the repo wins.
-- **No reason saved:** name the rules with an empty or missing `why`, since `/mr-feedback:check` can't explain those.
+- **No reason saved:** name the rules with an empty or missing `why`, since `/mr-feedback:check` can't explain those. Add one line saying that if they tell you why any of these matter, you'll save the reason.
 - **Retired:** how many there are. List them only if the user asks.
 
 If the user asked about one rule or one topic, show only the rules that match, with every field, and skip the rest of this section.

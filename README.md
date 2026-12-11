@@ -85,7 +85,7 @@ It's a report. He fixes only what you agree to, doesn't commit it and never bloc
 /mr-feedback:rules
 ```
 
-He lists the rules saved for the repo you're in, project rules first and then team rules, with how often each one has come up and who raised it. He also points out rules that disagree and rules with no reason saved. To see only some of them, add a topic: `/mr-feedback:rules tests`.
+He lists the rules saved for the repo you're in, project rules first and then team rules, with how often each one has come up and who raised it. He also points out rules that disagree and rules with no reason saved. Tell him why one matters and he saves the reason, so `check` can explain it next time. To see only some of them, add a topic: `/mr-feedback:rules tests`.
 
 You can ask him to edit, approve, lock, retire or bring back a rule, or move it between the project and the team. He shows you the change first and saves it only if you agree.
 
