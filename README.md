@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback, with a bowler hat. Your next PR should be better than your last. A Claude Code plugin that learns from your PR reviews." width="100%"></a>
+  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/demo.gif" alt="Three review comments come in. Mr. Feedback drafts the replies, suggests which rules to keep, then catches the same mistake on the next branch." width="100%"></a>
 </p>
 
 <p align="center">
@@ -13,10 +13,6 @@
 **Mr. Feedback** is an open-source [Claude Code](https://claude.com/claude-code) plugin that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the useful comments into rules. Before you open the next one, he checks it against them.
 
 He works with any code host, and in the Claude desktop app, the terminal and VS Code. Codex support is coming soon.
-
-<p align="center">
-  <img src="docs/demo.gif" alt="Three review comments come in. Mr. Feedback drafts the replies, suggests which rules to keep, then catches the same mistake on the next branch." width="100%">
-</p>
 
 ## Install
 
