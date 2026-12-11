@@ -12,7 +12,7 @@
 
 **Mr. Feedback** is an open-source [Claude Code](https://claude.com/claude-code) plugin that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the useful comments into rules. Before you open the next one, he checks it against them.
 
-He works with any code host, and in the Claude desktop app, the terminal and VS Code.
+He works with any code host, and in the Claude desktop app, the terminal and VS Code. Codex support is coming soon.
 
 ## Install
 
