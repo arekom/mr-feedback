@@ -44,9 +44,15 @@
 <li><b>A reply for each open comment,</b> written the way you write. You post it.</li>
 <li><b>Fixes in your working tree,</b> uncommitted, with a suggestion for how to group them into commits.</li>
 <li><b>Comments it disagrees with</b> or can’t decide on, marked as your call, with the reason.</li>
-<li><b>Suggested rules,</b> and a note when a comment repeats one you already have. They’re saved once you say yes.</li>
+<li><b>Suggested rules,</b> each new one marked Keep, Your call or Skip with a short reason, and a note when a comment repeats a rule you already have. They’re saved once you say yes.</li>
 </ul>
 <p>When you say the round is done, it commits in the groups you picked and pushes.</p>
+<h3>Which rules to keep</h3>
+<table><thead><tr><th>Suggestion</th><th>When</th></tr></thead><tbody>
+<tr><td>Keep</td><td>It applies to other PRs, can be checked in code, and has something behind it: a clear reason, a helper the repo already has, or more than one reviewer or PR</td></tr>
+<tr><td>Your call</td><td>It may be one reviewer’s taste, it conflicts with a rule or the existing code, or the comment was hard to read</td></tr>
+<tr><td>Skip</td><td>It’s a one-off, too vague to check, or already covered by your linter</td></tr></tbody></table>
+<p>It ends with a question that names what it would save. Say yes to save exactly that, or change any of it. A comment that repeats a saved rule isn’t marked, it’s added to that rule’s count.</p>
 <h3>On a PR you’ve already answered</h3>
 <p>It won’t draft replies you don’t need. It checks that the fixes you promised are in the code, then goes to the rules. Running it twice on the same PR doesn’t count anything twice. It handles one PR at a time, so to catch up on old reviews, run it on each one.</p>
 <h3>On someone else’s PR</h3>

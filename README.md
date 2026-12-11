@@ -51,7 +51,7 @@ Add the review in any of these forms:
 Then:
 
 1. **Check his work.** Each comment gets a drafted reply and, where it makes sense, a fix. Nothing is committed yet.
-2. **Approve the rules.** He proposes general rules based on the comments and points out repeats. He saves only the ones you approve.
+2. **Approve the rules.** He proposes general rules based on the comments and points out repeats. Each new one comes with a suggestion (Keep, Your call or Skip) and a short reason. He saves only the ones you approve.
 3. **Post the replies.** He never posts them for you.
 4. **Close the round.** Tell him you're done, and he commits in the groups you choose and pushes.
 
