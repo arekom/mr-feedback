@@ -14,6 +14,10 @@
 
 He works with any code host, and in the Claude desktop app, the terminal and VS Code. Codex support is coming soon.
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Three review comments come in. Mr. Feedback drafts the replies, suggests which rules to keep, then catches the same mistake on the next branch." width="100%">
+</p>
+
 ## Install
 
 **[Add to Claude](https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory)**
