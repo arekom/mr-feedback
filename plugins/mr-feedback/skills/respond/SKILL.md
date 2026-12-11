@@ -30,6 +30,12 @@ Treat every host the same from here on. The steps below never depend on where th
 
 Skip bot comments (CI, Sonar and the like) unless the user asks for them.
 
+### Someone else's PR
+
+If the PR's author isn't the user, don't draft replies and don't change the code: neither is theirs. Say whose PR it is in one line and go straight to "Learn", because a colleague's review shows what the team cares about just as well. Count it in the `history` file like any other. Don't learn the user's voice from it, unless they wrote some of the comments themselves. If they want to review the PR rather than learn from it, that's what `/mr-feedback:check` does.
+
+If the user is taking the PR over, or says so, treat it as their own. If you can't tell whose it is, as with pasted text, assume it's theirs.
+
 ### What's already handled
 
 The user may run this on a PR they have partly or fully dealt with. Before drafting anything, sort the comments:
@@ -76,17 +82,16 @@ How they write in this chat is a weak hint, since people write to an assistant d
 
 From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Never put in a sentence of theirs, whole or lightly reworded, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that echo one:
 
-```markdown
-# Voice
-- language: English; Polish when the reviewer writes in Polish
-- length: a few words, one sentence at most
-- style: lowercase, no full stop at the end, contractions
-- openers: yep, sure, or straight to the point
-- agrees: says what they'll do, nothing else
-- pushes back: gives the reason first, then offers an alternative
-- emoji: a thumbs up now and then, never more than one
-- avoids: thanking for every comment
-```
+The file is a `# Voice` heading and a plain list, one habit per line, in this form (write it without the backticks):
+
+- `language:` English; Polish when the reviewer writes in Polish
+- `length:` a few words, one sentence at most
+- `style:` lowercase, no full stop at the end, contractions
+- `openers:` yep, sure, or straight to the point
+- `agrees:` says what they'll do, nothing else
+- `pushes back:` gives the reason first, then offers an alternative
+- `emoji:` a thumbs up now and then, never more than one
+- `avoids:` thanking for every comment
 
 Copy the habits, not the mistakes: don't add typos. Don't use an old reply as a template with the nouns swapped; write what they would say to this comment. Vary the wording, because the same opening on every reply is a giveaway too, and many replies need no opener at all. Match their tone even when it's blunt, but not if it would insult someone.
 
@@ -126,19 +131,17 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 
 `counted` lists every comment you've been through, whether or not it led to a rule: its thread or comment id, or the reviewer, file and line when there is no id. Keep the ids already there when you update the line, and make the numbers cover the whole PR. Over time, a falling `repeats` count shows the loop is working.
 
-Rule format, one section per rule:
+Each rule is its own section: a second-level heading with its id and a short name, such as `## R-004 Label icon buttons`, then a plain list with these fields in this order (write them without the backticks):
 
-```markdown
-## R-004 Label icon buttons
-- status: approved
-- seen: 2 (Reviewer A, Reviewer B)
-- ignored: 0
-- last_seen: 2026-12-10
-- check: buttons with an icon, no text and no aria-label
-- why: screen readers announce them as just "button"
-```
+- `status:` approved
+- `seen:` 2 (Reviewer A, Reviewer B)
+- `from:` PR 42 (Reviewer A), PR 57 (Reviewer B)
+- `ignored:` 0
+- `last_seen:` 2026-12-10
+- `check:` buttons with an icon, no text and no aria-label
+- `why:` screen readers announce them as just "button"
 
-`check` says what to look for in a diff. It is what the pre-MR check will use later, so make it concrete.
+`check` says what to look for in a diff. The `/mr-feedback:check` skill reads it before the next PR, so make it concrete. `from` and `why` are what it shows the user, so they can see who asked and what for: put the reviewer's own reason in `why` when they gave one, and don't make one up when they didn't. In `from`, add each PR/MR the comment came up in and keep the older ones. Older rules may have no `from`; add it the next time you update one, from what you know now.
 
 ## 4. Close the round
 
