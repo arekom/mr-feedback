@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mr. Feedback</title>
-<meta name="description" content="A free Claude Code plugin that answers your code review, fixes the code and remembers what your reviewers asked for.">
-<meta property="og:title" content="Mr. Feedback">
-<meta property="og:description" content="A free Claude Code plugin that answers your code review, fixes the code and remembers what your reviewers asked for.">
-<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=4">
+<title>Mr. Feedback: a Claude Code plugin that learns from your PR reviews</title>
+<meta name="description" content="Address PR feedback, keep your team’s coding conventions as rules and check your next PR against them. Free and open source for Claude Code.">
+<meta property="og:title" content="Mr. Feedback: a Claude Code plugin that learns from your PR reviews">
+<meta property="og:description" content="Address PR feedback, keep your team’s coding conventions as rules and check your next PR against them. Free and open source for Claude Code.">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=5">
 <meta property="og:url" content="https://arekom.github.io/mr-feedback/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
@@ -15,23 +15,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="demo.css?v=3">
+<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="demo.css?v=5">
 </head>
 <body>
-<header><a class="logo" href="./"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr. Feedback</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
+<header><a class="logo" href="./"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr.&nbsp;Feedback</a><a href="docs/">Docs</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
 <main>
   <section class="hero">
-    <h1><span class="red">Mr. Feedback</span> answers your code review, fixes the code and remembers what your reviewers asked for.</h1>
-    <div class="cta"><a class="btn" href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add to Claude</a><span class="soft">Available in Anthropic’s directory</span></div>
+    <h1>Your next PR should be <span class="red">better</span> than your last.</h1>
+    <p class="lead">Mr.&nbsp;Feedback is a Claude Code plugin that helps you address review comments and remembers what your team cares about, from coding conventions to the feedback that keeps coming up.</p>
+    <div class="cta"><a class="btn" href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add to Claude</a><span class="soft">Free and open source.</span></div>
   </section>
   <section class="rows">
     <div class="row"><h2>What</h2><div class="scene">
-      <p class="big">A free Claude Code plugin. He drafts your replies, fixes the code and keeps the useful comments as rules.</p>
+      <p class="big">Got a PR to go through?</p>
+      <p class="soft note">Give Mr.&nbsp;Feedback your review comments. It’ll go through them, change what needs changing and draft replies the way you’d write them.</p>
       <div class="demo" id="demo">
         <div class="bar"><span class="mono">&gt; <span class="typed">/mr-feedback:respond PR 42</span></span>
           <span class="state"><span aria-hidden="true">Reading the review</span><span aria-hidden="true">Comment 1 of 3</span><span aria-hidden="true">Comment 2 of 3</span><span aria-hidden="true">Comment 3 of 3</span><span>Ready for you</span></span></div>
-        <ol class="steps"><li><b>Reads</b><span>every review comment</span></li><li><b>Fixes</b><span>the code, across files</span></li><li><b>Replies</b><span>in your style, as a draft</span></li><li><b>Remembers</b><span>the rules you approve</span></li></ol>
+        <ol class="steps"><li><b>Reads</b><span>the review</span></li><li><b>Fixes</b><span>your code, uncommitted</span></li><li><b>Drafts</b><span>replies that sound like you</span></li><li><b>Learns</b><span>from the feedback</span></li></ol>
         <div class="pr">
           <div class="title"><span class="open">Open</span><h3>Take payments at checkout <span>#42</span></h3><span class="size hide"><b>+1,204</b> <i>−318</i></span></div>
           <div class="tabs"><span>Conversation<i>3</i></span><span class="opt">Commits<i>14</i></span><span class="opt">Checks<i>9</i></span><span class="on">Files changed<i>23</i></span></div>
@@ -41,22 +43,22 @@
                 <div class="name"><code>checkout.ts</code><em>Fixed in 3 files</em></div>
                 <div class="ln"><b>87</b><i>+</i><span class="swap"><del aria-hidden="true">const order = await createOrder(cart);</del><ins>const order = await claimOrder(cart.id);</ins></span></div>
                 <div class="ln"><b>88</b><i>+</i><span class="swap"><del aria-hidden="true">await charge(cart.total);</del><ins>await chargeOnce(order);</ins></span></div>
-                <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#8250df">K</span><small><b>Kim</b> 2 hours ago</small><p>Two clicks on Pay and we charge them twice.</p></div>
-                  <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">good catch, it can only charge once now</span><span class="tag">Draft</span></div></div></div></div>
+                <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#8250df">K</span><small><b>Kim</b> 2 hours ago</small><p>If someone double-clicks Pay, we charge them twice.</p></div>
+                  <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">good catch, fixed</span><span class="tag">Draft</span></div></div></div></div>
               </div>
               <div class="file">
                 <div class="name"><code>orders.ts</code><em>Fixed in 2 files</em></div>
                 <div class="ln"><b>31</b><i>+</i><span class="swap"><del aria-hidden="true">for (const order of orders)</del><ins>const items = await itemsFor(orders);</ins></span></div>
                 <div class="ln"><b>32</b><i>+</i><span class="swap"><del aria-hidden="true">  order.items = await getItems(order);</del><ins>addItems(orders, items);</ins></span></div>
-                <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#0969da">L</span><small><b>Lee</b> 1 hour ago</small><p>500 orders, 500 database queries. Can it be one?</p></div>
-                  <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">yep, one query for all of them now</span><span class="tag">Draft</span></div></div></div></div>
+                <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#0969da">L</span><small><b>Lee</b> 1 hour ago</small><p>This runs a query for every order. Can we batch it?</p></div>
+                  <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">yep, it’s one query now</span><span class="tag">Draft</span></div></div></div></div>
                 <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#bc4c00">M</span><small><b>Max</b> 5 minutes ago</small><p>Rewrite the whole thing in Rust.</p></div>
                   <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">not in this PR :)</span><span class="tag">Draft</span></div></div></div></div>
               </div>
             </div>
             <div class="side">
-              <div class="card changed"><h4>Files he changed</h4><ul><li><code>checkout.ts</code><b>+18</b><i>−7</i></li><li><code>orders.sql</code><b>+4</b><i>−0</i></li><li><code>checkout.test.ts</code><b>+31</b><i>−0</i></li><li><code>orders.ts</code><b>+12</b><i>−9</i></li><li><code>orders.test.ts</code><b>+22</b><i>−0</i></li></ul></div>
-              <div class="card rules"><h4>Rules for next time</h4><ul><li>Make payments safe to retry<i>asked again</i></li><li>No database queries in loops<i>new</i></li></ul></div>
+              <div class="card changed"><h4>Changed files</h4><ul><li><code>checkout.ts</code><b>+18</b><i>−7</i></li><li><code>orders.sql</code><b>+4</b><i>−0</i></li><li><code>checkout.test.ts</code><b>+31</b><i>−0</i></li><li><code>orders.ts</code><b>+12</b><i>−9</i></li><li><code>orders.test.ts</code><b>+22</b><i>−0</i></li></ul></div>
+              <div class="card rules"><h4>Suggested rules</h4><ul><li>Make payments safe to retry<i>asked again</i></li><li>No database queries in loops<i>new</i></li></ul></div>
             </div>
           </div>
         </div>
@@ -64,24 +66,73 @@
         <div class="hat" aria-hidden="true"><svg viewBox="-104 -84 208 104"><path d="M-66 0C-72 -104 72 -104 66 0Z" fill="#17211b"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13" fill="#17211b"/></svg></div>
       </div>
       <button class="again" id="again" type="button">Play again</button></div></div>
-    <div class="row"><h2>Why</h2><div><p class="big">Because you’ve heard that comment before.</p><p class="soft note">He keeps the rules for each repo and tells you when a comment is a repeat, so you can stop it coming back.</p></div></div>
-    <div class="row"><h2>How</h2><div><p class="big">Give him a link, a screenshot or pasted comments.</p><p class="soft note">He drafts the replies in your style and makes the fixes. You check them. Works with any code host.</p></div></div>
-    <div class="row"><h2>Who decides</h2><div><p class="big">You do.</p><p class="soft note">He never posts a reply. He commits when you say the round is done, and saves only the rules you approve.</p></div></div>
-    <div class="row"><h2>Where it’s kept</h2><div><p class="big">On your computer, in plain text files.</p><p class="soft note">He has no server. Each repo has its own rules, so one client’s never turn up in another’s.</p></div></div>
-    <div class="row"><h2>How much</h2><div><p class="big">Nothing extra.</p><p class="soft note">He uses your Claude plan or API account, like the rest of your Claude Code work.</p></div></div>
+    <div class="row keeps"><h2>What it keeps</h2><div class="scene">
+      <p class="big">Some feedback is worth keeping.</p>
+      <p class="soft note">Not everything your team cares about is written down somewhere. A lot of it comes up in PR reviews, from people who know the codebase.</p>
+      <p class="soft note">Some comments are one-off fixes and some are conventions you’ll need again. Mr.&nbsp;Feedback suggests what to remember, and you make the call.</p>
+      <div class="learn" id="learn">
+        <ol class="reviews">
+          <li><h3>PR #51</h3>
+            <div class="note-card"><p><b>Kim</b> We usually keep API calls out of components. Can you move this into a hook?</p>
+              <div class="pick" data-rule="api"><p><small>Suggested rule</small>Keep API calls in hooks</p><span class="choice" role="group" aria-label="Keep API calls in hooks" hidden><button type="button" aria-pressed="true">Keep</button><button type="button" aria-pressed="false">Skip</button></span></div></div></li>
+          <li><h3>PR #58</h3>
+            <div class="note-card"><p><b>Lee</b> We’ve already got a DateField for this.</p>
+              <div class="pick" data-rule="form"><p><small>Suggested rule</small>Use the existing form components</p><span class="choice" role="group" aria-label="Use the existing form components" hidden><button type="button" aria-pressed="true">Keep</button><button type="button" aria-pressed="false">Skip</button></span></div></div>
+            <div class="note-card"><p><b>Max</b> Typo, should be “receive”. Rust would’ve caught it.</p>
+              <div class="pick none"><p>One-off fix, no rule</p></div></div></li>
+        </ol>
+        <div class="saved"><div class="path"><code>acme/shop/rules.md</code><span role="status">2 rules</span></div>
+          <div class="md"><p><b>## R-001 Keep API calls in hooks</b>- status: proposed<br>- from: PR 51 (Kim)<br>- check: fetch calls inside a component</p><p><b>## R-002 Use the existing form components</b>- status: proposed<br>- from: PR 58 (Lee)<br>- check: new inputs that copy a shared one</p></div></div>
+      </div>
+      <p class="soft eg">A made-up example, with the rules shortened a bit.<span hidden> Try skipping one.</span></p></div></div>
+    <div class="row"><h2>What it catches</h2><div class="scene">
+      <p class="big">Catch it before your reviewer does.</p>
+      <p class="soft note">Before you open your next PR, run <code>/mr-feedback:check</code>. It goes through what you’ve changed on the branch using the rules you’ve kept, and shows you who asked for each one and why.</p>
+      <p class="soft note">It’s for the things your team cares about that a linter doesn’t cover. It won’t go looking for bugs or make up rules of its own.</p>
+      <div class="catch" id="check">
+        <div class="path"><code>&gt; /mr-feedback:check</code><span class="sum" role="status">2 rules checked, 1 conflict</span></div>
+        <div class="found">
+          <div class="note-card code"><p class="where"><code>StockBadge.tsx</code> <small>on your new branch</small></p>
+            <div class="diff old"><code>useEffect(() =&gt; {</code><code>  fetch(`/api/stock/${id}`)</code><code>    .then(r =&gt; r.json())</code><code>    .then(setStock);</code><code>}, [id]);</code></div>
+            <div class="diff new"><code>const stock = useStock(id);</code></div></div>
+          <div class="finding"><p><b>R-001 Keep API calls in hooks</b></p>
+            <dl><dt>Why</dt><dd>You can’t test the component without a server</dd><dt>From</dt><dd>Kim, on PR #51</dd><dt>Fix</dt><dd>Move the call into a <code>useStock</code> hook</dd></dl>
+            <div class="act"><span class="choice" role="group" aria-label="What to do about it" hidden><button type="button" aria-pressed="false">Fix it</button><button type="button" aria-pressed="false">Leave it</button></span><span class="after soft" role="status"></span></div></div>
+          <p class="nothing soft">You skipped Kim’s rule, so this one’s going to the reviewer.</p>
+        </div>
+      </div>
+      <p class="soft note more">Reviewing someone else’s PR? Give <code>check</code> the link and it drafts comments for them instead, in your writing style. You post the ones you agree with.</p></div></div>
+    <div class="row"><h2>Why</h2><div><p class="big">You’ve had this comment before.</p><p class="soft note">Claude can already fix PR comments if you paste them in. It just doesn’t have a list of what your reviewers have asked for in this repo, with the parts you didn’t agree with left out.</p><p class="soft note">If the same comment turns up again anyway, Mr.&nbsp;Feedback tells you it’s a repeat and suggests a clearer rule.</p></div></div>
+    <div class="row"><h2>How</h2><div><p class="big">Use it with your existing workflow.</p><p class="soft note">After a review, pass in a PR link, drop in a screenshot or just paste the comments into Claude Code. For a link, Claude Code needs a CLI or connector for your code host. The other two work wherever your team hosts its code.</p><p class="soft note">Already have a few PRs behind you? Run it on one you’ve finished, or on a colleague’s. It’ll go straight to the rules, so you don’t have to start from scratch.</p></div></div>
+    <div class="row"><h2>Who decides</h2><div><p class="big">It’s still your PR.</p><p class="soft note">You review the changes, choose what gets committed or pushed and post the replies yourself. Rules aren’t saved until you’ve said yes. If you keep ignoring one, Mr.&nbsp;Feedback will suggest dropping it.</p></div></div>
+    <div class="row"><h2>Where it’s kept</h2><div class="scene"><p class="big">It’s just Markdown.</p><p class="soft note">Rules live in <code>~/mr-feedback</code> on your machine, next to a short file about how you write. Open, edit or delete them whenever you like.</p><p class="soft note">What works in one repo might not be how another team does things, so every team and repo gets its own file. If two rules disagree, the repo’s wins.</p>
+      <div class="scopes"><div class="saved"><div class="path"><code>acme/rules.md</code><span>Whole team</span></div><div class="md"><p>Add a test with every bug fix</p><p>Ask before adding a dependency</p></div></div>
+        <div class="saved"><div class="path"><code>acme/shop/rules.md</code><span>One repo</span></div><div class="md"><p>Keep API calls in hooks</p><p>Use TanStack Query for server state</p></div></div></div>
+      <p class="soft note">There’s no Mr.&nbsp;Feedback backend and no telemetry in the plugin. Claude still processes your code and comments, same as in any Claude Code session.</p></div></div>
+    <div class="row"><h2>How much</h2><div><p class="big">Nothing extra.</p><p class="soft note">Mr.&nbsp;Feedback is MIT licensed. It runs on your existing Claude subscription or API account, so reviews count towards your normal usage.</p></div></div>
+    <div class="row"><h2>Why I built this</h2><div>
+      <p class="note">I was already using Claude Code to help me go through PR comments. It was useful, but every new review felt like starting from scratch.</p>
+      <p class="note">A lot of the feedback I received wasn’t really about that particular PR. It was about how my team liked to do things, and I wanted Claude to remember some of that.</p>
+      <p class="note">So I made something that could help me with the review I was working on and keep the useful bits for the next one.</p>
+      <p class="note">It’s open source, so if you find it useful or have ideas for improving it, feel free to <a href="https://github.com/arekom/mr-feedback/issues">get involved on GitHub</a>.</p></div></div>
     <div class="row" id="install"><h2>Install</h2><div>
-      <p class="big">Add him from Anthropic’s directory.</p>
+      <p class="big">Give it a go.</p>
+      <p class="soft note">Add Mr.&nbsp;Feedback from Anthropic’s plugin directory.</p>
       <div class="cta"><a class="btn" href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add to Claude</a></div>
-      <div class="then"><p>Then start Claude Code on your PR’s branch and type:</p>
-        <div class="cmd"><code>/mr-feedback:respond</code><button class="copy" type="button">Copy</button></div></div>
-      <details><summary>Using an API key, or don’t see him in Claude Code?</summary>
-        <p class="soft note">The directory adds him through your claude.ai account. Without one, type this in Claude Code instead:</p>
+      <div class="then"><p>Then open Claude Code on your PR’s branch, signed in with the same account. After a review, run:</p>
+        <div class="cmd"><code>/mr-feedback:respond</code><button class="copy" type="button">Copy</button></div>
+        <p>And before you open the next PR:</p>
+        <div class="cmd"><code>/mr-feedback:check</code><button class="copy" type="button">Copy</button></div></div>
+      <details><summary>Using an API key, or can’t see it in Claude Code?</summary>
+        <p class="soft note">Plugins from the directory sync through your claude.ai account. If you don’t sign in with one, run this in Claude Code 2.1.275 or later instead:</p>
         <div class="cmd"><code>/plugin install mr-feedback --marketplace arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div></details>
+      <p class="soft note more">The <a href="docs/">docs</a> cover both commands, the rule format and where everything’s stored.</p>
     </div></div>
   </section>
 </main>
-<footer><span>Made by arekom</span><a href="privacy.html">Privacy</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
+<footer><span>Made by arekom</span><a href="docs/">Docs</a><a href="privacy.html">Privacy</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
 <script src="app.js?v=8"></script>
 <script src="demo.js?v=3"></script>
+<script src="learn.js?v=1"></script>
 </body>
 </html>

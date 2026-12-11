@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Mr. Feedback</title>
+<meta name="description" content="How to install Mr. Feedback, what /mr-feedback:respond and /mr-feedback:check do, and how rules are stored.">
+<meta property="og:title" content="Docs · Mr. Feedback">
+<meta property="og:description" content="How to install Mr. Feedback, what /mr-feedback:respond and /mr-feedback:check do, and how rules are stored.">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=5">
+<meta property="og:url" content="https://arekom.github.io/mr-feedback/docs/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../hat.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=12">
+</head>
+<body>
+<header><a class="logo" href="../"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr.&nbsp;Feedback</a><a href="./" aria-current="page">Docs</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
+<main class="docs">
+  <section class="hero"><h1>Docs</h1>
+    <p class="lead">Two commands and a folder of Markdown files. Here’s what each one does.</p>
+    <nav aria-label="On this page"><ul class="toc"><li><a href="#install">Install</a></li><li><a href="#respond">/mr-feedback:respond</a></li><li><a href="#check">/mr-feedback:check</a></li><li><a href="#rules">Rules</a></li><li><a href="#files">Files</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove">Update or remove</a></li></ul></nav></section>
+  <section class="rows">
+    <div class="row" id="install"><h2>Install</h2><div class="doc"><h3>From Anthropic’s directory</h3>
+<p><a href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add it to Claude</a>, then start Claude Code signed in with the same claude.ai account. If the commands don’t show up, run <code>/reload-plugins</code> or start a new session.</p>
+<h3>From GitHub</h3>
+<p>Use this if you work with an API key. Run it in Claude Code 2.1.275 or later:</p>
+<div class="cmd"><code>/plugin install mr-feedback --marketplace arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div>
+<h3>In one repo only</h3>
+<p>Run this in your terminal from that repo. It needs Claude Code 2.1.292 or later, and the setting goes into <code>.claude/settings.local.json</code>, so keep that file out of git.</p>
+<div class="cmd"><code>claude plugin install mr-feedback --marketplace arekom/mr-feedback --scope local</code><button class="copy" type="button">Copy</button></div></div></div>
+    <div class="row" id="respond"><h2><code>/mr-feedback:respond</code></h2><div class="doc"><p class="lead">Run it after a review, on the PR’s branch. It works through the comments with you and suggests rules from them.</p>
+<div class="cmd"><code>/mr-feedback:respond</code><button class="copy" type="button">Copy</button></div>
+<h3>What you can give it</h3>
+<table><thead><tr><th>Input</th><th>Needs</th></tr></thead><tbody>
+<tr><td>A PR or MR link, or its number</td><td>A CLI or connector for your code host that already works in Claude Code</td></tr>
+<tr><td>Screenshots</td><td>Nothing</td></tr>
+<tr><td>Pasted comments</td><td>Nothing</td></tr></tbody></table>
+<h3>What you get</h3>
+<ul>
+<li><b>A reply for each open comment,</b> written the way you write. You post it.</li>
+<li><b>Fixes in your working tree,</b> uncommitted, with a suggestion for how to group them into commits.</li>
+<li><b>Comments it disagrees with</b> or can’t decide on, marked as your call, with the reason.</li>
+<li><b>Suggested rules,</b> and a note when a comment repeats one you already have. They’re saved once you say yes.</li>
+</ul>
+<p>When you say the round is done, it commits in the groups you picked and pushes.</p>
+<h3>On a PR you’ve already answered</h3>
+<p>It won’t draft replies you don’t need. It checks that the fixes you promised are in the code, then goes to the rules. Running it twice on the same PR doesn’t count anything twice. It handles one PR at a time, so to catch up on old reviews, run it on each one.</p>
+<h3>On someone else’s PR</h3>
+<p>It only suggests rules from the review. No replies, no fixes, unless you say you’re taking the PR over.</p></div></div>
+    <div class="row" id="check"><h2><code>/mr-feedback:check</code></h2><div class="doc"><p class="lead">Run it before you open a PR. It compares your changes with the rules you’ve saved.</p>
+<div class="cmd"><code>/mr-feedback:check</code><button class="copy" type="button">Copy</button></div>
+<h3>What it looks at</h3>
+<p>Everything the branch adds or changes compared with its base: commits, staged and unstaged changes, and new files. It doesn’t report lines you didn’t touch. The base is your PR’s target if there is one, otherwise the default branch. You can ask for something narrower in plain words:</p>
+<pre tabindex="0"><code>/mr-feedback:check only the staged changes
+/mr-feedback:check src/checkout
+/mr-feedback:check against release/2.4</code></pre>
+<h3>What it reports</h3>
+<pre tabindex="0"><code>Checked 6 rules against 9 changed files (base: main). 1 conflict.
+
+R-001 Keep API calls in hooks   src/StockBadge.tsx:7
+Here:  the component fetches the stock itself
+Why:   you can&#x27;t test it without a server
+From:  PR 51 (Kim), PR 71 (Lee)
+Fix:   move the call into a useStock hook</code></pre>
+<p>If it isn’t sure, the finding goes under “Worth a look”. Rules that have nothing to do with your changes are left out.</p>
+<h3>What you can do with a finding</h3>
+<ul>
+<li><b>Fix it.</b> It changes only what you agreed to and doesn’t commit.</li>
+<li><b>Leave it.</b> It offers to add an exception to the rule, or counts the rule as ignored this time.</li>
+<li><b>Change the rule.</b> If it’s out of date, reword or retire it.</li>
+</ul>
+<h3>On someone else’s PR</h3>
+<p>Add the link, or check out the branch and say whose it is. It drafts review comments in your writing style, each with the reason behind it, and leaves the code alone. It never posts them or approves the PR.</p>
+<pre tabindex="0"><code>/mr-feedback:check &lt;PR link&gt;</code></pre>
+<h3>What it doesn’t do</h3>
+<p>It doesn’t run by itself, look for bugs or block anything. If no saved rule covers a problem, it won’t mention it, so it doesn’t replace a review, a linter or your tests.</p></div></div>
+    <div class="row" id="rules"><h2>Rules</h2><div class="doc"><h3>What a rule looks like</h3>
+<pre tabindex="0"><code>## R-001 Keep API calls in hooks
+- status: approved
+- seen: 2 (Kim, Lee)
+- from: PR 51 (Kim), PR 71 (Lee)
+- ignored: 0
+- last_seen: 2026-12-10
+- check: fetch calls inside a component
+- why: you can&#x27;t test the component without a server</code></pre>
+<table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td><code>proposed</code> or <code>approved</code>. It suggests approving a rule once two reviewers, or two PRs, have raised it. Both kinds are checked, and proposed ones are marked as one reviewer’s view.</td></tr>
+<tr><td><code>seen</code></td><td>How often reviewers raised it, and who</td></tr>
+<tr><td><code>from</code></td><td>The PRs it came from. Rules saved before 0.8.0 may not have this.</td></tr>
+<tr><td><code>ignored</code></td><td>How often it came up and you chose not to act on it</td></tr>
+<tr><td><code>last_seen</code></td><td>When a reviewer last raised it</td></tr>
+<tr><td><code>check</code></td><td>What to look for in a diff</td></tr>
+<tr><td><code>why</code></td><td>The reason behind it</td></tr>
+<tr><td><code>locked</code></td><td>Optional. Add <code>locked: true</code> yourself and it won’t suggest dropping the rule.</td></tr></tbody></table>
+<h3>Team and repo rules</h3>
+<p>A rule is saved for the repo unless you say it’s for the whole team. Both are used, and if two rules disagree, the one closer to the repo wins.</p>
+<h3>Clearing out old rules</h3>
+<p>At the end of a round, it may suggest dropping rules you’ve ignored at least three times and as often as reviewers raised them, or proposed ones nobody has raised for three months. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
+    <div class="row" id="files"><h2>Files</h2><div class="doc"><p>Everything is plain Markdown in your home folder, outside your repos.</p>
+<pre tabindex="0"><code>~/mr-feedback/
+  voice.md                       how you write
+  &lt;host&gt;/&lt;team&gt;/
+    rules.md                     rules for the whole team
+    &lt;repo&gt;/
+      rules.md                   rules for one repo
+      history.md                 PRs already counted</code></pre>
+<p>The folders follow your repo’s <code>origin</code> address. If there isn’t one, you’re asked for a name. Only files for the repo you’re in are opened, plus <code>voice.md</code>.</p>
+<h3>Writing style</h3>
+<p><code>voice.md</code> describes habits such as length, tone and punctuation, and never quotes you. It comes from your own earlier comments in the repo if your code host’s tool is set up, or from three to five replies you paste. You approve it before it’s saved. If you reword a draft, say what you sent and it’ll suggest an update.</p>
+<h3>Sharing rules with your team</h3>
+<p>There’s no built-in sync. The files are yours to copy, but they can contain reviewers’ names, so check before you pass them on.</p>
+<h3>Coming from a version before 0.7.0</h3>
+<p>Files used to be in <code>~/.claude/review-memory</code>, or a folder you’d set. Copy everything inside it to <code>~/mr-feedback</code>.</p></div></div>
+    <div class="row" id="privacy"><h2>Privacy</h2><div class="doc"><p>The plugin has no backend and collects no telemetry. Claude processes your code and comments, as in any Claude Code session. The <a href="../privacy.html">privacy policy</a> lists what’s read and saved.</p></div></div>
+    <div class="row" id="remove"><h2>Update or remove</h2><div class="doc"><p>If you added it from the directory, manage it in your Claude plugin settings. If you installed it from GitHub, run these in your terminal. An update takes effect in your next session.</p>
+<div class="cmd"><code>claude plugin update mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
+<div class="cmd"><code>claude plugin uninstall mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
+<p>If you installed it for one repo, add <code>--scope local</code>. Removing the plugin leaves <code>~/mr-feedback</code> in place, so delete that folder too if you don’t want to keep your rules.</p>
+<p>Something not working? <a href="https://github.com/arekom/mr-feedback/issues">Open an issue on GitHub</a>.</p></div></div>
+  </section>
+</main>
+<footer><span>Made by arekom</span><a href="./">Docs</a><a href="../privacy.html">Privacy</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
+<script src="../app.js?v=8"></script>
+</body>
+</html>

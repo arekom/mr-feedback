@@ -1,15 +1,16 @@
 <p align="center">
-  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback, with a bowler hat. Answers your code review, fixes the code and remembers what your reviewers asked for." width="100%"></a>
+  <a href="https://arekom.github.io/mr-feedback/"><img src="docs/banner.png" alt="Mr. Feedback, with a bowler hat. Your next PR should be better than your last. A Claude Code plugin that learns from your PR reviews." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="https://arekom.github.io/mr-feedback/">Website</a> ·
+  <a href="https://arekom.github.io/mr-feedback/docs/">Docs</a> ·
   <a href="#install">Install</a> ·
   <a href="#use-it">Use it</a> ·
   <a href="#contribute">Contribute</a>
 </p>
 
-**Mr. Feedback** is an open-source [Claude Code](https://claude.com/claude-code) plugin that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the comments into rules, so your next PR repeats fewer of them.
+**Mr. Feedback** is an open-source [Claude Code](https://claude.com/claude-code) plugin that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the useful comments into rules. Before you open the next one, he checks it against them.
 
 He works with any code host, and in the Claude desktop app, the terminal and VS Code.
 
@@ -25,13 +26,15 @@ Mr. Feedback is available in Anthropic's directory. Press **Add**, then start Cl
 /plugin install mr-feedback --marketplace arekom/mr-feedback
 ```
 
-To turn him on in a single repo, run this in your terminal from that repo. The setting goes into `.claude/settings.local.json`, so keep that file out of git.
+To turn him on in a single repo, run this in your terminal from that repo. It needs version 2.1.292 or later. The setting goes into `.claude/settings.local.json`, so keep that file out of git.
 
 ```sh
 claude plugin install mr-feedback --marketplace arekom/mr-feedback --scope local
 ```
 
 ## Use it
+
+### After a review: respond
 
 Switch to your PR's branch, start a new Claude Code session and run:
 
@@ -54,6 +57,22 @@ Then:
 
 **Already answered the review?** Run him anyway. He tells you there's nothing left to reply to, checks that the fixes you promised are in the code, and still learns the rules and your writing style. Running him twice on the same PR doesn't count anything twice.
 
+**Someone else's PR?** He only suggests rules from it, with no replies or fixes.
+
+### Before your next PR: check
+
+```
+/mr-feedback:check
+```
+
+He compares what you've changed on this branch, committed or not, with the rules you've saved for the repo and its team. For each conflict he shows the line, the rule, why your team cares and who asked for it on which PR. He checks nothing else: no bug hunting and no rules of his own.
+
+It's a report. He fixes only what you agree to, doesn't commit it and never blocks you. If a rule looks out of date, he says so and offers to reword or retire it.
+
+**Reviewing someone else's PR?** Give him the link: `/mr-feedback:check <link>`. He drafts comments in your writing style for anything that goes against your rules, and leaves the code alone. You post the ones you agree with.
+
+### Cost
+
 There's no separate fee. He uses your Claude plan or API account, like any other Claude Code work.
 
 ## Replies that sound like you
@@ -72,6 +91,7 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 ```
 
 - When two rules conflict, the one closest to the repo wins.
+- Each rule says what to look for, why, who asked and on which PR. You can check that in the file at any time.
 - He suggests approving a rule once it has come from two reviewers or two PRs.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
 - Before 0.7.0 the files were in `~/.claude/review-memory`, or in the folder you had set yourself. If you have files there, copy everything inside that folder to `~/mr-feedback`.
@@ -91,7 +111,8 @@ Bug reports, ideas and pull requests are welcome. For anything bigger than a sma
 
    | What | Where |
    |---|---|
-   | What he does | `plugins/mr-feedback/skills/respond/SKILL.md` |
+   | What he does after a review | `plugins/mr-feedback/skills/respond/SKILL.md` |
+   | What he does before a PR | `plugins/mr-feedback/skills/check/SKILL.md` |
    | Tests | `evals/` |
    | Website | `docs/` |
 
@@ -99,17 +120,15 @@ Bug reports, ideas and pull requests are welcome. For anything bigger than a sma
 
    ```sh
    claude plugin validate .
-   ./scripts/eval.sh --runs 1
+   ./scripts/eval.sh --runs 1 --ablation none
    ```
 
    The eval uses your own Claude account.
 5. Open a pull request that says what changed and why.
 
-Anthropic's directory refuses plugins whose files contain shell commands, web addresses, settings file names or Claude Code options, so keep those out of `plugins/mr-feedback/`. This README is fine.
+Anthropic's directory refuses plugins whose files contain code blocks, changed images, shell commands, web addresses, settings file names or Claude Code options, so keep those out of `plugins/mr-feedback/`. This README is fine.
 
 Please keep him independent of any one code host, and never put real review comments, client names or private code in issues, tests or examples.
-
-**Up next:** `check`, which compares your diff with the rules before you open a PR. It will warn, never block.
 
 ## Privacy
 

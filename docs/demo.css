@@ -82,3 +82,51 @@
 }
 .again { display: block; min-height: 44px;  padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .again { display: none; } }
+
+/* What it keeps: three reviews on the left, the rules file they add up to on the right */
+.scene > .learn { margin-top: clamp(26px, 3.4vw, 48px); }
+.learn { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 2px solid var(--ink); }
+.reviews { display: grid; border-right: 2px solid var(--ink); }
+.reviews > li { display: grid; gap: 10px; padding: 16px 24px 20px; }
+.reviews > li + li { border-top: 1px solid var(--line); }
+.reviews h3 { font-size: 17px; letter-spacing: -.02em; }
+.note-card { border: 1px solid #d0d7de; border-radius: 6px; overflow: hidden; font-size: 16px; line-height: 1.35; }
+.note-card > p { padding: 10px 14px 11px; } .note-card > p b { margin-right: 4px; }
+.pick { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 14px; min-height: 44px; padding: 8px 14px; border-top: 1px solid #d0d7de; background: #f6f8fa; }
+.pick p { flex: 1 1 10em; font-weight: 700; } .pick small { display: block; color: var(--red); font-size: 14px; font-weight: 500; }
+.pick.none p { color: var(--soft); font-weight: 500; } .pick.off p { color: var(--soft); text-decoration: line-through; } .pick.off small { text-decoration: none; display: inline-block; width: 100%; }
+.choice { display: inline-flex; border: 2px solid var(--ink); }
+.choice button { min-height: 40px; min-width: 58px; padding: 0 10px; border: 0; background: #fff; font-size: 15px; font-weight: 700; }
+.choice button + button { border-left: 2px solid var(--ink); }
+.choice button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.saved { border: 2px solid var(--ink); }
+.learn > .saved { position: sticky; top: 0; align-self: start; border: 0; }
+.path { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; min-height: 52px; padding: 8px 24px; background: var(--ink); color: #fff; font-size: 16px; }
+.path code { font-size: 14px; white-space: nowrap; } .path span { flex: none; }
+.md { display: grid; gap: 20px; padding: 20px 24px; font: 400 14px/1.6 "Geist Mono", ui-monospace, Menlo, monospace; } .md b { display: block; font-weight: 500; }
+.md .fresh { animation: fresh 1.2s ease-out; }
+@keyframes fresh { from { background: #d9301a40; } }
+.eg { margin-top: 12px; font-size: 16px; }
+
+/* What it catches: the kept rule turns up in the next branch */
+.scene > .catch { margin-top: clamp(26px, 3.4vw, 48px); border: 2px solid var(--ink); }
+.found { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; padding: 24px; }
+.where { border-bottom: 1px solid #d0d7de; background: #f6f8fa; } .where code { font-size: 14px; font-weight: 500; } .where small { margin-left: 6px; color: var(--soft); font-size: 14px; }
+.diff { padding: 8px 0; background: #dafbe1; } .diff code { display: block; padding: 0 14px; font-size: 14px; line-height: 24px; white-space: pre-wrap; }
+.diff.old code:nth-child(2) { background: #ffd7d5; box-shadow: inset 3px 0 var(--red); }
+.diff.new, .fixed .diff.old { display: none; } .fixed .diff.new { display: block; }
+.missed .diff.old code:nth-child(2) { background: none; box-shadow: none; }
+.finding b { font-size: 19px; letter-spacing: -.02em; line-height: 1.2; }
+.finding dl { display: grid; grid-template-columns: 3em minmax(0, 1fr); gap: 5px 12px; margin: 12px 0 18px; font-size: 16px; line-height: 1.4; } .finding dt { color: var(--soft); } .finding dd code { font-size: 14px; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 16px; } .finding .choice button { padding: 0 14px; }
+.nothing, .missed .finding { display: none; } .missed .nothing { display: block; }
+.row .more { margin-top: 26px; }
+.scopes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 26px 0; } .scopes .md { gap: 6px; } .scopes .md p::before { content: "- "; }
+.note code { font-size: .88em; }
+@media (prefers-reduced-motion: reduce) { .md .fresh { animation: none; } }
+@container (max-width: 740px) {
+  .learn, .scopes, .found { grid-template-columns: minmax(0, 1fr); }
+  .reviews { border-right: 0; }
+  .learn > .saved { position: static; }
+}
+@container (max-width: 520px) { .found { padding: 14px; gap: 18px; } .reviews > li { padding: 14px 14px 16px; } .path, .md { padding-inline: 14px; } }
