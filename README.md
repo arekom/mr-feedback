@@ -71,6 +71,16 @@ It's a report. He fixes only what you agree to, doesn't commit it and never bloc
 
 **Reviewing someone else's PR?** Give him the link: `/mr-feedback:check <link>`. He drafts comments in your writing style for anything that goes against your rules, and leaves the code alone. You post the ones you agree with.
 
+### See and change your rules: rules
+
+```
+/mr-feedback:rules
+```
+
+He lists the rules saved for the repo you're in, project rules first and then team rules, with how often each one has come up and who raised it. He also points out rules that disagree and rules with no reason saved. To see only some of them, add a topic: `/mr-feedback:rules tests`.
+
+You can ask him to edit, approve, lock, retire or bring back a rule, or move it between the project and the team. He shows you the change first and saves it only if you agree.
+
 ### Cost
 
 There's no separate fee. He uses your Claude plan or API account, like any other Claude Code work.
@@ -90,7 +100,8 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 ~/mr-feedback/<host>/<team>/<repo>/rules.md   # one repo
 ```
 
-- When two rules conflict, the one closest to the repo wins.
+- A rule is saved for the repo unless you say it's for the whole team. When two rules conflict, the one closest to the repo wins.
+- Both files are private to you. A team rule covers all of that team's repos, but your teammates can't see it.
 - Each rule says what to look for, why, who asked and on which PR. You can check that in the file at any time.
 - He suggests approving a rule once it has come from two reviewers or two PRs.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
@@ -113,6 +124,7 @@ Bug reports, ideas and pull requests are welcome. For anything bigger than a sma
    |---|---|
    | What he does after a review | `plugins/mr-feedback/skills/respond/SKILL.md` |
    | What he does before a PR | `plugins/mr-feedback/skills/check/SKILL.md` |
+| How he shows and changes rules | `plugins/mr-feedback/skills/rules/SKILL.md` |
    | Tests | `evals/` |
    | Website | `docs/` |
 

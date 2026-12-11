@@ -21,8 +21,8 @@
 <header><a class="logo" href="../"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr.&nbsp;Feedback</a><a href="./" aria-current="page">Docs</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
 <main class="docs">
   <section class="hero"><h1>Docs</h1>
-    <p class="lead">Two commands and a folder of Markdown files. Here’s what each one does.</p>
-    <nav aria-label="On this page"><ul class="toc"><li><a href="#install">Install</a></li><li><a href="#respond">/mr-feedback:respond</a></li><li><a href="#check">/mr-feedback:check</a></li><li><a href="#rules">Rules</a></li><li><a href="#files">Files</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove">Update or remove</a></li></ul></nav></section>
+    <p class="lead">Three commands and a folder of Markdown files. Here’s what each one does.</p>
+    <nav aria-label="On this page"><ul class="toc"><li><a href="#install">Install</a></li><li><a href="#respond">/mr-feedback:respond</a></li><li><a href="#check">/mr-feedback:check</a></li><li><a href="#rules-command">/mr-feedback:rules</a></li><li><a href="#rules">Rules</a></li><li><a href="#files">Files</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#remove">Update or remove</a></li></ul></nav></section>
   <section class="rows">
     <div class="row" id="install"><h2>Install</h2><div class="doc"><h3>From Anthropic’s directory</h3>
 <p><a href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add it to Claude</a>, then start a new session in Claude Code, signed in with the same claude.ai account. Sessions you already had open may not show the commands. In the terminal, you can run <code>/reload-plugins</code> instead.</p>
@@ -86,6 +86,20 @@ Fix:   move the call into a useStock hook</code></pre>
 <pre tabindex="0"><code>/mr-feedback:check &lt;PR link&gt;</code></pre>
 <h3>What it doesn’t do</h3>
 <p>It doesn’t run by itself, look for bugs or block anything. If no saved rule covers a problem, it won’t mention it, so it doesn’t replace a review, a linter or your tests.</p></div></div>
+    <div class="row" id="rules-command"><h2><code>/mr-feedback:rules</code></h2><div class="doc"><p class="lead">Run it to see the rules saved for the repo you’re in, or to change one.</p>
+<div class="cmd"><code>/mr-feedback:rules</code><button class="copy" type="button">Copy</button></div>
+<h3>What it shows</h3>
+<p>Project rules first, then team rules, each with how often it has come up and who raised it. It also points out rules that disagree and rules with no reason saved.</p>
+<pre tabindex="0"><code>5 rules for this repo: 3 project, 2 team.
+
+Project
+R-001 Keep API calls in hooks   approved, raised 3 times (Kim, Lee)
+      Fetch calls inside a component.</code></pre>
+<h3>What you can ask for</h3>
+<pre tabindex="0"><code>/mr-feedback:rules tests
+/mr-feedback:rules move R-001 to the team
+/mr-feedback:rules retire R-002, the linter does it now</code></pre>
+<p>You can edit, approve, lock, move, retire or bring back a rule. It shows you the change first and saves it only if you agree. If the id is already used where the rule is going, it gets a new one.</p></div></div>
     <div class="row" id="rules"><h2>Rules</h2><div class="doc"><h3>What a rule looks like</h3>
 <pre tabindex="0"><code>## R-001 Keep API calls in hooks
 - status: approved
@@ -103,9 +117,10 @@ Fix:   move the call into a useStock hook</code></pre>
 <tr><td><code>last_seen</code></td><td>When a reviewer last raised it</td></tr>
 <tr><td><code>check</code></td><td>What to look for in a diff</td></tr>
 <tr><td><code>why</code></td><td>The reason behind it</td></tr>
-<tr><td><code>locked</code></td><td>Optional. Add <code>locked: true</code> yourself and it won’t suggest dropping the rule.</td></tr></tbody></table>
+<tr><td><code>locked</code></td><td>Optional. Add <code>locked: true</code> yourself, or ask for it, and it won’t suggest dropping the rule.</td></tr></tbody></table>
 <h3>Team and repo rules</h3>
-<p>A rule is saved for the repo unless you say it’s for the whole team. Both are used, and if two rules disagree, the one closer to the repo wins.</p>
+<p>A rule is saved for the repo unless you say it’s for the whole team. Both are used, and if two rules disagree, the one closer to the repo wins. To move a rule from one to the other, use <a href="#rules-command"><code>/mr-feedback:rules</code></a>.</p>
+<p>Both files are private to you. A team rule covers all of that team’s repos, but your teammates can’t see it.</p>
 <h3>Clearing out old rules</h3>
 <p>At the end of a round, it may suggest dropping rules you’ve ignored at least three times and as often as reviewers raised them, or proposed ones nobody has raised for three months. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
     <div class="row" id="files"><h2>Files</h2><div class="doc"><p>Everything is plain Markdown in your home folder, outside your repos.</p>

@@ -4,13 +4,15 @@ Mr. Feedback helps you answer code review. Give him the comments on your PR or M
 
 ## Use it
 
-He has two commands.
+He has three commands.
 
 **After a review:** switch to your PR's branch, start a Claude Code session and run `/mr-feedback:respond`. Add a PR link, a screenshot or pasted comments, from any code host. If you've already answered the review, he tells you there's nothing left to reply to, checks that your fixes are really in the code and still learns from the comments. For each new rule he suggests Keep, Your call or Skip and says why, and saves nothing until you agree. On someone else's PR he only suggests rules.
 
 **Before your next PR:** run `/mr-feedback:check`. He compares what you've changed on this branch with the rules you saved, and shows which rule a change goes against, why and who asked for it. He isn't a general code reviewer, and he fixes nothing until you say so.
 
 **Reviewing someone else's PR:** run `/mr-feedback:check` with its link. He drafts comments in your writing style for anything that goes against your saved rules. You decide which ones to post.
+
+**To see your rules:** run `/mr-feedback:rules`. He lists what's saved for the repo you're in, split into project and team rules. Ask him to edit, retire or move one, and he shows you the change before he saves it.
 
 ## What he does on his own
 
