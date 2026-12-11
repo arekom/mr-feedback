@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=10">
-<link rel="stylesheet" href="demo.css?v=2">
+<link rel="stylesheet" href="demo.css?v=3">
 </head>
 <body>
 <header><a class="logo" href="./"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr. Feedback</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
@@ -30,33 +30,37 @@
       <p class="big">A free Claude Code plugin. He drafts your replies, fixes the code and keeps the useful comments as rules.</p>
       <div class="demo" id="demo">
         <div class="bar"><span class="mono">&gt; <span class="typed">/mr-feedback:respond PR 42</span></span>
-          <span class="state"><span aria-hidden="true">Reading the PR</span><span aria-hidden="true">3 comments found</span><span aria-hidden="true">Answering Kim</span><span aria-hidden="true">Answering Lee</span><span aria-hidden="true">Answering Max</span><span>Ready for you</span></span></div>
+          <span class="state"><span aria-hidden="true">Reading the review</span><span aria-hidden="true">Comment 1 of 3</span><span aria-hidden="true">Comment 2 of 3</span><span aria-hidden="true">Comment 3 of 3</span><span>Ready for you</span></span></div>
+        <ol class="steps"><li><b>Reads</b><span>every review comment</span></li><li><b>Fixes</b><span>the code, across files</span></li><li><b>Replies</b><span>in your style, as a draft</span></li><li><b>Remembers</b><span>the rules you approve</span></li></ol>
         <div class="pr">
-          <h3>Add the plant list <span>#42</span></h3>
-          <div class="meta"><span class="open">Open</span><span>3 comments to answer<span class="hide"> before you can merge</span></span><code class="hide">plant-list</code></div>
-          <div class="tabs"><span>Conversation<i>3</i></span><span class="opt">Commits<i>2</i></span><span class="opt">Checks<i>4</i></span><span class="on">Files changed<i>1</i></span></div>
+          <div class="title"><span class="open">Open</span><h3>Take payments at checkout <span>#42</span></h3><span class="size hide"><b>+1,204</b> <i>−318</i></span></div>
+          <div class="tabs"><span>Conversation<i>3</i></span><span class="opt">Commits<i>14</i></span><span class="opt">Checks<i>9</i></span><span class="on">Files changed<i>23</i></span></div>
           <div class="cols">
-            <div class="file">
-              <div class="name"><code>PlantList.jsx</code></div>
-              <div class="ln"><b>16</b><i>+</i><span>&lt;li key={p.id}&gt;</span></div>
-              <div class="ln"><b>17</b><i>+</i><span>  &lt;img src={p.photo}<ins> loading="lazy"</ins> /&gt;</span><em class="hide">Fixed</em></div>
-              <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#8250df">K</span><small><b>Kim</b> 2 hours ago</small><p>200 photos at once. Lazy‑load them, please.</p></div>
-                <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">yep, will lazy-load them</span><span class="tag">Draft</span></div></div></div></div>
-              <div class="ln"><b>18</b><i>+</i><span>  &lt;button<ins> aria-label="Water"</ins>&gt;</span><em class="hide">Fixed</em></div>
-              <div class="ln"><b>19</b><i>+</i><span>    &lt;Drop /&gt;</span></div>
-              <div class="ln"><b>20</b><i>+</i><span>  &lt;/button&gt;</span></div>
-              <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#0969da">L</span><small><b>Lee</b> 1 hour ago</small><p>Just an icon. What does it do?</p></div>
-                <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">fair, adding a label</span><span class="tag">Draft</span></div></div></div></div>
-              <div class="ln"><b>21</b><i>+</i><span>&lt;/li&gt;</span></div>
-              <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#bc4c00">M</span><small><b>Max</b> 5 minutes ago</small><p>Rewrite the whole thing in Rust.</p></div>
-                <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">not in this PR :)</span><span class="tag">Draft</span></div></div></div></div>
+            <div class="files">
+              <div class="file">
+                <div class="name"><code>checkout.ts</code><em>Fixed in 3 files</em></div>
+                <div class="ln"><b>87</b><i>+</i><span class="swap"><del aria-hidden="true">const order = await createOrder(cart);</del><ins>const order = await claimOrder(cart.id);</ins></span></div>
+                <div class="ln"><b>88</b><i>+</i><span class="swap"><del aria-hidden="true">await charge(cart.total);</del><ins>await chargeOnce(order);</ins></span></div>
+                <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#8250df">K</span><small><b>Kim</b> 2 hours ago</small><p>Two clicks on Pay and we charge them twice.</p></div>
+                  <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">good catch, it can only charge once now</span><span class="tag">Draft</span></div></div></div></div>
+              </div>
+              <div class="file">
+                <div class="name"><code>orders.ts</code><em>Fixed in 2 files</em></div>
+                <div class="ln"><b>31</b><i>+</i><span class="swap"><del aria-hidden="true">for (const order of orders)</del><ins>const items = await itemsFor(orders);</ins></span></div>
+                <div class="ln"><b>32</b><i>+</i><span class="swap"><del aria-hidden="true">  order.items = await getItems(order);</del><ins>addItems(orders, items);</ins></span></div>
+                <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#0969da">L</span><small><b>Lee</b> 1 hour ago</small><p>500 orders, 500 database queries. Can it be one?</p></div>
+                  <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">yep, one query for all of them now</span><span class="tag">Draft</span></div></div></div></div>
+                <div class="talk"><div class="box"><div class="say"><span class="av" style="background:#bc4c00">M</span><small><b>Max</b> 5 minutes ago</small><p>Rewrite the whole thing in Rust.</p></div>
+                  <div class="ans"><span class="hint" aria-hidden="true">Reply…</span><div class="draft"><span class="txt">not in this PR :)</span><span class="tag">Draft</span></div></div></div></div>
+              </div>
             </div>
             <div class="side">
-              <div class="rules"><h4>Rules for next time</h4><ul><li>Lazy-load images in long lists<i>asked again</i></li><li>Label icon buttons<i>new</i></li></ul></div>
+              <div class="card changed"><h4>Files he changed</h4><ul><li><code>checkout.ts</code><b>+18</b><i>−7</i></li><li><code>orders.sql</code><b>+4</b><i>−0</i></li><li><code>checkout.test.ts</code><b>+31</b><i>−0</i></li><li><code>orders.ts</code><b>+12</b><i>−9</i></li><li><code>orders.test.ts</code><b>+22</b><i>−0</i></li></ul></div>
+              <div class="card rules"><h4>Rules for next time</h4><ul><li>Make payments safe to retry<i>asked again</i></li><li>No database queries in loops<i>new</i></li></ul></div>
             </div>
           </div>
         </div>
-        <div class="done"><b>3 replies, 2 fixes and 2 rules to check</b><span>Nothing is posted, committed or saved without you.</span></div>
+        <div class="done"><b>3 replies, 5 changed files and 2 rules to check</b><span>Nothing is posted, committed or saved without you.</span></div>
         <div class="hat" aria-hidden="true"><svg viewBox="-104 -84 208 104"><path d="M-66 0C-72 -104 72 -104 66 0Z" fill="#17211b"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13" fill="#17211b"/></svg></div>
       </div>
       <button class="again" id="again" type="button">Play again</button></div></div>
@@ -78,6 +82,6 @@
 </main>
 <footer><span>Made by arekom</span><a href="privacy.html">Privacy</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
 <script src="app.js?v=8"></script>
-<script src="demo.js?v=2"></script>
+<script src="demo.js?v=3"></script>
 </body>
 </html>

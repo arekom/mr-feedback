@@ -5,7 +5,7 @@
   --in: 24px; /* every block in the scene starts and ends on this inset */
   --b: #d0d7de; --t: #1f2328; --m: #59636e; --bg: #f6f8fa;
   position: relative; border: 2px solid var(--ink); scroll-margin-top: 12px;
-  h3, h4, p, ul { margin: 0; padding: 0; letter-spacing: 0; } ul { list-style: none; }
+  h3, h4, p, ul, ol { margin: 0; padding: 0; letter-spacing: 0; } ul, ol { list-style: none; }
   .mono { font-family: "Geist Mono", ui-monospace, Menlo, monospace; }
   .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 24px; min-height: 52px; padding: 10px var(--in); background: var(--ink); color: #fff; }
   .bar .mono { font-size: 15px; white-space: nowrap; }
@@ -13,27 +13,34 @@
   .state { display: grid; justify-items: end; font-size: 16px; }
   .state span { grid-area: 1 / 1; } .state span:not(:last-child) { opacity: 0; }
 
+  /* what he does, in four words; the one he's on turns red and stays in view */
+  .steps { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-bottom: 2px solid var(--ink); background: #fff; }
+  .steps li { padding: 11px 12px 12px var(--in); font-size: 15px; line-height: 1.25; }
+  .steps li + li { border-left: 1px solid #17211b26; }
+  .steps b { display: block; font-size: 21px; letter-spacing: -.03em; }
+
   /* the PR page */
   .pr { padding: 20px var(--in) var(--in); color: var(--t); font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
-  .pr h3 { font-size: 24px; font-weight: 400; line-height: 1.25; } .pr h3 span { color: var(--m); }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 10px; color: var(--m); }
+  .title { display: flex; align-items: center; gap: 12px; }
+  .pr h3 { flex: 1; font-size: 22px; font-weight: 400; line-height: 1.25; } .pr h3 span { color: var(--m); }
   .open { padding: 4px 12px 5px; border-radius: 99px; background: #1f883d; color: #fff; font-weight: 500; }
-  .meta code { padding: 2px 6px; border-radius: 6px; background: #ddf4ff; color: #0969da; font-size: 13px; }
+  .size { font-weight: 600; white-space: nowrap; } .size b, .changed b { color: #1a7f37; font-weight: 600; } .size i, .changed i { color: #cf222e; font-style: normal; }
   .tabs { display: flex; gap: 26px; margin: 16px calc(-1 * var(--in)) var(--in); padding: 0 var(--in); border-bottom: 1px solid var(--b); }
   .tabs span { padding: 8px 0 9px; white-space: nowrap; }
   .tabs .on { margin-bottom: -1px; border-bottom: 2px solid #fd8c73; font-weight: 600; }
   .tabs i { margin-left: 5px; padding: 1px 7px; border-radius: 99px; background: #eaeef2; font-size: 12px; font-style: normal; font-weight: 500; }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: var(--in); align-items: start; }
+  .files, .side { display: grid; gap: 16px; }
   .file { border: 1px solid var(--b); border-radius: 6px; overflow: hidden; }
-  .name { display: flex; justify-content: space-between; padding: 9px 14px; border-bottom: 1px solid var(--b); background: var(--bg); }
+  .name { display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0 14px; border-bottom: 1px solid var(--b); background: var(--bg); }
   .name code { font-size: 13px; font-weight: 500; }
   .ln { display: grid; grid-template-columns: 44px 18px minmax(0, 1fr); background: #dafbe1; font: 400 13px/24px "Geist Mono", ui-monospace, Menlo, monospace; white-space: pre; }
   .ln b { padding-right: 10px; background: #aceebb; color: var(--t); font-weight: 400; text-align: right; } .ln i { padding-left: 6px; font-style: normal; }
-  .ln ins { display: inline-block; overflow: hidden; height: 20px; margin: 2px 0; vertical-align: top; line-height: 20px; border-radius: 3px; background: #7ee29a; text-decoration: none; }
-  .ln { position: relative; }
-  .ln em { position: absolute; right: 14px; top: 3px; padding: 0 8px; border-radius: 99px; background: #1f883d; color: #fff; font: 500 12px/18px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .ln .swap { display: grid; } .ln .swap > * { grid-area: 1 / 1; justify-self: start; text-decoration: none; }
+  .ln del { opacity: 0; } .ln ins { margin: 2px 0; padding: 0 4px; margin-left: -4px; border-radius: 3px; background: #7ee29a; line-height: 20px; }
+  .name em { padding: 1px 9px 2px; border-radius: 99px; background: #1f883d; color: #fff; font-size: 13px; font-style: normal; font-weight: 500; }
   .talk { padding: 12px 14px 12px 62px; border: solid var(--b); border-width: 1px 0; background: #fff; }
-  .talk:last-child { border-bottom: 0; }
+  .talk:last-child { border-bottom: 0; } .talk:has(+ .talk) { border-bottom: 0; } .talk + .talk { border-top: 0; padding-top: 0; }
   .box { border: 1px solid var(--b); border-radius: 6px; }
   .say { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 1px 9px; padding: 9px 12px 10px; }
   .av { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 600; }
@@ -43,8 +50,9 @@
   .hint { position: absolute; left: 47px; right: 12px; top: 9px; color: var(--m); opacity: 0; font-size: 15px; }
   .draft { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; }
   .tag { flex: none; padding: 1px 8px 2px; border: 1px solid #d4a72c; border-radius: 99px; background: #fff8c5; color: #7d4e00; font-size: 13px; font-weight: 500; }
-  .rules { padding: 14px 16px 16px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; }
-  .rules h4 { margin-bottom: 10px; color: var(--ink); font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .card { padding: 14px 16px 16px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; }
+  .card h4 { margin-bottom: 10px; color: var(--ink); font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .changed ul { display: grid; gap: 5px; } .changed li { display: grid; grid-template-columns: minmax(0, 1fr) 2.2em 1.6em; gap: 6px; font-size: 14px; text-align: right; } .changed code { font-size: 13px; text-align: left; white-space: nowrap; }
   .rules ul { display: grid; gap: 8px; }
   .rules li { display: grid; gap: 2px; padding: 8px 10px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; line-height: 1.25; }
   .rules li i { color: #ff9c8a; font-size: 14px; font-style: normal; }
@@ -55,18 +63,20 @@
   .done { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 30px; padding: 14px var(--in); border-top: 2px solid var(--ink); }
   .done b { font-size: clamp(18px, 1.7vw, 22px); letter-spacing: -.025em; } .done span { color: var(--soft); }
   @container (max-width: 740px) {
-    .tabs .opt, .hide { display: none; }
+    .tabs .opt, .hide, .changed, .steps span { display: none; }
+    .steps li { padding: 9px 4px 10px; text-align: center; } .steps b { font-size: 18px; }
     .cols { grid-template-columns: minmax(0, 1fr); }
     .side { order: -1; }
     .rules li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
   }
   @container (max-width: 520px) {
     --in: 14px;
-    .state { justify-items: start; }
-    .pr h3 { font-size: 20px; }
-    .ln { grid-template-columns: 30px 14px minmax(0, 1fr); font-size: 11px; letter-spacing: -.03em; } .ln b { padding-right: 6px; } .ln i { padding-left: 3px; }
+    .state { justify-items: start; } .steps { grid-template-columns: 1fr 1fr 1.1fr 1.5fr; } .steps b { font-size: 15px; letter-spacing: -.02em; }
+    .title { gap: 9px; } .pr h3 { font-size: 16px; letter-spacing: -.02em; } .open { padding: 2px 9px 3px; }
+    .ln { grid-template-columns: 28px 13px minmax(0, 1fr); font-size: 11px; letter-spacing: -.05em; } .ln b { padding-right: 6px; } .ln i { padding-left: 3px; }
+    .ln ins { padding: 0 2px; margin-left: -2px; }
     .talk { padding: 10px; } .draft { gap: 6px; font-size: 14px; }
-    .rules { padding: 10px 12px 12px; } .rules h4 { margin-bottom: 6px; } .rules ul { gap: 6px; } .rules li { padding: 6px 9px; }
+    .card { padding: 10px 12px 12px; } .card h4 { margin-bottom: 6px; } .rules ul { gap: 6px; } .rules li { padding: 6px 9px; }
     .hat { width: 52px; }
   }
 }
