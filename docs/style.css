@@ -25,6 +25,8 @@ header a:not(.logo):hover { text-decoration: underline; }
 section { padding: clamp(64px, 10vw, 150px) var(--pad) 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; background: var(--ink); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
 .btn:hover { background: var(--red); }
+.btn:disabled { gap: 12px; background: #e9ece9; color: var(--soft); cursor: not-allowed; }
+.badge { padding: 3px 9px; background: #fff; color: var(--ink); font-size: 14px; letter-spacing: 0; white-space: nowrap; }
 
 /* commands and footer */
 .cmds { display: grid; gap: 26px; }
