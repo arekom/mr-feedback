@@ -18,7 +18,7 @@ He works with any code host, and in the Claude desktop app, the terminal and VS 
 
 **[Add to Claude](https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory)**
 
-Mr. Feedback is available in Anthropic's directory. Press **Add**, then start Claude Code signed in with the same claude.ai account. If he isn't there yet, run `/reload-plugins`.
+Mr. Feedback is available in Anthropic's directory. Press **Add**, then start a new session in Claude Code, signed in with the same claude.ai account. Sessions you already had open may not show him. In the terminal, you can run `/reload-plugins` instead.
 
 **Using an API key, or want him in one repo only?** Type this in Claude Code instead. It needs version 2.1.275 or later.
 
