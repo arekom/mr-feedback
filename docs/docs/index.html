@@ -26,6 +26,7 @@
   <section class="rows">
     <div class="row" id="install"><h2>Install</h2><div class="doc"><h3>From Anthropic’s directory</h3>
 <p><a href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory">Add it to Claude</a>, then start a new session in Claude Code, signed in with the same claude.ai account. Sessions you already had open may not show the commands. In the terminal, you can run <code>/reload-plugins</code> instead.</p>
+<p>If your terminal uses a different Claude account, install it there too: run <code>/plugin</code> and search for “feedback”.</p>
 <h3>From GitHub</h3>
 <p>Use this if you work with an API key. Run it in Claude Code 2.1.275 or later:</p>
 <div class="cmd"><code>/plugin install mr-feedback --marketplace arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div>
@@ -139,10 +140,20 @@ R-001 Keep API calls in hooks   approved, raised 3 times (Kim, Lee)
 <h3>Coming from a version before 0.7.0</h3>
 <p>Files used to be in <code>~/.claude/review-memory</code>, or a folder you’d set. Copy everything inside it to <code>~/mr-feedback</code>.</p></div></div>
     <div class="row" id="privacy"><h2>Privacy</h2><div class="doc"><p>The plugin has no backend and collects no telemetry. Claude processes your code and comments, as in any Claude Code session. The <a href="../privacy.html">privacy policy</a> lists what’s read and saved.</p></div></div>
-    <div class="row" id="remove"><h2>Update or remove</h2><div class="doc"><p>If you added it from the directory, manage it in your Claude plugin settings. If you installed it from GitHub, run these in your terminal. An update takes effect in your next session.</p>
+    <div class="row" id="remove"><h2>Update or remove</h2><div class="doc"><p>An update takes effect in your next session, and your rules stay as they are. How you update depends on how you installed it.</p>
+<h3>Added with “Add to Claude”</h3>
+<p>It follows your claude.ai account, so start a new session to get the latest version. To remove it, go to your Claude plugin settings.</p>
+<h3>Installed from <code>/plugin</code> in the terminal</h3>
+<p>Run one of these in your terminal. The dot in the name is part of it.</p>
+<div class="cmd"><code>claude plugin update "mr.-feedback@anthropic-plugin-directory"</code><button class="copy" type="button">Copy</button></div>
+<div class="cmd"><code>claude plugin uninstall "mr.-feedback@anthropic-plugin-directory"</code><button class="copy" type="button">Copy</button></div>
+<p>A new version can take up to an hour to reach Anthropic’s directory after it’s on GitHub.</p>
+<h3>Installed from GitHub</h3>
 <div class="cmd"><code>claude plugin update mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
 <div class="cmd"><code>claude plugin uninstall mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
-<p>If you installed it for one repo, add <code>--scope local</code>. Removing the plugin leaves <code>~/mr-feedback</code> in place, so delete that folder too if you don’t want to keep your rules.</p>
+<p>If you installed it for one repo, add <code>--scope local</code>.</p>
+<h3>Your rules</h3>
+<p>Removing the plugin leaves <code>~/mr-feedback</code> in place, so delete that folder too if you don’t want to keep your rules.</p>
 <p>Something not working? <a href="https://github.com/arekom/mr-feedback/issues">Open an issue on GitHub</a>.</p></div></div>
   </section>
 </main>

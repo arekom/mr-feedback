@@ -18,7 +18,7 @@ He works with any code host, and in the Claude desktop app, the terminal and VS 
 
 **[Add to Claude](https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory)**
 
-Mr. Feedback is available in Anthropic's directory. Press **Add**, then start a new session in Claude Code, signed in with the same claude.ai account. Sessions you already had open may not show him. In the terminal, you can run `/reload-plugins` instead.
+Mr. Feedback is available in Anthropic's directory. Press **Add**, then start a new session in Claude Code, signed in with the same claude.ai account. Sessions you already had open may not show him. In the terminal, you can run `/reload-plugins` instead. If your terminal uses a different Claude account, install him there too: run `/plugin` and search for "feedback".
 
 **Using an API key, or want him in one repo only?** Type this in Claude Code instead. It needs version 2.1.275 or later.
 
@@ -31,6 +31,14 @@ To turn him on in a single repo, run this in your terminal from that repo. It ne
 ```sh
 claude plugin install mr-feedback --marketplace arekom/mr-feedback --scope local
 ```
+
+### Update
+
+- **Added with "Add to Claude":** start a new session.
+- **Installed from `/plugin` in the terminal:** run `claude plugin update "mr.-feedback@anthropic-plugin-directory"`, then start a new session.
+- **Installed from GitHub:** run `claude plugin update mr-feedback@mr-feedback`, then start a new session.
+
+Your rules stay as they are. A new version can take up to an hour to reach Anthropic's directory.
 
 ## Use it
 
