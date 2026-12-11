@@ -10,11 +10,11 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 ## 0. Where things live
 
 - **Repo key:** take the address of the repo's `origin` remote and keep only the host and the path, as `host/team/repo`. Leave out the scheme, any login part, any port and the git ending, and write the host in lowercase. The key is the same whether the remote uses HTTPS or SSH, and the path can have more than two levels. If there is no remote, ask the user for a key.
-- **Memory dir:** `~/mr-feedback`. If you find no rules, history or voice there at all, say in one line which folder you looked in and that versions before 0.7.0 used another one, named in the project's README on GitHub, so someone with older files notices.
+- **Memory dir:** `~/mr-feedback`. If you find no rules, history or voice at all, name this folder in a few words at the end, so someone who expected files there notices.
 - **File names:** the files in the memory dir are Markdown files called `rules`, `history` and `voice`, each saved with the usual `md` extension.
 - **Rules:** a `rules` file can sit at any level of the key's path in the memory dir. For example, the one in `host/team` applies to the whole team and the one in `host/team/repo` applies to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins.
 - **History:** the `history` file in the repo key's folder, with one line per PR/MR. The line also lists the comments already counted, so a second run doesn't count them again.
-- **Voice:** the `voice` file at the top of the memory dir says how the user writes replies. An optional one at any level of the key's path overrides it there, for teams they write to differently.
+- **Voice:** a `voice` file says how the user writes replies. It can sit at the top of the memory dir or, for teams they write to differently, at any level of the key's path, such as `host/team`. Try the top and every level before you say there isn't one. The deepest one wins.
 - **Only open files on this repo key's path, plus the top-level `voice` file.** Build each path from the key and open it with the file-reading tool, not a shell loop, which would ask the user for permission; a missing file means there are no rules at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
 - Rules, history and voice are never written into the repo you're working in or into this plugin. They are client data and stay on this machine.
 
@@ -65,7 +65,7 @@ For each comment that needs a reply, write:
 **Reply:** what the user would type themselves, ready to paste (see "Sound like the user").
 **File:** a link to the file and line to change.
 **Status:** one of `to fix` / `already fixed in` plus the commit / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
-**Rule:** the matching existing rule id, or `new`.
+**Rule:** the matching existing rule id, `new`, or `none` when it leads to no rule.
 
 Then make the `to fix` changes in the working tree. **Don't commit.** Suggest how to group them into commits, each with a message in the repo's commit style.
 
@@ -73,7 +73,7 @@ Then make the `to fix` changes in the working tree. **Don't commit.** Suggest ho
 
 The user sends these replies under their own name, so a colleague should recognise them. Get the style from the first of these that exists:
 
-1. The `voice` file.
+1. The `voice` file, from the deepest level that has one.
 2. A description of their writing style in their own instructions for Claude, if this session has any.
 3. Replies they have written before. If the host's tool is already set up, find out which account is the user's and read up to 20 of that person's own recent comments **in this repo only**, read only. Skip anyone else's comments and any that look generated.
 4. Nothing yet: use the plain default below and, after the replies, ask them once to paste 3 to 5 real replies. Don't hold up the work for it. If they say no, don't ask again this session.
@@ -82,16 +82,16 @@ How they write in this chat is a weak hint, since people write to an assistant d
 
 From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Never put in a sentence of theirs, whole or lightly reworded, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that echo one:
 
-The file is a `# Voice` heading and a plain list, one habit per line, in this form (write it without the backticks):
+The file is a `# Voice` heading and a plain list, one habit per line, in this form:
 
-- `language:` English; Polish when the reviewer writes in Polish
-- `length:` a few words, one sentence at most
-- `style:` lowercase, no full stop at the end, contractions
-- `openers:` yep, sure, or straight to the point
-- `agrees:` says what they'll do, nothing else
-- `pushes back:` gives the reason first, then offers an alternative
-- `emoji:` a thumbs up now and then, never more than one
-- `avoids:` thanking for every comment
+- language: English; Polish when the reviewer writes in Polish
+- length: a few words, one sentence at most
+- style: lowercase, no full stop at the end, contractions
+- openers: yep, sure, or straight to the point
+- agrees: says what they'll do, nothing else
+- pushes back: gives the reason first, then offers an alternative
+- emoji: a thumbs up now and then, never more than one
+- avoids: thanking for every comment
 
 Copy the habits, not the mistakes: don't add typos. Don't use an old reply as a template with the nouns swapped; write what they would say to this comment. Vary the wording, because the same opening on every reply is a giveaway too, and many replies need no opener at all. Match their tone even when it's blunt, but not if it would insult someone.
 
@@ -123,7 +123,19 @@ For each comment:
 
 Merge comments that come down to the same rule. Suggest `status: approved` when a rule has come from 2 or more reviewers, or from 2 or more PRs. Otherwise leave it `proposed`, since one reviewer's taste is not yet a team convention.
 
-**Show the rule changes and wait for the user's OK before writing them.** Ask for it with a direct question at the end, such as "Save R-004 as proposed?". Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
+### Suggest what to keep
+
+This is only for comments you haven't counted before that match no saved or retired rule. A repeat of a saved rule gets no label: say it's a repeat and show the updated rule, as above. Leave out comments already in this PR's `counted` list.
+
+Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
+
+- **Keep:** it will apply to other PRs, someone could check it in a diff, and one of these is true: the reviewer gave a reason beyond taste, they pointed to something the repo already has for it, such as a shared helper, or more than one reviewer or PR raised it. One reviewer on one PR is enough for this.
+- **Your call:** nothing but one reviewer's preference backs it, it conflicts with a saved rule or with how the repo already does it, or you're unsure you read the comment right, as with an unclear screenshot. Say which, and don't lean either way.
+- **Skip:** it's a one-off, it's too vague to check, or a linter set up in this repo already covers it. Name the linter.
+
+Base the reason on what you can see: who asked, how often and what for. If the reviewer said why, even when it's only taste ("harder to read"), give their reason and never say they gave none. Don't guess at what the team thinks. Give each of these comments that leads to no rule its own line that starts with Skip and gives the reason, such as "Skip: the field name, because it's only about this form.", so the user can overrule you. This is separate from `status`: a rule worth keeping from one reviewer is still saved as `proposed`.
+
+**Show the rule changes and wait for the user's OK before writing them.** End with one direct question that names everything a plain "yes" would save: the Keep rules, the updates to saved rules and this PR's `history` line. For example: "R-005 is your call. Save R-004, count the repeat of R-001 and log the PR?" A "yes" saves exactly what the question named, so don't name a Your call rule in it unless there's nothing marked Keep. A suggestion is never an OK: don't save anything because you marked it Keep. Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
 
 **Log the PR in the same step,** as soon as the user has approved or declined the changes, not when the round closes. Otherwise a second run would count the same comments twice. Add one line to the `history` file, or update this PR's line if it has one:
 
@@ -131,15 +143,15 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 
 `counted` lists every comment you've been through, whether or not it led to a rule: its thread or comment id, or the reviewer, file and line when there is no id. Keep the ids already there when you update the line, and make the numbers cover the whole PR. Over time, a falling `repeats` count shows the loop is working.
 
-Each rule is its own section: a second-level heading with its id and a short name, such as `## R-004 Label icon buttons`, then a plain list with these fields in this order (write them without the backticks):
+Each rule is its own section: a second-level heading with its id and a short name, such as `## R-004 Label icon buttons`, then a plain list with these fields in this order. Field names are plain text, with no backticks or bold:
 
-- `status:` approved
-- `seen:` 2 (Reviewer A, Reviewer B)
-- `from:` PR 42 (Reviewer A), PR 57 (Reviewer B)
-- `ignored:` 0
-- `last_seen:` 2026-12-10
-- `check:` buttons with an icon, no text and no aria-label
-- `why:` screen readers announce them as just "button"
+- status: approved
+- seen: 2 (Reviewer A, Reviewer B)
+- from: PR 42 (Reviewer A), PR 57 (Reviewer B)
+- ignored: 0
+- last_seen: 2026-12-10
+- check: buttons with an icon, no text and no aria-label
+- why: screen readers announce them as just "button"
 
 `check` says what to look for in a diff. The `/mr-feedback:check` skill reads it before the next PR, so make it concrete. `from` and `why` are what it shows the user, so they can see who asked and what for: put the reviewer's own reason in `why` when they gave one, and don't make one up when they didn't. In `from`, add each PR/MR the comment came up in and keep the older ones. Older rules may have no `from`; add it the next time you update one, from what you know now.
 

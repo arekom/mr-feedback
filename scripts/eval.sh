@@ -7,4 +7,5 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp -R "$root/plugins/mr-feedback" "$tmp/mr-feedback"
 cp -R "$root/evals" "$tmp/mr-feedback/evals"
-claude plugin eval "$tmp/mr-feedback" "$@"
+# The default judge gave different verdicts on near-identical answers, so use a stronger one.
+claude plugin eval "$tmp/mr-feedback" --judge-model sonnet "$@"

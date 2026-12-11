@@ -13,7 +13,7 @@ You only compare changes with saved rules. You are not a reviewer: don't look fo
 
 - **Repo key:** take the address of the repo's `origin` remote and keep only the host and the path, as `host/team/repo`. Leave out the scheme, any login part, any port and the git ending, and write the host in lowercase. If there is no remote, ask the user for a key.
 - **Where they are:** `~/mr-feedback`, in Markdown files called `rules` with the usual `md` extension. One can sit at any level of the key's path: the one in `host/team` applies to the whole team and the one in `host/team/repo` to one repo. Read every level from the host down to the repo. When two rules conflict, the deeper one wins, so drop the other.
-- **Only open files on this repo key's path.** Build each path from the key and open it with the file-reading tool; a missing file means there are no rules at that level. Never list or search the folder: rules from other teams and clients live next to these.
+- **Only open files on this repo key's path, plus the top-level `voice` file.** Build each path from the key and open it with the file-reading tool; a missing file means there are no rules at that level. Never list or search the folder: rules from other teams and clients live next to these.
 - **Which count:** check `approved` and `proposed` rules. Leave out everything under `## Retired`.
 
 If there are no rules, say which folder you looked in, suggest running `/mr-feedback:respond` on a review they've already been through, and stop. Don't review the code instead.
@@ -63,7 +63,7 @@ If the PR's author isn't the user, or the user says they're reviewing it, the ch
 **Comment:** what the user would type themselves, ready to paste.
 **Rule:** its id and where it came from. This line is for the user only.
 
-Write the comments in the user's style, taken from the `voice` file at the top of `~/mr-feedback`, or from one on the repo key's path if there is one. Without one, write one or two short, plain sentences. Copy the habits, not whole phrases.
+Write the comments in the user's style, taken from the `voice` file at the top of `~/mr-feedback`, or from the deepest one on the repo key's path if there is one. Without one, write one or two short, plain sentences. Copy the habits, not whole phrases.
 
 - Say what should change and the reason behind it, so it makes sense to someone who has never seen the rules. Leave out rule ids, the words "rule" and "saved", and who raised it on which PR.
 - Ask instead of telling when the rule is only `proposed` or you put it under "Worth a look".
