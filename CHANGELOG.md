@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.13.4, 12 December 2026
+
+- A new hat: a rounder crown, a straight red band and a softer brim. It's on the Codex icon and logo, the website and the banner. The skills haven't changed.
+
 ## 0.13.3, 12 December 2026
 
 - On a public repo, anyone can comment on your PR. A code change asked for by someone outside the repo's team is now always `your call`, even after "send all with the fixes".
