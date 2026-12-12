@@ -20,7 +20,10 @@ if manifest["version"] != claude:
 # The repo-root manifest points into the repo; the ZIP has skills and assets at its root.
 manifest["skills"] = "./skills/"
 for key in ("composerIcon", "logo"):
-    manifest["interface"][key] = manifest["interface"][key].replace("./scripts/codex/assets/", "./assets/")
+    path = manifest["interface"][key]
+    if not path.startswith("./scripts/codex/assets/"):
+        sys.exit(f"{key} must point into ./scripts/codex/assets/, the only folder the ZIP copies. It is {path}.")
+    manifest["interface"][key] = path.replace("./scripts/codex/assets/", "./assets/", 1)
 json.dump(manifest, open(sys.argv[3], "w"), indent=2, ensure_ascii=False)
 PY
 find "$pkg" -name .DS_Store -delete

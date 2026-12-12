@@ -17,8 +17,8 @@ if (time && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mo
   // Comments type out one line after another, then the rules pop in.
   cards.forEach(li => {
     const lines = li.querySelectorAll('.cm i');
-    lines.forEach((i, n) => { i.style.transitionDelay = `${n * 0.13}s`; });
-    li.querySelectorAll('.rl i').forEach((i, n) => { i.style.transitionDelay = `${lines.length * 0.13 + n * 0.05}s`; });
+    lines.forEach((i, n) => { i.style.transitionDelay = `${0.3 + n * 0.13}s`; });
+    li.querySelectorAll('.rl i').forEach((i, n) => { i.style.transitionDelay = `${0.3 + lines.length * 0.13 + n * 0.05}s`; });
   });
   let step = 0, timer = null;
   const show = () => {
@@ -26,10 +26,15 @@ if (time && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mo
     else { if (cards[step]) cards[step].classList.add('on'); step++; }
   };
   time.classList.add('play');
-  new IntersectionObserver(es => {
-    if (es[0].isIntersecting && !timer) { show(); timer = setInterval(show, 1700); }
-    else if (!es[0].isIntersecting && timer) { clearInterval(timer); timer = null; }
-  }, { threshold: 0.4 }).observe(time);
+  // Run only while the scene is on screen and the tab is visible, since hidden tabs pause the reset's animation frames.
+  let inView = false;
+  const sync = () => {
+    const run = inView && !document.hidden;
+    if (run && !timer) { show(); timer = setInterval(show, 1700); }
+    else if (!run && timer) { clearInterval(timer); timer = null; }
+  };
+  new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; sync(); }, { threshold: 0.4 }).observe(time);
+  document.addEventListener('visibilitychange', sync);
 }
 
 // What: a generic AI reply scrambles into the user's own words, holds, then starts again while on screen.

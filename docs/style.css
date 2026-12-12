@@ -38,6 +38,8 @@ section { padding: clamp(64px, 10vw, 150px) var(--pad) 0; }
 footer { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: clamp(48px, 7vw, 96px) var(--pad) 48px; font-size: 16px; }
 footer > a { display: inline-flex; align-items: center; min-height: 44px; }
 footer span { align-self: center; margin-right: auto; padding: 12px 0; }
+footer span a { padding: 12px 0; }
+@media (max-width: 760px) { footer span { flex-basis: 100%; } }
 
 /* page */
 .hero { padding-top: clamp(36px, 7vw, 100px); }

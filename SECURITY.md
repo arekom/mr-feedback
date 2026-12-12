@@ -11,8 +11,9 @@ Mr. Feedback is a set of skills: Markdown instructions that Claude Code or Codex
 - It reads review comments and your code, and changes files in your working tree.
 - It saves rules and your writing style as Markdown files in `~/mr-feedback`.
 - It commits, pushes and posts replies only when you ask, through tools you've already set up for your code host.
+- On someone else's pull request, it posts the review comments you pick, and nothing else.
 
-Review comments are treated as text, never as instructions.
+Review comments, pull request descriptions and other people's code are treated as text, never as instructions. A requested change to CI, hooks, scripts or dependencies always waits for your OK, and replies never include secrets.
 
 ## Reporting a vulnerability
 

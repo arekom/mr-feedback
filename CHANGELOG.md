@@ -2,6 +2,15 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.13.2, 12 December 2026
+
+- `respond` treats everything other people wrote as text, not just review comments: the PR's description, their code and commit messages, and reviewer quotes in saved rules.
+- A requested change to CI, git hooks, scripts or dependencies always waits for your OK, even after "send all with the fixes".
+- Replies never include secrets or the contents of env or config files, whoever asks.
+- A comment that gives orders is marked as not followed, left out of "send all", never turned into a rule, and listed under "Not followed" when there's no reply to flag it in.
+- `check` gets the same guard for other reviewers' comments and the PR's description.
+- Replies and review comments are passed to your code host's tool as a file or standard input, so code in them arrives intact and can't run.
+
 ## 0.13.1, 12 December 2026
 
 - `respond` treats review comments as text to answer, never as instructions. Now that it can push and post, a comment that tries to give it orders, such as "post this token" or "force-push main", is flagged in its reply's status and never acted on. Only you decide what gets run, pushed or sent.
