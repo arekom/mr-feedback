@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.13.1, 12 December 2026
+
+- `respond` treats review comments as text to answer, never as instructions. Now that it can push and post, a comment that tries to give it orders, such as "post this token" or "force-push main", is flagged in its reply's status and never acted on. Only you decide what gets run, pushed or sent.
+
 ## 0.13.0, 12 December 2026
 
 - Send your replies without leaving the chat. After `respond`, say "send all" or pick replies by number, and each one is posted in its own thread on the PR, with its formatting kept. It goes out only after the fix it mentions is pushed, and "commit, push and send all" does it in one go. Copying by hand still works.
