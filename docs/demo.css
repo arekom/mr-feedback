@@ -33,7 +33,10 @@
 .time .cm-k::before { width: 28px; height: 10px; } .time .rl-k::before { background: var(--green); }
 .time .soft { flex-basis: 100%; }
 .time.play li { opacity: .35; transition: opacity .4s ease; } .time.play li.on { opacity: 1; }
-.time.play .cm i, .time.play .rl i { transform: scale(0); opacity: 0; transition: transform .45s ease, opacity .45s ease; transform-origin: left center; }
+.time.play .rl i { transform: scale(0); opacity: 0; transition: transform .45s ease, opacity .45s ease; transform-origin: left center; }
+/* comments type out line by line, in small steps, like someone writing them */
+.time.play .cm i { clip-path: inset(0 100% 0 0); transition: clip-path .14s steps(6, end); }
+.time.play li.on .cm i { clip-path: inset(0); }
 .time.play li.on i { transform: none; opacity: 1; }
 .time.reset li, .time.reset i { transition: none !important; }
 @container (max-width: 620px) {

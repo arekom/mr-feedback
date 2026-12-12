@@ -14,7 +14,12 @@ for (const b of document.querySelectorAll('.copy')) {
 const time = document.querySelector('.time');
 if (time && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const cards = [...time.querySelectorAll('li')];
-  cards.forEach(li => li.querySelectorAll('i').forEach((i, n) => { i.style.transitionDelay = `${0.3 + n * 0.07}s`; }));
+  // Comments type out one line after another, then the rules pop in.
+  cards.forEach(li => {
+    const lines = li.querySelectorAll('.cm i');
+    lines.forEach((i, n) => { i.style.transitionDelay = `${n * 0.13}s`; });
+    li.querySelectorAll('.rl i').forEach((i, n) => { i.style.transitionDelay = `${lines.length * 0.13 + n * 0.05}s`; });
+  });
   let step = 0, timer = null;
   const show = () => {
     if (step === cards.length + 2) { time.classList.add('reset'); cards.forEach(li => li.classList.remove('on')); step = 1; requestAnimationFrame(() => requestAnimationFrame(() => { time.classList.remove('reset'); cards[0].classList.add('on'); })); }
@@ -22,7 +27,7 @@ if (time && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mo
   };
   time.classList.add('play');
   new IntersectionObserver(es => {
-    if (es[0].isIntersecting && !timer) { show(); timer = setInterval(show, 1400); }
+    if (es[0].isIntersecting && !timer) { show(); timer = setInterval(show, 1700); }
     else if (!es[0].isIntersecting && timer) { clearInterval(timer); timer = null; }
   }, { threshold: 0.4 }).observe(time);
 }
