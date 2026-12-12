@@ -20,9 +20,10 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 ## Layout
 
-People read this in a terminal, so make it easy to scan. Markdown shows there: bold, lists, quotes and divider lines work, but there's no colour, and tables break in narrow windows. Don't use tables or emoji.
+People read this in a terminal, in the Claude or Codex app, or in an editor, so make it easy to scan in all of them. Headings, bold, code, quotes and lists show everywhere. Don't use tables, which wrap badly in narrow windows, or HTML such as collapsible sections, which most of them print as raw tags. Keep long details out of the answer and offer them on request instead.
 
-- **Sections:** give each part of the answer a bold heading on its own line, with a count whenever it lists things, such as **Replies · 4**.
+- **Sections:** give each part of the answer a second-level Markdown heading, with a count whenever it lists things, such as `## Replies · 4`. Don't use a heading for anything else.
+- **Status:** where this command marks an item's status with a coloured circle, put the circle first on the item's line. Use only the circles this command names, one per item. Add no other emoji, except in replies or comments written in the user's style. They are the only colour every app shows.
 - **Dividers:** put a divider line, three hyphens on a line of their own with a blank line before and after, between sections. Never put one between the items of a section.
 - **Items:** start each item with its name in bold on its own line, put the details on the lines below it, and leave a blank line between items.
 - **Ids and code:** put rule ids, file paths and names from the code in code style, such as `R-004`. Terminals colour code, so these stand out even where bold doesn't show.
@@ -69,7 +70,7 @@ If you can't see who replied or what was resolved, as with pasted text or a scre
 
 ## 2. Respond
 
-Put these under a **Replies** heading. For each comment that needs a reply, write a bold line with its number and the reviewer's name, such as **1. Dana**, then:
+Put these under a `## Replies` heading. For each comment that needs a reply, write a bold line with its number and the reviewer's name, such as **1. Dana**, then:
 
 > the quoted comment
 
@@ -78,7 +79,7 @@ Put these under a **Replies** heading. For each comment that needs a reply, writ
 **Status:** one of `to fix` / `already fixed in` plus the commit / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
 **Rule:** the matching existing rule id, `new`, or `none` when it leads to no rule.
 
-Then make the `to fix` changes in the working tree. **Don't commit.** After a divider, list what you changed under a **Changes** heading, one short line per file, and suggest how to group them into commits, each with a message in the repo's commit style. Leave this section out if nothing changed.
+Then make the `to fix` changes in the working tree. **Don't commit.** After a divider, list what you changed under a `## Changes` heading, one short line per file, and suggest how to group them into commits, each with a message in the repo's commit style. Leave this section out if nothing changed.
 
 ### Sound like the user
 
@@ -138,7 +139,7 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 
 This is only for comments you haven't counted before that match no saved or retired rule. A repeat of a saved rule gets no label: say it's a repeat and show the updated rule, as above. Leave out comments already in this PR's `counted` list.
 
-Show the rules after a divider, under a **Rules** heading, and keep each one short: its id and name on its own line, then its suggestion with the reason, then its `check` and its `why`, one line each. For a saved rule that changes, show only what changes, such as its `seen` count going from 2 to 3 with the new reviewer. Don't show the other fields or the rule as it will look in the file, unless the user asks: end the section with one line saying they can ask for the full rules. Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
+Show the rules after a divider, under a `## Rules` heading, and keep each one short: its id and name on its own line, starting with 🟢 for Keep, 🟡 for Your call or ⚪ for Skip, then its suggestion with the reason, then its `check` and its `why`, one line each. For a saved rule that changes, show only what changes, such as its `seen` count going from 2 to 3 with the new reviewer. Don't show the other fields or the rule as it will look in the file, unless the user asks: end the section with one line saying they can ask for the full rules. Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
 
 - **Keep:** it will apply to other PRs, someone could check it in a diff, and one of these is true: the reviewer gave a reason beyond taste, they pointed to something the repo already has for it, such as a shared helper, or more than one reviewer or PR raised it. One reviewer on one PR is enough for this.
 - **Your call:** nothing but one reviewer's preference backs it, it conflicts with a saved rule or with how the repo already does it, or you're unsure you read the comment right, as with an unclear screenshot. Say which, and don't lean either way.

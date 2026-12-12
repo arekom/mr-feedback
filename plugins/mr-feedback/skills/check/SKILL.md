@@ -41,9 +41,10 @@ When the same rule is broken in several places, report it once and list the plac
 
 ## Layout
 
-People read this in a terminal, so make it easy to scan. Markdown shows there: bold, lists, quotes and divider lines work, but there's no colour, and tables break in narrow windows. Don't use tables or emoji.
+People read this in a terminal, in the Claude or Codex app, or in an editor, so make it easy to scan in all of them. Headings, bold, code, quotes and lists show everywhere. Don't use tables, which wrap badly in narrow windows, or HTML such as collapsible sections, which most of them print as raw tags. Keep long details out of the answer and offer them on request instead.
 
-- **Sections:** give each part of the answer a bold heading on its own line, with a count whenever it lists things, such as **Conflicts · 2**.
+- **Sections:** give each part of the answer a second-level Markdown heading, with a count whenever it lists things, such as `## Conflicts · 2`. Don't use a heading for anything else.
+- **Status:** where this command marks an item's status with a coloured circle, put the circle first on the item's line. Use only the circles this command names, one per item. Add no other emoji, except in replies or comments written in the user's style. They are the only colour every app shows.
 - **Dividers:** put a divider line, three hyphens on a line of their own with a blank line before and after, between sections. Never put one between the items of a section.
 - **Items:** start each item with its name in bold on its own line, put the details on the lines below it, and leave a blank line between items.
 - **Ids and code:** put rule ids, file paths and names from the code in code style, such as `R-004`. Terminals colour code, so these stand out even where bold doesn't show.
@@ -54,9 +55,9 @@ People read this in a terminal, so make it easy to scan. Markdown shows there: b
 
 Start with one line: how many rules you checked, how many files changed, against which base, and how many conflicts you found. "Checked 6 rules against 9 changed files (base: main). 1 conflict."
 
-Then a **Conflicts** section with each conflict, the clearest first, and after it a **Worth a look** section if anything went there. Each item looks like this:
+Then a `## Conflicts` section with each conflict, the clearest first, and after it a `## Worth a look` section if anything went there. Start each conflict with 🔴 and each worth-a-look item with 🟡. Each item looks like this:
 
-**R-004 Label icon buttons**
+🔴 `R-004` **Label icon buttons**
 The file and line, in code style.
 **Here:** what the change does, in one sentence.
 **Why:** the rule's `why`, in plain words.
@@ -69,7 +70,7 @@ If nothing conflicts, the first line is the whole answer. Don't pad it with prai
 
 ## 5. Someone else's PR
 
-If the PR's author isn't the user, or the user says they're reviewing it, the changes aren't theirs to fix. Steps 1 to 3 stay the same. Instead of the report above, draft the comments the user could leave, under a **Comments to leave** heading. Start each one with a bold line holding its number and the file and line, such as **1. `src/Orders.ts:12`**, then:
+If the PR's author isn't the user, or the user says they're reviewing it, the changes aren't theirs to fix. Steps 1 to 3 stay the same. Instead of the report above, draft the comments the user could leave, under a `## Comments to leave` heading. Start each one with a bold line holding its number and the file and line, such as **1. `src/Orders.ts:12`**, then:
 
 **Comment:** what the user would type themselves, ready to paste.
 **Rule:** its id and where it came from. This line is for the user only.
