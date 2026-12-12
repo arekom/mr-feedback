@@ -23,13 +23,13 @@
 .time li { display: grid; grid-template-rows: auto 150px auto auto; gap: 14px; padding: 18px 18px 16px; border: 2px solid var(--ink); }
 .time h3 { font-size: 20px; letter-spacing: -.02em; }
 .time .cm { display: grid; align-content: start; gap: 7px; }
-.time .cm i { height: 10px; border-radius: 5px; background: var(--red); }
+.time .cm i { height: 10px; background: var(--red); }
 .time .cm i:nth-child(even) { width: 70%; }
 .time .rl { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; min-height: 46px; }
-.time .rl i { width: 20px; height: 20px; border-radius: 4px; background: var(--green); }
+.time .rl i { width: 20px; height: 20px; background: var(--green); }
 .time li p { font-size: 16px; }
 .time figcaption { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: 14px; }
-.time .k::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
+.time .k::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; }
 .time .cm-k::before { background: var(--red); } .time .rl-k::before { background: var(--green); }
 .time .soft { flex-basis: 100%; }
 .time.play li { opacity: .35; transition: opacity .4s ease; } .time.play li.on { opacity: 1; }
@@ -41,7 +41,7 @@
   .time .cm i { height: 8px; } .time .rl i { width: 14px; height: 14px; }
 }
 .row .hint { max-width: 40em; margin-top: 14px; font-size: 16px; } .voice + .hint { margin-top: 14px; } .hint + .hint { margin-top: 4px; }
-.voice .sent { display: inline-block; margin-top: 10px; padding: 2px 10px; border-radius: 99px; background: var(--green); color: #fff; font-size: 14px; font-weight: 600; }
+.voice .sent { display: inline-block; margin-top: 10px; padding: 2px 10px; background: var(--green); color: #fff; font-size: 14px; font-weight: 600; }
 .voice.play .sent { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
 .voice.play .you.sent-on .sent { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .voice.play .sent { transition: none; } }
