@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "mr-feedback",
-      "description": "Turns PR/MR review comments into replies, fixes and per-repo rules, and checks your next PR against those rules.",
+      "description": "Helps you work through code review and remembers what your team cares about. Drafts replies and fixes from PR/MR comments, keeps the team conventions you approve as rules and checks your next PR against them.",
       "source": "./plugins/mr-feedback"
     }
   ]
