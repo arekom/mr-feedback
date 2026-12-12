@@ -41,4 +41,4 @@
   .time ol { gap: 8px; } .time li { padding: 12px 10px; grid-template-rows: auto 110px auto auto; } .time h3 { font-size: 16px; } .time li p { font-size: 14px; }
   .time .cm i { height: 8px; } .time .rl i { width: 14px; height: 14px; }
 }
-.voice + .note { margin-top: 26px; }
+.row .hint { max-width: 40em; margin-top: 14px; font-size: 16px; } .voice + .hint { margin-top: 14px; } .hint + .hint { margin-top: 4px; }
