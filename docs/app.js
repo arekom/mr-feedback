@@ -17,7 +17,7 @@ if (time && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mo
   cards.forEach(li => li.querySelectorAll('i').forEach((i, n) => { i.style.transitionDelay = `${0.3 + n * 0.07}s`; }));
   let step = 0, timer = null;
   const show = () => {
-    if (step === cards.length + 2) { time.classList.add('reset'); cards.forEach(li => li.classList.remove('on')); step = 0; requestAnimationFrame(() => requestAnimationFrame(() => time.classList.remove('reset'))); }
+    if (step === cards.length + 2) { time.classList.add('reset'); cards.forEach(li => li.classList.remove('on')); step = 1; requestAnimationFrame(() => requestAnimationFrame(() => { time.classList.remove('reset'); cards[0].classList.add('on'); })); }
     else { if (cards[step]) cards[step].classList.add('on'); step++; }
   };
   time.classList.add('play');
