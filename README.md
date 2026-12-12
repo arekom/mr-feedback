@@ -10,7 +10,7 @@
   <a href="#contribute">Contribute</a>
 </p>
 
-**Mr. Feedback** is an open-source plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) that learns from code review. Give him the comments on your PR or MR, and he fixes the code, drafts the replies, posts the ones you pick and turns the useful comments into rules. Before you open the next one, he checks it against them.
+**Mr. Feedback** is a free, open-source plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) that learns from code review. Give him the comments on your PR or MR, and he fixes the code, drafts replies in your voice, posts the ones you pick and turns the useful comments into rules. Before you open the next one, he checks it against them.
 
 He works with any code host. In Claude, use him in the desktop app, the terminal or VS Code.
 
@@ -175,4 +175,4 @@ Mr. Feedback has no server and collects nothing. The [privacy policy](https://ar
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Built by [Arkadiusz Komarnicki](https://github.com/arekom).

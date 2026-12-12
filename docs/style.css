@@ -36,8 +36,8 @@ section { padding: clamp(64px, 10vw, 150px) var(--pad) 0; }
 .cmd code { font-size: 15px; line-height: 1.6; }
 .copy { min-height: 46px; min-width: 92px; padding: 0 18px; border: 0; background: var(--red); color: #fff; font-size: 16px; font-weight: 700; }
 footer { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: clamp(48px, 7vw, 96px) var(--pad) 48px; font-size: 16px; }
-footer a, footer span { display: inline-flex; align-items: center; min-height: 44px; }
-footer span { margin-right: auto; }
+footer > a { display: inline-flex; align-items: center; min-height: 44px; }
+footer span { align-self: center; margin-right: auto; padding: 12px 0; }
 
 /* page */
 .hero { padding-top: clamp(36px, 7vw, 100px); }
