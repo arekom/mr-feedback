@@ -22,7 +22,7 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 
 People read this in a terminal, so make it easy to scan. Markdown shows there: bold, lists, quotes and divider lines work, but there's no colour, and tables break in narrow windows. Don't use tables or emoji.
 
-- **Sections:** give each part of the answer a bold heading on its own line, with a count when it lists things, such as **Replies · 4**.
+- **Sections:** give each part of the answer a bold heading on its own line, with a count whenever it lists things, such as **Replies · 4**.
 - **Dividers:** put a divider line, three hyphens on a line of their own with a blank line before and after, between sections. Never put one between the items of a section.
 - **Items:** start each item with its name in bold on its own line, put the details on the lines below it, and leave a blank line between items.
 - **Ids and code:** put rule ids, file paths and names from the code in code style, such as `R-004`. Terminals colour code, so these stand out even where bold doesn't show.
@@ -74,7 +74,7 @@ Put these under a **Replies** heading. For each comment that needs a reply, writ
 > the quoted comment
 
 **Reply:** what the user would type themselves, ready to paste (see "Sound like the user").
-**File:** the file and line to change.
+**File:** the file and line to change, in code style.
 **Status:** one of `to fix` / `already fixed in` plus the commit / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
 **Rule:** the matching existing rule id, `new`, or `none` when it leads to no rule.
 
