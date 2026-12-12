@@ -4,14 +4,18 @@
 .note code { font-size: .88em; }
 .row .callout { margin-top: 22px !important; padding: 14px 20px; border-left: 4px solid var(--red); background: #f6f7f5; color: var(--ink); }
 
-/* Generic reply vs the user's own */
+/* A generic AI reply that turns into the user's own */
 .voice { margin-top: 26px; border: 2px solid var(--ink); }
 .voice .who { padding: 14px 20px; border-bottom: 1px solid var(--line); } .voice .who b { margin-right: 8px; }
-.voice .two { display: grid; grid-template-columns: 1fr 1fr; }
-.voice .two > div { padding: 14px 20px 18px; } .voice .two > div + div { border-left: 1px solid var(--line); }
+.voice .reply { padding: 14px 20px 18px; }
+.voice .reply + .reply { border-top: 1px solid var(--line); }
 .voice small { display: block; margin-bottom: 6px; color: var(--soft); font-size: 14px; }
-.voice .two > div:first-child p { color: var(--soft); }
+.voice .gen p { color: var(--soft); }
 .voice .you { background: #f6f7f5; } .voice .you small { color: var(--red); } .voice .you p { font-weight: 700; }
+.voice.play .gen { display: none; }
+.voice.play .reply { transition: background .5s ease; }
+.voice.play .reply.was { background: #fff; } .voice.play .reply.was small { color: var(--soft); } .voice.play .reply.was p { font-weight: 500; color: var(--soft); }
+.voice.play .reply p.mix { font-weight: 500; color: var(--soft); }
 
 /* Over time: fewer comments, more rules */
 .time { margin: 30px 0 0; }
@@ -34,7 +38,6 @@
 .time.play li.on .cm i { opacity: .8; }
 .time.reset li, .time.reset i { transition: none !important; }
 @container (max-width: 620px) {
-  .voice .two { grid-template-columns: minmax(0, 1fr); } .voice .two > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .time ol { gap: 8px; } .time li { padding: 12px 10px; grid-template-rows: auto 110px auto auto; } .time h3 { font-size: 16px; } .time li p { font-size: 14px; }
   .time .cm i { height: 8px; } .time .rl i { width: 14px; height: 14px; }
 }

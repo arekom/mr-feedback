@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="demo.css?v=10">
+<link rel="stylesheet" href="demo.css?v=13">
 </head>
 <body>
 <header><a class="logo" href="./"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr.&nbsp;Feedback</a><a href="docs/">Docs</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
@@ -35,7 +35,7 @@
     <div class="row"><h2>What</h2><div class="scene">
       <p class="big">Got a PR to go through?</p>
       <p class="soft note">Give Mr.&nbsp;Feedback your review comments. It’ll fix what needs fixing, draft replies the way you’d write them and suggest which comments are worth remembering as rules. You make the call on each one.</p>
-      <div class="voice"><p class="who"><b>Kim</b> Can we move this into a separate hook?</p><div class="two"><div><small>A generic AI reply</small><p>Great suggestion! I’ve extracted the logic into a dedicated custom hook to improve reusability, maintainability and separation of concerns.</p></div><div class="you"><small>Mr.&nbsp;Feedback, in your words</small><p>yep, moved it into useTaskFilters</p></div></div></div>
+      <div class="voice"><p class="who"><b>Kim</b> Can we move this into a separate hook?</p><div class="reply gen"><small>A generic AI reply</small><p>Great suggestion! I’ve extracted the logic into a dedicated custom hook to improve reusability, maintainability and separation of concerns.</p></div><div class="reply you"><small>Mr.&nbsp;Feedback, in your words</small><p>yep, moved it into useTaskFilters</p></div></div>
       <p class="soft note">Before your next PR, run <code>/mr-feedback:check</code>. It goes through your branch with the rules you’ve kept and tells you who asked for each one and why, so you catch it before your reviewer does.</p>
       <p class="soft note">Reviewing someone else’s PR? Give <code>check</code> the link and it drafts comments for them instead, in your writing style. You post the ones you agree with.</p>
       <p class="soft note"><a href="https://youtu.be/tgdFcA4AG_g">Watch it in Claude Code</a>, 30 seconds.</p></div></div>
@@ -55,13 +55,12 @@
         <div class="cmd"><code>/plugin install mr-feedback --marketplace arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div></details>
       <div class="then" id="codex"><p><b>Using Codex?</b> Run these in your terminal, then start a new session:</p>
         <div class="cmd"><code>codex plugin marketplace add arekom/mr-feedback</code><button class="copy" type="button">Copy</button></div>
-        <div class="cmd"><code>codex plugin add mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
-        <p>The commands start with a dollar sign there: <code>$mr-feedback:respond</code>, <code>$mr-feedback:check</code> and <code>$mr-feedback:rules</code>.</p></div>
+        <div class="cmd"><code>codex plugin add mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div></div>
       <p class="soft note more">The <a href="docs/">docs</a> cover all the commands, the rule format and where everything’s stored.</p>
     </div></div>
   </section>
 </main>
 <footer><span>Made by arekom</span><a href="docs/">Docs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>

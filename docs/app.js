@@ -26,3 +26,36 @@ if (time && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-mo
     else if (!es[0].isIntersecting && timer) { clearInterval(timer); timer = null; }
   }, { threshold: 0.4 }).observe(time);
 }
+
+// What: a generic AI reply scrambles into the user's own words, holds, then starts again while on screen.
+const voice = document.querySelector('.voice');
+if (voice && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const box = voice.querySelector('.you'), label = box.querySelector('small'), p = box.querySelector('p');
+  const from = voice.querySelector('.gen p').textContent, to = p.textContent;
+  const labels = [voice.querySelector('.gen small').textContent, label.textContent];
+  const abc = 'abcdefghijklmnopqrstuvwxyz';
+  let timers = [];
+  const later = (f, ms) => timers.push(setTimeout(f, ms));
+  const generic = () => { box.classList.add('was'); label.textContent = labels[0]; p.textContent = from; };
+  const scramble = () => {
+    const frames = 34; let f = 0;
+    p.classList.add('mix');
+    const tick = () => {
+      const k = ++f / frames, len = Math.round(from.length + (to.length - from.length) * k), done = Math.floor(to.length * k);
+      let out = '';
+      for (let i = 0; i < len; i++) out += i < done ? to[i] : (from[i] === ' ' ? ' ' : abc[Math.random() * 26 | 0]);
+      p.textContent = out;
+      if (f < frames) later(tick, 40); else { p.textContent = to; p.classList.remove('mix'); box.classList.remove('was'); label.textContent = labels[1]; }
+    };
+    tick();
+  };
+  const round = () => { generic(); later(scramble, 2600); later(round, 7600); };
+  voice.classList.add('play');
+  // Keep the box as tall as the longer generic reply, so the page doesn't jump when it shrinks.
+  const fit = () => { const was = p.textContent; p.textContent = from; box.style.minHeight = ''; box.style.minHeight = box.offsetHeight + 'px'; p.textContent = was; };
+  fit(); addEventListener('resize', fit);
+  new IntersectionObserver(es => {
+    timers.forEach(clearTimeout); timers = [];
+    if (es[0].isIntersecting) round(); else { p.textContent = to; p.classList.remove('mix'); box.classList.remove('was'); label.textContent = labels[1]; }
+  }, { threshold: 0.5 }).observe(voice);
+}
