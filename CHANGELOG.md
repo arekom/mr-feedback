@@ -1,0 +1,63 @@
+# Changelog
+
+What changed in each version of Mr. Feedback. The newest is at the top.
+
+## 0.12.0, 12 December 2026
+
+- Every command lays out its answer so it's easy to scan in a terminal, the Claude or Codex app, or VS Code: headings with counts, coloured circles for status, ids and file paths in code style, and a divider between sections.
+- Long reviews stay readable. `respond` shows up to five new rules in full and lists the rest by name, and comments you've already answered get one line instead of a reply.
+- Each suggested rule is one idea, with a one-sentence reason. Rules that only fit one feature are left for you to decide on.
+- Reviewers are called by name or "they", never "he" or "she".
+- Drafted review comments for someone else's PR start with their number and file.
+
+## 0.11.0, 11 December 2026
+
+- Works in Codex as well as Claude Code, from the same three commands.
+
+## 0.10.2, 11 December 2026
+
+- Offers to add a reason to saved rules that don't have one.
+
+## 0.10.1, 11 December 2026
+
+- Looks up saved files without errors, and explains how to update.
+
+## 0.10.0, 11 December 2026
+
+- New `/mr-feedback:rules` command to see your rules and to approve, lock, edit, move, retire or bring back a rule.
+
+## 0.9.0, 11 December 2026
+
+- Each new rule comes with a suggestion: Keep, Your call or Skip, with a short reason.
+
+## 0.8.0, 11 December 2026
+
+- New `/mr-feedback:check` command, which compares your branch with the saved rules before you open a PR. On someone else's PR it drafts review comments instead.
+
+## 0.7.0 to 0.7.4, 10 to 11 December 2026
+
+- Rules are saved in `~/mr-feedback` in your home folder.
+- Tidied the plugin for Anthropic's directory and moved the icon into the directory listing.
+
+## 0.6.0 to 0.6.2, 10 December 2026
+
+- Counts each review comment once, so running it again on the same PR doesn't count anything twice.
+- Finished threads stay closed.
+- Added a privacy policy.
+
+## 0.5.0, 10 December 2026
+
+- On a PR you've already answered, it checks your promised fixes are in the code and goes straight to the rules.
+
+## 0.4.0, 10 December 2026
+
+- Drafts replies in your own writing style.
+
+## 0.3.0 and 0.3.1, 10 December 2026
+
+- Works with any code host: give it a link, screenshots or pasted comments.
+- Only reads the rules for the repo you're in.
+
+## 0.2.0 to 0.2.2, 10 December 2026
+
+- First version: `/mr-feedback:respond` works through review comments, makes the fixes without committing, drafts replies and saves rules you approve.

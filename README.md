@@ -78,7 +78,9 @@ Then:
 3. **Post the replies.** He never posts them for you.
 4. **Close the round.** Tell him you're done, and he commits in the groups you choose and pushes.
 
-**Already answered the review?** Run him anyway. He tells you there's nothing left to reply to, checks that the fixes you promised are in the code, and still learns the rules and your writing style. Running him twice on the same PR doesn't count anything twice.
+**Already answered the review?** Run him anyway. He tells you there's nothing left to reply to, checks that the fixes you promised are in the code, and still learns the rules and your writing style. Run him again on the same PR and he picks up where you left off: what's fixed stays fixed, he won't redo replies you've sent, and a rule you said no to doesn't come back.
+
+**A big review?** Twenty comments is fine. Comments you've already answered get a line each, and if there are lots of rules to suggest, you see the top five and the rest by name.
 
 **Someone else's PR?** He only suggests rules from it, with no replies or fixes.
 
@@ -132,7 +134,7 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 
 ## Contribute
 
-Bug reports, ideas and pull requests are welcome. For anything bigger than a small fix, [open an issue](https://github.com/arekom/mr-feedback/issues) first so we can agree on the approach.
+Bug reports, ideas and pull requests are welcome. The [changelog](CHANGELOG.md) lists what each version changed. For anything bigger than a small fix, [open an issue](https://github.com/arekom/mr-feedback/issues) first so we can agree on the approach.
 
 1. Fork and clone the repo.
 2. Load your copy of the plugin in any project:
