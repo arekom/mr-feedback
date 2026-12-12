@@ -139,11 +139,17 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 
 This is only for comments you haven't counted before that match no saved or retired rule. A repeat of a saved rule gets no label: say it's a repeat and show the updated rule, as above. Leave out comments already in this PR's `counted` list.
 
-Show the rules after a divider, under a `## Rules` heading, and keep each one short: its id and name on its own line, starting with 🟢 for Keep, 🟡 for Your call or ⚪ for Skip (a saved rule that changes gets no circle), then its suggestion with the reason, then its `check` and its `why`, one line each. For a saved rule that changes, show only what changes, such as its `seen` count going from 2 to 3 with the new reviewer. Don't show the other fields or the rule as it will look in the file, unless the user asks: end the section with one line saying they can ask for the full rules. Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
+Show the rules after a divider, under a `## Rules` heading, and keep each one short: its id and name on its own line, starting with 🟢 for Keep, 🟡 for Your call or ⚪ for Skip (a saved rule that changes gets no circle), then its suggestion with the reason, then its `check` and its `why`, one line each. For a saved rule that changes, show only what changes, such as its `seen` count going from 2 to 3 with the new reviewer. Don't show the other fields or the rule as it will look in the file, unless the user asks: end the section with one line saying they can ask for the full rules.
 
-- **Keep:** it will apply to other PRs, someone could check it in a diff, and one of these is true: the reviewer gave a reason beyond taste, they pointed to something the repo already has for it, such as a shared helper, or more than one reviewer or PR raised it. One reviewer on one PR is enough for this.
+**Long reviews:** show at most 5 new rules in full, the Keep ones with the most reviewers or comments behind them first. List the rest after them one line each, with the circle, id and name only, under a line such as "6 more, ask to see any of them:". Skips are one line each anyway. The question at the end still covers every Keep rule, shown in full or not.
+
+Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
+
+- **Keep:** it will apply to other PRs, not only to this feature or file type, someone could check it in a diff, and one of these is true: the reviewer gave a reason beyond taste, they pointed to something the repo already has for it, such as a shared helper, or more than one reviewer or PR raised it. One reviewer on one PR is enough for this.
 - **Your call:** nothing but one reviewer's preference backs it, it conflicts with a saved rule or with how the repo already does it, or you're unsure you read the comment right, as with an unclear screenshot. Say which, and don't lean either way.
 - **Skip:** it's a one-off, it's too vague to check, or a linter set up in this repo already covers it. Name the linter.
+
+Make each rule one idea. If a name needs "and" to join two things to check, make two rules.
 
 Base the reason on what you can see: who asked, how often and what for. If the reviewer said why, even when it's only taste ("harder to read"), give their reason and never say they gave none. Don't guess at what the team thinks. Give each of these comments that leads to no rule its own line that starts with Skip and gives the reason, such as "Skip: the field name, because it's only about this form.", so the user can overrule you. This is separate from `status`: a rule worth keeping from one reviewer is still saved as `proposed`.
 
