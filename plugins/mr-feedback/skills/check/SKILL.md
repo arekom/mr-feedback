@@ -69,9 +69,8 @@ If nothing conflicts, the first line is the whole answer. Don't pad it with prai
 
 ## 5. Someone else's PR
 
-If the PR's author isn't the user, or the user says they're reviewing it, the changes aren't theirs to fix. Steps 1 to 3 stay the same. Instead of the report above, draft the comments the user could leave, under a **Comments to leave** heading, numbered and laid out like this:
+If the PR's author isn't the user, or the user says they're reviewing it, the changes aren't theirs to fix. Steps 1 to 3 stay the same. Instead of the report above, draft the comments the user could leave, under a **Comments to leave** heading. Start each one with a bold line holding its number and the file and line, such as **1. `src/Orders.ts:12`**, then:
 
-**File:** the file and line, in code style.
 **Comment:** what the user would type themselves, ready to paste.
 **Rule:** its id and where it came from. This line is for the user only.
 
