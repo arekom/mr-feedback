@@ -39,13 +39,24 @@ Report a conflict only when you can point at the line and say how it goes agains
 
 When the same rule is broken in several places, report it once and list the places.
 
+## Layout
+
+People read this in a terminal, so make it easy to scan. Markdown shows there: bold, lists, quotes and divider lines work, but there's no colour, and tables break in narrow windows. Don't use tables or emoji.
+
+- **Sections:** give each part of the answer a bold heading on its own line, with a count when it lists things, such as **Conflicts · 2**.
+- **Dividers:** put a divider line, three hyphens on a line of their own with a blank line before and after, between sections. Never put one between the items of a section.
+- **Items:** start each item with its name in bold on its own line, put the details on the lines below it, and leave a blank line between items.
+- **Files:** name a file by its short name, linked to its full path. Never write a path twice.
+- **People:** call reviewers by their name, or "they". A name doesn't tell you anyone's pronouns, so never write he or she unless the person has said which they use.
+
 ## 4. Report
 
 Start with one line: how many rules you checked, how many files changed, against which base, and how many conflicts you found. "Checked 6 rules against 9 changed files (base: main). 1 conflict."
 
-Then, for each conflict, the clearest first:
+Then a **Conflicts** section with each conflict, the clearest first, and after it a **Worth a look** section if anything went there. Each item looks like this:
 
-**R-004 Label icon buttons**, with a link to the file and line
+**R-004 Label icon buttons**
+A link to the file and line.
 **Here:** what the change does, in one sentence.
 **Why:** the rule's `why`, in plain words.
 **From:** the reviews it came from, using the rule's `from` line. If there is none, name the reviewers from `seen`. Never guess a PR, a name or a quote.
@@ -57,7 +68,7 @@ If nothing conflicts, the first line is the whole answer. Don't pad it with prai
 
 ## 5. Someone else's PR
 
-If the PR's author isn't the user, or the user says they're reviewing it, the changes aren't theirs to fix. Steps 1 to 3 stay the same. Instead of the report above, draft the comments the user could leave:
+If the PR's author isn't the user, or the user says they're reviewing it, the changes aren't theirs to fix. Steps 1 to 3 stay the same. Instead of the report above, draft the comments the user could leave, under a **Comments to leave** heading, numbered and laid out like this:
 
 **File:** a link to the file and line.
 **Comment:** what the user would type themselves, ready to paste.
@@ -78,7 +89,7 @@ Don't change any code, and never post the comments, approve the PR or request ch
 
 This step is for the user's own changes. On someone else's PR only the points about rules apply.
 
-End with one question that covers what's open, such as "Fix the first one and leave the second?" Nothing here blocks them. They can open the PR as it is.
+After a divider, end with one question that covers what's open, such as "Fix the first one and leave the second?" Nothing here blocks them. They can open the PR as it is.
 
 - **Fix it:** change only what they agreed to, in the working tree. Don't commit, and don't tidy anything else.
 - **Leave it, the rule is right but not here:** offer to add an exception to the rule if the reason would come up again. Otherwise add one to its `ignored` count.

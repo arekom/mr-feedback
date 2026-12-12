@@ -74,11 +74,18 @@
 <h3>What it reports</h3>
 <pre tabindex="0"><code>Checked 6 rules against 9 changed files (base: main). 1 conflict.
 
-R-001 Keep API calls in hooks   src/StockBadge.tsx:7
-Here:  the component fetches the stock itself
-Why:   you can&#x27;t test it without a server
-From:  PR 51 (Kim), PR 71 (Lee)
-Fix:   move the call into a useStock hook</code></pre>
+<b>Conflicts · 1</b>
+
+<b>R-001 Keep API calls in hooks</b>
+StockBadge.tsx:7
+<b>Here:</b> the component fetches the stock itself
+<b>Why:</b> you can&#x27;t test it without a server
+<b>From:</b> PR 51 (Kim), PR 71 (Lee)
+<b>Fix:</b> move the call into a useStock hook
+
+---
+
+Fix it, or leave it this time?</code></pre>
 <p>If it isn’t sure, the finding goes under “Worth a look”. Rules that have nothing to do with your changes are left out.</p>
 <h3>What you can do with a finding</h3>
 <ul>
@@ -97,9 +104,20 @@ Fix:   move the call into a useStock hook</code></pre>
 <p>Project rules first, then team rules, each with how often it has come up and who raised it. It also points out rules that disagree and rules with no reason saved. Tell it why one matters and it saves the reason, so <code>check</code> can explain it next time.</p>
 <pre tabindex="0"><code>5 rules for this repo: 3 project, 2 team.
 
-Project
-R-001 Keep API calls in hooks   approved, raised 3 times (Kim, Lee)
-      Fetch calls inside a component.</code></pre>
+<b>Project rules · 3</b>
+rules.md
+
+<b>R-001 Keep API calls in hooks</b>
+approved · raised 3 times, by Kim and Lee
+Flags fetch calls inside a component.
+
+…
+
+---
+
+<b>Team rules · 2</b>
+rules.md, for every repo in acme
+…</code></pre>
 <h3>What you can ask for</h3>
 <pre tabindex="0"><code>/mr-feedback:rules tests
 /mr-feedback:rules move R-001 to the team

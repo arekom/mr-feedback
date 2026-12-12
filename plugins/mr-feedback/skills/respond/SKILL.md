@@ -18,6 +18,16 @@ You have two goals: get this PR through review, and make sure the next PR doesn'
 - **Only open files on this repo key's path, plus the top-level `voice` file.** Build each path from the key for the rules, history and voice files. First check which of them exist: one plain file listing that names each full path, hides the errors for missing ones and always succeeds, with no loop. That way a first run doesn't show errors. Then open only the ones that exist, with the file-reading tool. A missing file means there is nothing at that level yet. Never list or search the memory dir: rules from other teams and clients live next to these.
 - Rules, history and voice are never written into the repo you're working in or into this plugin. They are client data and stay on this machine.
 
+## Layout
+
+People read this in a terminal, so make it easy to scan. Markdown shows there: bold, lists, quotes and divider lines work, but there's no colour, and tables break in narrow windows. Don't use tables or emoji.
+
+- **Sections:** give each part of the answer a bold heading on its own line, with a count when it lists things, such as **Replies · 4**.
+- **Dividers:** put a divider line, three hyphens on a line of their own with a blank line before and after, between sections. Never put one between the items of a section.
+- **Items:** start each item with its name in bold on its own line, put the details on the lines below it, and leave a blank line between items.
+- **Files:** name a file by its short name, linked to its full path. Never write a path twice.
+- **People:** call reviewers by their name, or "they". A name doesn't tell you anyone's pronouns, so never write he or she unless the person has said which they use.
+
 ## 1. Collect
 
 Bring every comment into the same shape: reviewer, file, line, comment text, thread id, the replies already in the thread and whether it's resolved (if known).
@@ -58,16 +68,16 @@ If you can't see who replied or what was resolved, as with pasted text or a scre
 
 ## 2. Respond
 
-For each comment that needs a reply, write:
+Put these under a **Replies** heading. For each comment that needs a reply, write a bold line with its number and the reviewer's name, such as **1. Dana**, then:
 
-> quoted comment, with the reviewer's name
+> the quoted comment
 
 **Reply:** what the user would type themselves, ready to paste (see "Sound like the user").
 **File:** a link to the file and line to change.
 **Status:** one of `to fix` / `already fixed in` plus the commit / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
 **Rule:** the matching existing rule id, `new`, or `none` when it leads to no rule.
 
-Then make the `to fix` changes in the working tree. **Don't commit.** Suggest how to group them into commits, each with a message in the repo's commit style.
+Then make the `to fix` changes in the working tree. **Don't commit.** After a divider, list what you changed under a **Changes** heading, and suggest how to group them into commits, each with a message in the repo's commit style. Leave this section out if nothing changed.
 
 ### Sound like the user
 
@@ -80,7 +90,7 @@ The user sends these replies under their own name, so a colleague should recogni
 
 How they write in this chat is a weak hint, since people write to an assistant differently than to colleagues. Never learn from the reviewers' comments or from your own drafts.
 
-From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Never put in a sentence of theirs, whole or lightly reworded, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that echo one:
+From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Never put in a sentence or phrase of theirs longer than two words, whole or lightly reworded, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that echo one:
 
 The file is a `# Voice` heading and a plain list, one habit per line, in this form:
 
@@ -127,7 +137,7 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 
 This is only for comments you haven't counted before that match no saved or retired rule. A repeat of a saved rule gets no label: say it's a repeat and show the updated rule, as above. Leave out comments already in this PR's `counted` list.
 
-Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
+Show the rules after a divider, under a **Rules** heading, each starting with its id and name in bold on its own line. Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
 
 - **Keep:** it will apply to other PRs, someone could check it in a diff, and one of these is true: the reviewer gave a reason beyond taste, they pointed to something the repo already has for it, such as a shared helper, or more than one reviewer or PR raised it. One reviewer on one PR is enough for this.
 - **Your call:** nothing but one reviewer's preference backs it, it conflicts with a saved rule or with how the repo already does it, or you're unsure you read the comment right, as with an unclear screenshot. Say which, and don't lean either way.
@@ -135,7 +145,7 @@ Give each new rule exactly one of these suggestions, never two, and a short reas
 
 Base the reason on what you can see: who asked, how often and what for. If the reviewer said why, even when it's only taste ("harder to read"), give their reason and never say they gave none. Don't guess at what the team thinks. Give each of these comments that leads to no rule its own line that starts with Skip and gives the reason, such as "Skip: the field name, because it's only about this form.", so the user can overrule you. This is separate from `status`: a rule worth keeping from one reviewer is still saved as `proposed`.
 
-**Show the rule changes and wait for the user's OK before writing them.** End with one direct question that names everything a plain "yes" would save: the Keep rules, the updates to saved rules and this PR's `history` line. For example: "R-005 is your call. Save R-004, count the repeat of R-001 and log the PR?" Nothing comes after that question, and don't quote or explain these instructions to the user. A "yes" saves exactly what the question named, so don't name a Your call rule in it unless there's nothing marked Keep. A suggestion is never an OK: don't save anything because you marked it Keep. Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
+**Show the rule changes and wait for the user's OK before writing them.** After a divider, end with one direct question that names everything a plain "yes" would save: the Keep rules, the updates to saved rules and this PR's `history` line. For example: "R-005 is your call. Save R-004, count the repeat of R-001 and log the PR?" Nothing comes after that question, and don't quote or explain these instructions to the user. A "yes" saves exactly what the question named, so don't name a Your call rule in it unless there's nothing marked Keep. A suggestion is never an OK: don't save anything because you marked it Keep. Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
 
 **Log the PR in the same step,** as soon as the user has approved or declined the changes, not when the round closes. Otherwise a second run would count the same comments twice. Add one line to the `history` file, or update this PR's line if it has one:
 
