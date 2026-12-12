@@ -1,6 +1,5 @@
-/* The recording under What. */
+/* What and Why scenes. */
 .scene { container-type: inline-size; }
-.scene > .rec { display: block; width: 100%; height: auto; margin-top: clamp(26px, 3.4vw, 48px); border-radius: 10px; background: #000; }
 .row .more { margin-top: 26px; }
 .note code { font-size: .88em; }
 .row .callout { margin-top: 22px !important; padding: 14px 20px; border-left: 4px solid var(--red); background: #f6f7f5; color: var(--ink); }
@@ -29,9 +28,11 @@
 .time .k::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
 .time .cm-k::before { background: var(--red); opacity: .8; } .time .rl-k::before { background: #1a7f37; }
 .time .soft { flex-basis: 100%; }
-.time .cm i, .time .rl i { transition: transform .45s ease, opacity .45s ease; transform-origin: left center; }
-.time.wait .cm i, .time.wait .rl i { transform: scale(0); opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .time .cm i, .time .rl i { transition: none; } }
+.time.play li { opacity: .35; transition: opacity .4s ease; } .time.play li.on { opacity: 1; }
+.time.play .cm i, .time.play .rl i { transform: scale(0); opacity: 0; transition: transform .45s ease, opacity .45s ease; transform-origin: left center; }
+.time.play li.on i { transform: none; opacity: 1; }
+.time.play li.on .cm i { opacity: .8; }
+.time.reset li, .time.reset i { transition: none !important; }
 @container (max-width: 620px) {
   .voice .two { grid-template-columns: minmax(0, 1fr); } .voice .two > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .time ol { gap: 8px; } .time li { padding: 12px 10px; grid-template-rows: auto 110px auto auto; } .time h3 { font-size: 16px; } .time li p { font-size: 14px; }
