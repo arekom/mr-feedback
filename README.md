@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/tgdFcA4AG_g">▶ 30-second demo</a> ·
   <a href="https://arekom.github.io/mr-feedback/">Website</a> ·
   <a href="https://arekom.github.io/mr-feedback/docs/">Docs</a> ·
   <a href="#install">Install</a> ·
@@ -10,9 +11,19 @@
   <a href="#contribute">Contribute</a>
 </p>
 
+<p align="center">
+  <a href="https://claude.ai/customize/plugins/id/e767ce99-6322-4b07-89be-e37e7a02c558%40anthropic-plugin-directory?via=directory"><img src="https://img.shields.io/badge/Claude_Code-plugin_directory-D97757" alt="In Anthropic's plugin directory"></a>
+  <a href="#in-codex"><img src="https://img.shields.io/badge/Codex-plugin-1a1a1a" alt="Works in Codex"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Farekom%2Fmr-feedback%2Fmain%2Fplugins%2Fmr-feedback%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=2ea44f" alt="Current version"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/arekom/mr-feedback" alt="MIT license"></a>
+  <a href="https://github.com/arekom/mr-feedback/stargazers"><img src="https://img.shields.io/github/stars/arekom/mr-feedback?style=social" alt="GitHub stars"></a>
+</p>
+
 **Mr. Feedback** is a free, open-source plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) that learns from code review. Give him the comments on your PR or MR, and he fixes the code, drafts replies in your voice, posts the ones you pick and turns the useful comments into rules. Before you open the next one, he checks it against them.
 
 He works with any code host. In Claude, use him in the desktop app, the terminal or VS Code.
+
+If he saves you a review round, [a star](https://github.com/arekom/mr-feedback/stargazers) helps other developers find him.
 
 ## Install
 
