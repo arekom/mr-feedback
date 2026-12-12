@@ -54,8 +54,7 @@ h1 { max-width: 14.5em; font-size: clamp(35px, 6.5vw, 100px); line-height: 1.02;
 .mini code { font-size: 16px; }
 .row ol { display: grid; gap: 8px; }
 .row .note { max-width: 36em; text-wrap: pretty; }
-.row .note + .note, .row .scopes + .note { margin-top: 12px; }
-.row.keeps .big { font-size: clamp(30px, 4.2vw, 60px); }
+.row .note + .note { margin-top: 12px; }
 .hero .lead { margin-top: clamp(20px, 2.4vw, 32px); }
 
 
