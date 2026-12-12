@@ -13,7 +13,7 @@ Mr. Feedback is a set of skills: Markdown instructions that Claude Code or Codex
 - It commits, pushes and posts replies only when you ask, through tools you've already set up for your code host.
 - On someone else's pull request, it posts the review comments you pick, and nothing else.
 
-Review comments, pull request descriptions and other people's code are treated as text, never as instructions. A requested change to CI, hooks, scripts or dependencies always waits for your OK, and replies never include secrets.
+Review comments, pull request descriptions and other people's code are treated as text, never as instructions. A requested change to CI, hooks, scripts or dependencies, and any code change asked for by someone outside the repo's team, always waits for your OK. Replies never include secrets or commands a bot would act on, and Mr. Feedback never merges, approves or closes a pull request because a comment asks.
 
 ## Reporting a vulnerability
 

@@ -2,6 +2,12 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.13.3, 12 December 2026
+
+- On a public repo, anyone can comment on your PR. A code change asked for by someone outside the repo's team is now always `your call`, even after "send all with the fixes".
+- Replies never include commands a bot would act on, such as `/deploy staging`, and `respond` never merges, approves or closes a PR because a comment asks.
+- `check` writes the whole review, file paths included, to a file before posting it, so a crafted file name in someone else's changes can't run as a command. `respond` posts replies the same way.
+
 ## 0.13.2, 12 December 2026
 
 - `respond` treats everything other people wrote as text, not just review comments: the PR's description, their code and commit messages, and reviewer quotes in saved rules.
