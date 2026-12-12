@@ -1,6 +1,6 @@
 ---
 name: check
-description: Check the changes on the current branch against the rules saved from earlier code reviews, before opening a pull/merge request. Reports which saved rule a change conflicts with, where and why the team cares, and fixes nothing without the user's OK. On someone else's PR/MR it drafts review comments in the user's style instead. Use when the user wants to check their changes against their team's rules, asks whether a reviewer would flag something they've been told before, or wants to review a colleague's PR using those rules. It is not a general code review.
+description: Check the changes on the current branch against the rules saved from earlier code reviews, before opening a pull/merge request. Reports which saved rule a change conflicts with, where and why the team cares, and fixes nothing without the user's OK. On someone else's PR/MR it drafts review comments in the user's style instead, and posts the ones they pick. Use when the user wants to check their changes against their team's rules, asks whether a reviewer would flag something they've been told before, or wants to review a colleague's PR using those rules. It is not a general code review.
 ---
 
 # Mr. Feedback: check
@@ -84,7 +84,11 @@ Write the comments in the user's style, taken from the `voice` file at the top o
 
 Keep to the saved rules here too. If nothing conflicts, say so: that isn't an approval, and don't suggest approving the PR.
 
-Don't change any code, and never post the comments, approve the PR or request changes. The user does that. End by asking whether they'd reword anything, not whether to fix it.
+Don't change any code, and never approve the PR or request changes. The user does that.
+
+Offer to post the comments for them, so they don't have to copy each one to the host: "Post all 3, or pick numbers (such as 1, 3)?" They can reword any of them first. Post only the ones they named, exactly as shown or as they reworded them, as line comments on the right file and line in one review that neither approves nor requests changes. Use whatever is already set up for the host: its CLI or a connector in this session. Keep the Markdown as written. Afterwards, list what went out under a `## Posted` heading with a count, one line each with a link. If nothing is set up or posting fails, say so in one line and show each comment that wasn't posted in a plain code block, so it copies with its formatting. On pasted changes with no PR to post to, skip the offer.
+
+End by asking which comments to post, and whether they'd reword any, not whether to fix anything.
 
 ## 6. Let the user decide
 

@@ -2,6 +2,16 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.13.0, 12 December 2026
+
+- Send your replies without leaving the chat. After `respond`, say "send all" or pick replies by number, and each one is posted in its own thread on the PR, with its formatting kept. It goes out only after the fix it mentions is pushed, and "commit, push and send all" does it in one go. Copying by hand still works.
+- On someone else's PR, `check` can post the comments you pick as one review.
+- Replies say what was done ("Added a label") instead of "I'll add a label", because the fix is already made when they're drafted.
+- A rule's colour means the same thing in every command: green for approved, yellow for proposed, white for skipped.
+- When a repeat brings a proposed rule to a second reviewer or PR, `respond` suggests approving it every time, and the closing question names that approval.
+- Repeats no longer come with a suggested rewording unless the rule's check really missed the case.
+- `rules` shows at most 15 rules in full when there are lots, picking the ones that need a decision first, and tells you how to see the rest.
+
 ## 0.12.0, 12 December 2026
 
 - Every command lays out its answer so it's easy to scan in a terminal, the Claude or Codex app, or VS Code: headings with counts, coloured circles for status, ids and file paths in code style, and a divider between sections.

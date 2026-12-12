@@ -48,18 +48,22 @@
 <tr><td>Pasted comments</td><td>Nothing</td></tr></tbody></table>
 <h3>What you get</h3>
 <ul>
-<li><b>A reply for each open comment,</b> written the way you write. You post it.</li>
+<li><b>A reply for each open comment,</b> written the way you write, saying what was changed.</li>
 <li><b>Fixes in your working tree,</b> uncommitted, with a suggestion for how to group them into commits.</li>
 <li><b>Comments it disagrees with</b> or can’t decide on, marked as your call, with the reason.</li>
 <li><b>Suggested rules,</b> each new one marked Keep, Your call or Skip with a short reason, and a note when a comment repeats a rule you already have. They’re saved once you say yes.</li>
 </ul>
 <p>When you say the round is done, it commits in the groups you picked and pushes.</p>
+<h3>Sending the replies</h3>
+<p>You don’t have to copy each reply into your code host. Say “send all”, or pick them by number, such as “send 1, 3 and 4”, and each one is posted in its own thread with its formatting kept. A reply to the review summary goes in as a normal PR comment. You can reword any reply first.</p>
+<p>Replies go out only after the fix they mention is pushed, so a reviewer never reads “done” before the code is there. “Commit, push and send all” does all three in one go. It uses the same CLI or connector it read the comments with, and doesn’t resolve threads unless you ask. If nothing is set up, or you’d rather do it yourself, it shows each reply ready to copy.</p>
 <h3>Which rules to keep</h3>
 <table><thead><tr><th>Suggestion</th><th>When</th></tr></thead><tbody>
 <tr><td>Keep</td><td>It applies to other PRs, can be checked in code, and has something behind it: a clear reason, a helper the repo already has, or more than one reviewer or PR</td></tr>
 <tr><td>Your call</td><td>It may be one reviewer’s taste, it conflicts with a rule or the existing code, or the comment was hard to read</td></tr>
 <tr><td>Skip</td><td>It’s a one-off, too vague to check, or already covered by your linter</td></tr></tbody></table>
-<p>It ends with a question that names what it would save. Say yes to save exactly that, or change any of it. A comment that repeats a saved rule isn’t marked, it’s added to that rule’s count.</p>
+<p>Each rule starts with a circle for how it would be saved, in the same colours as <code>/mr-feedback:rules</code>: green for approved, yellow for proposed, white for not saved. A rule from one reviewer is saved as proposed, so it’s yellow even when it says Keep. When a repeat brings a proposed rule to a second reviewer or PR, it suggests approving it.</p>
+<p>It ends with a question that names what it would save, approvals included. Say yes to save exactly that, or change any of it. A comment that repeats a saved rule isn’t marked, it’s added to that rule’s count.</p>
 <h3>On a PR you’ve already answered</h3>
 <p>It won’t draft replies you don’t need. It checks that the fixes you promised are in the code, then goes to the rules. Running it twice on the same PR doesn’t count anything twice. It handles one PR at a time, so to catch up on old reviews, run it on each one.</p>
 <h3>On a long review</h3>
@@ -96,7 +100,7 @@ Fix it, or leave it this time?</code></pre>
 <li><b>Change the rule.</b> If it’s out of date, reword or retire it.</li>
 </ul>
 <h3>On someone else’s PR</h3>
-<p>Add the link, or check out the branch and say whose it is. It drafts review comments in your writing style, each with the reason behind it, and leaves the code alone. It never posts them or approves the PR.</p>
+<p>Add the link, or check out the branch and say whose it is. It drafts review comments in your writing style, each with the reason behind it, and leaves the code alone. Pick the ones you want and it posts them on the right lines as one review, or copy them yourself. It never approves the PR or requests changes.</p>
 <pre tabindex="0"><code>/mr-feedback:check &lt;PR link&gt;</code></pre>
 <h3>What it doesn’t do</h3>
 <p>It doesn’t run by itself, look for bugs or block anything. If no saved rule covers a problem, it won’t mention it, so it doesn’t replace a review, a linter or your tests.</p></div></div>
@@ -120,6 +124,7 @@ Flags fetch calls inside a component.
 <b>Team rules · 2</b>
 ~/mr-feedback/github.com/acme/rules.md, for every repo in acme
 …</code></pre>
+<p>With more than 15 rules in a list, it shows the 15 that matter most, starting with the ones waiting for a decision, and tells you how many more there are. Ask for any of them by id, name or topic, or for the whole list.</p>
 <h3>What you can ask for</h3>
 <pre tabindex="0"><code>/mr-feedback:rules tests
 /mr-feedback:rules move R-001 to the team

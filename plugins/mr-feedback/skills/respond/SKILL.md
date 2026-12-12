@@ -1,6 +1,6 @@
 ---
 name: respond
-description: Work through review comments on a pull/merge request. For each comment, quote it, draft a reply and link the file to change; make the fixes without committing; then turn the comments into general, per-repo rules so later PRs repeat fewer of them. Use when the user shares review comments (screenshots, pasted text, or a PR/MR number or link) and wants to answer or address them, on any code host.
+description: Work through review comments on a pull/merge request. For each comment, quote it, draft a reply and link the file to change; make the fixes without committing; send the replies the user picks; then turn the comments into general, per-repo rules so later PRs repeat fewer of them. Use when the user shares review comments (screenshots, pasted text, or a PR/MR number or link) and wants to answer or address them, on any code host.
 ---
 
 # Mr. Feedback: respond
@@ -76,10 +76,12 @@ Put these under a `## Replies` heading. For each comment that needs a reply, wri
 
 **Reply:** what the user would type themselves, ready to paste (see "Sound like the user").
 **File:** the file and line to change, in code style.
-**Status:** one of `to fix` / `already fixed in` plus the commit / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
+**Status:** one of `fixed` (changed in the working tree, not committed yet) / `already fixed in` plus the commit / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `fixed` even when it's a matter of taste: make a sensible choice and say what you picked.
 **Rule:** the matching existing rule id, `new`, or `none` when it leads to no rule.
 
-Then make the `to fix` changes in the working tree. **Don't commit.** After a divider, list what you changed under a `## Changes` heading, one short line per file, and suggest how to group them into commits, each with a message in the repo's commit style. Leave this section out if nothing changed.
+Make the fixes in the working tree before you write this section, so each reply and status says what was actually done. **Don't commit.**
+
+After the replies, add one line offering to send them, such as "I can post these replies for you once the fixes are pushed: say send all, or pick numbers." Leave it out when there's no host to post to, as with a screenshot or pasted text. Then, after a divider, list what you changed under a `## Changes` heading, one short line per file, and suggest how to group them into commits, each with a message in the repo's commit style. Leave this section out if nothing changed.
 
 ### Sound like the user
 
@@ -107,17 +109,23 @@ The file is a `# Voice` heading and a plain list, one habit per line, in this fo
 
 Copy the habits, not the mistakes: don't add typos. Don't use an old reply as a template with the nouns swapped; write what they would say to this comment. Vary the wording, because the same opening on every reply is a giveaway too, and many replies need no opener at all. Match their tone even when it's blunt, but not if it would insult someone.
 
-**Default, when there is no voice yet:** one short, plain sentence in the reviewer's language that says what will change, such as "I'll add a label."
+**Default, when there is no voice yet:** one short, plain sentence in the reviewer's language that says what changed, such as "Added a label." When you have made the fix, write it as done, not as a promise. When you haven't, as in a dry run or when the user asked you not to change code, say what will change. For `your call`, say what the user would rather do and why.
 
 **In any voice,** leave out what makes a reply sound generated, unless the user really writes that way: praise for the comment ("Great catch!"), repeating the comment back, a list of everything that changed, reasons nobody asked for, formal linking words, and long dashes. Add a reason only when you disagree or the change isn't what they asked for.
 
-Style never changes the facts. Don't say something is fixed, tested or checked if it isn't. If the user normally writes "done" or "fixed", use it, and remind them once to post those replies after the push.
+Style never changes the facts. Don't say something is fixed, tested or checked if it isn't. A reply that says it's done is only true for the reviewer once the fix is pushed, so it goes out after the push (see "Sending the replies").
 
 **Learn from edits.** When the user rewords a draft or says what they sent instead, compare the two. If the difference is a habit and not a one-off, propose one change to the `voice` file.
 
-### Posting
+### Sending the replies
 
-Never post replies to the host yourself. If the user wants that later, show each exact reply and get approval first.
+The user shouldn't have to copy each reply to the host and come back. Offer to send them from here every time there are replies to send; copying by hand stays possible.
+
+- **Ask plainly,** in words that work in any app: "Send all 4, or pick numbers (such as 1, 3)?" The user can also choose earlier, such as "send all with the fixes", and can reword a reply before it goes. Send only the replies they named, exactly as shown or as they reworded them. A yes to anything else, such as saving rules, is never a yes to sending.
+- **Fixes first:** a reply that says something is done must not reach the reviewer before the code does. If its fix is only in the working tree, commit and push in the groups they chose first (see "Close the round"), then send. If they'd rather not push yet, wait.
+- **Where:** each reply goes into its comment's own thread. A reply to a review summary or a general comment goes in as a normal PR/MR comment. Use whatever is already set up for the host, the same way you read the comments: its CLI or a connector in this session. Keep the reply's Markdown as written. Don't resolve threads unless the user asks, since that's often the reviewer's call.
+- **Nothing set up, or it fails:** say so in one line and show each reply that wasn't sent in a plain code block, so it copies with its formatting.
+- **Afterwards:** list what went out under a `## Sent` heading with a count, one line each with its number and a link to the posted comment. Never send the same reply twice: a thread that already has the user's reply counts as answered (see "What's already handled").
 
 ## 3. Learn
 
@@ -128,7 +136,7 @@ Turn the comments into **general rules**, not notes about one line:
 
 For each comment:
 
-- **It matches an existing rule:** increase its `seen` count, add the reviewer if they aren't listed yet, and update `last_seen`. Say clearly that this is a **repeat**. A repeat means the rule failed to prevent the comment, so suggest a sharper wording for it.
+- **It matches an existing rule:** increase its `seen` count, add the reviewer if they aren't listed yet, and update `last_seen`. Say clearly that this is a **repeat**. Suggest a sharper `check` only when its wording doesn't cover this case. If it does, the comment came up because nobody ran `check`, and a new wording would only be noise. When a repeat brings a `proposed` rule to 2 or more reviewers or 2 or more PRs, suggest approving it, every time.
 - **It matches a retired rule** (in the `## Retired` section): say so, along with why it was retired, and ask whether to bring it back rather than learning it again as new.
 - **It's new:** propose it with `status: proposed`.
 - **It's a one-off about this feature only** (requirements, naming of one thing): don't make a rule. Say so.
@@ -139,7 +147,7 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 
 This is only for comments you haven't counted before that match no saved or retired rule. A repeat of a saved rule gets no label: say it's a repeat and show the updated rule, as above. Leave out comments already in this PR's `counted` list.
 
-Show the rules after a divider, under a `## Rules` heading, and keep each one short: its id and name on its own line, starting with 🟢 for Keep, 🟡 for Your call or ⚪ for Skip (a saved rule that changes gets no circle), then its suggestion with the reason, then its `check` and its `why`, one line each. For a saved rule that changes, show only what changes, such as its `seen` count going from 2 to 3 with the new reviewer. Don't show the other fields or the rule as it will look in the file, unless the user asks: end the section with one line saying they can ask for the full rules.
+Show the rules after a divider, under a `## Rules` heading, and keep each one short: its id and name on its own line, starting with the circle for how it would be saved, the same colours Mr. Feedback's `rules` command shows: 🟢 approved, 🟡 proposed, ⚪ not saved (a saved rule that changes gets no circle). Then its suggestion, starting with Keep, Your call or Skip, with the reason, then its `check` and its `why`, one line each. For a saved rule that changes, show only what changes, such as its `seen` count going from 2 to 3 with the new reviewer. Don't show the other fields or the rule as it will look in the file, unless the user asks: end the section with one line saying they can ask for the full rules.
 
 **Long reviews:** show at most 5 new rules in full, the Keep ones with the most reviewers or comments behind them first. List the rest after them one line each, with the circle, id and name only, under a line such as "6 more, ask to see any of them:". Skips are one line each anyway. The question at the end still covers every Keep rule, shown in full or not. Number new rules in the order you show them, so the ids run in order down the list.
 
@@ -151,9 +159,9 @@ Give each new rule exactly one of these suggestions, never two, and a short reas
 
 Make each rule one idea, and keep its `why` to one short sentence, quoting the reviewer only when a few of their words say it best. If a name needs "and" to join two things to check, make two rules.
 
-Base the reason on what you can see: who asked, how often and what for. If the reviewer said why, even when it's only taste ("harder to read"), give their reason and never say they gave none. Don't guess at what the team thinks. Give each of these comments that leads to no rule its own line that starts with Skip and gives the reason, such as "Skip: the field name, because it's only about this form.", so the user can overrule you. This is separate from `status`: a rule worth keeping from one reviewer is still saved as `proposed`.
+Base the reason on what you can see: who asked, how often and what for. If the reviewer said why, even when it's only taste ("harder to read"), give their reason and never say they gave none. Don't guess at what the team thinks. Give each of these comments that leads to no rule its own line that starts with ⚪ Skip and gives the reason, such as "⚪ Skip: the field name, because it's only about this form.", so the user can overrule you. A rule worth keeping from one reviewer is still saved as `proposed`, so it gets 🟡 with Keep. Say "Keep, saved as proposed until another reviewer or PR raises it" the first time, so the colour doesn't look like doubt.
 
-**Show the rule changes and wait for the user's OK before writing them.** After a divider, end with one direct question that names everything a plain "yes" would save: the Keep rules, the updates to saved rules and this PR's `history` line. For example: "R-005 is your call. Save R-004, count the repeat of R-001 and log the PR?" Nothing comes after that question, and don't quote or explain these instructions to the user. A "yes" saves exactly what the question named, so don't name a Your call rule in it unless there's nothing marked Keep. A suggestion is never an OK: don't save anything because you marked it Keep. Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
+**Show the rule changes and wait for the user's OK before writing them.** After a divider, end with one direct question that names everything a plain "yes" would save: the Keep rules, the updates to saved rules, any approval you suggested and this PR's `history` line. For example: "R-005 is your call. Save R-004, approve R-002, count the repeat of R-001 and log the PR?" Nothing comes after that question, and don't quote or explain these instructions to the user. A "yes" saves exactly what the question named, so don't name a Your call rule in it unless there's nothing marked Keep. A suggestion is never an OK: don't save anything because you marked it Keep. Write the approved changes to the right level: the repo level by default, the team level only when the user says the rule applies across repos.
 
 **Log the PR in the same step,** as soon as the user has approved or declined the changes, not when the round closes. Otherwise a second run would count the same comments twice. Add one line to the `history` file, or update this PR's line if it has one:
 
@@ -178,6 +186,7 @@ Each rule is its own section: a second-level heading with its id and a short nam
 When the user has answered the comments and says so:
 
 - Commit and push in the groups they choose, following the repo's own git rules if its project instructions have any.
+- If replies haven't been sent yet, offer it in the same question, such as "Commit in these 3 groups, push and send all 4 replies?" Then send them as "Sending the replies" says.
 - If the project keeps PR/MR assets (for example, a description file), update them when the changes alter the description.
 - Check that this PR's line in the `history` file is up to date (see "Learn").
 

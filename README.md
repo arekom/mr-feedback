@@ -10,7 +10,7 @@
   <a href="#contribute">Contribute</a>
 </p>
 
-**Mr. Feedback** is an open-source plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) that learns from code review. Give him the comments on your PR or MR, and he drafts the replies, fixes the code and turns the useful comments into rules. Before you open the next one, he checks it against them.
+**Mr. Feedback** is an open-source plugin for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) that learns from code review. Give him the comments on your PR or MR, and he fixes the code, drafts the replies, posts the ones you pick and turns the useful comments into rules. Before you open the next one, he checks it against them.
 
 He works with any code host. In Claude, use him in the desktop app, the terminal or VS Code.
 
@@ -73,10 +73,9 @@ Add the review in any of these forms:
 
 Then:
 
-1. **Check his work.** Each comment gets a drafted reply and, where it makes sense, a fix. Nothing is committed yet.
+1. **Check his work.** Each comment gets a fix where it makes sense, and a reply that says what he changed. Nothing is committed yet.
 2. **Approve the rules.** He proposes general rules based on the comments and points out repeats. Each new one comes with a suggestion (Keep, Your call or Skip) and a short reason. He saves only the ones you approve.
-3. **Post the replies.** He never posts them for you.
-4. **Close the round.** Tell him you're done, and he commits in the groups you choose and pushes.
+3. **Push and send.** Say "commit, push and send all", or pick replies by number. He commits in the groups you choose, pushes, then posts each reply in its own thread, so you never leave the chat. He sends only the replies you pick, and never before the fix they talk about is pushed. You can still copy them by hand.
 
 **Already answered the review?** Run him anyway. He tells you there's nothing left to reply to, checks that the fixes you promised are in the code, and still learns the rules and your writing style. Run him again on the same PR and he picks up where you left off: what's fixed stays fixed, he won't redo replies you've sent, and a rule you said no to doesn't come back.
 
@@ -94,7 +93,7 @@ He compares what you've changed on this branch, committed or not, with the rules
 
 It's a report. He fixes only what you agree to, doesn't commit it and never blocks you. If a rule looks out of date, he says so and offers to reword or retire it.
 
-**Reviewing someone else's PR?** Give him the link: `/mr-feedback:check <link>`. He drafts comments in your writing style for anything that goes against your rules, and leaves the code alone. You post the ones you agree with.
+**Reviewing someone else's PR?** Give him the link: `/mr-feedback:check <link>`. He drafts comments in your writing style for anything that goes against your rules, and leaves the code alone. Pick the ones you agree with and he posts them to the PR, or copy them yourself.
 
 ### See and change your rules: rules
 

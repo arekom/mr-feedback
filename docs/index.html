@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=14">
-<link rel="stylesheet" href="demo.css?v=14">
+<link rel="stylesheet" href="demo.css?v=15">
 </head>
 <body>
 <header><a class="logo" href="./"><svg viewBox="-104 -84 208 104" aria-hidden="true"><g class="tip"><g fill="#17211b"><path d="M-66 0C-72 -104 72 -104 66 0Z"/><path d="M-69 -26C-30 -18 30 -18 69 -26L67 4H-67Z" fill="#d9301a"/><rect x="-100" y="-8" width="200" height="26" rx="13"/></g></g></svg>Mr.&nbsp;Feedback</a><a href="docs/">Docs</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
@@ -34,14 +34,14 @@
       <p class="note callout"><b>It remembers within a PR too.</b> Run it again and it picks up where you left off: what’s fixed stays fixed, it won’t redo replies you’ve already sent, and a rule you said no to doesn’t come back.</p></div></div>
     <div class="row"><h2>What</h2><div class="scene">
       <p class="big">Got a PR to go through?</p>
-      <p class="soft note">Give Mr.&nbsp;Feedback your review comments. It’ll fix what needs fixing, draft replies the way you’d write them and suggest which comments are worth remembering as rules. You make the call on each one.</p>
+      <p class="soft note">Give Mr.&nbsp;Feedback your review comments. It’ll fix what needs fixing, write replies the way you would and post the ones you pick, so you never leave the chat. It also suggests which comments are worth remembering as rules. You make the call on each one.</p>
       <p class="soft note">Before your next PR, run <code>/mr-feedback:check</code>. It goes through your branch with the rules you’ve kept and tells you who asked for each one and why, so you catch it before your reviewer does.</p>
-      <div class="voice"><p class="who"><b>Kim</b> Can we move this into a separate hook?</p><div class="reply gen"><small>A generic AI reply</small><p>Great suggestion! I’ve extracted the logic into a dedicated custom hook to improve reusability, maintainability and separation of concerns.</p></div><div class="reply you"><small>Mr.&nbsp;Feedback, in your words</small><p>yep, moved it into useTaskFilters</p></div></div>
-      <p class="soft hint">Reviewing someone else’s PR? Give <code>check</code> the link and it drafts comments for them instead, in your writing style. You post the ones you agree with.</p>
+      <div class="voice"><p class="who"><b>Kim</b> Can we move this into a separate hook?</p><div class="reply gen"><small>A generic AI reply</small><p>Great suggestion! I’ve extracted the logic into a dedicated custom hook to improve reusability, maintainability and separation of concerns.</p></div><div class="reply you"><small>Mr.&nbsp;Feedback, in your words</small><p>yep, moved it into useTaskFilters</p><span class="sent">Sent to the PR</span></div></div>
+      <p class="soft hint">Reviewing someone else’s PR? Give <code>check</code> the link and it drafts comments for them instead, in your writing style, and posts the ones you agree with.</p>
       <p class="soft hint"><a href="https://youtu.be/tgdFcA4AG_g">Watch it in Claude Code</a>, 30 seconds.</p></div></div>
     <div class="row"><h2>How</h2><div><p class="big">Use it with your existing workflow.</p>
       <p class="soft note">After a review, pass in a PR link, drop in a screenshot or just paste the comments. Links need a CLI or connector for your code host. The other two work wherever your team hosts its code.</p>
-      <p class="soft note">It’s still your PR. You review the changes, commit, push and post the replies yourself, and nothing is saved until you say yes.</p>
+      <p class="soft note">It’s still your PR. Nothing is committed, pushed, posted or saved until you say so, and you can always copy a reply by hand instead.</p>
       <p class="soft note">Rules are plain Markdown in <code>~/mr-feedback</code> on your machine, one file per team and repo. There’s no backend and no telemetry, and it runs on the Claude or OpenAI account you already use. It’s MIT licensed, and the code is <a href="https://github.com/arekom/mr-feedback">on GitHub</a>.</p></div></div>
     <div class="row" id="install"><h2>Install</h2><div>
       <p class="big">Give it a go.</p>
@@ -61,6 +61,6 @@
   </section>
 </main>
 <footer><span>Made by arekom</span><a href="docs/">Docs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

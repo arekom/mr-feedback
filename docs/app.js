@@ -36,7 +36,7 @@ if (voice && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-m
   const abc = 'abcdefghijklmnopqrstuvwxyz';
   let timers = [];
   const later = (f, ms) => timers.push(setTimeout(f, ms));
-  const generic = () => { box.classList.add('was'); label.textContent = labels[0]; p.textContent = from; };
+  const generic = () => { box.classList.remove('sent-on'); box.classList.add('was'); label.textContent = labels[0]; p.textContent = from; };
   const scramble = () => {
     const frames = 34; let f = 0;
     p.classList.add('mix');
@@ -45,7 +45,7 @@ if (voice && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-m
       let out = '';
       for (let i = 0; i < len; i++) out += i < done ? to[i] : (from[i] === ' ' ? ' ' : abc[Math.random() * 26 | 0]);
       p.textContent = out;
-      if (f < frames) later(tick, 40); else { p.textContent = to; p.classList.remove('mix'); box.classList.remove('was'); label.textContent = labels[1]; }
+      if (f < frames) later(tick, 40); else { p.textContent = to; p.classList.remove('mix'); box.classList.remove('was'); label.textContent = labels[1]; later(() => box.classList.add('sent-on'), 1300); }
     };
     tick();
   };

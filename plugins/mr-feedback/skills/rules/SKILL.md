@@ -43,6 +43,8 @@ Flags icon buttons with no text or label.
 
 Copy ids, names and numbers as they are in the file. If a field is missing, leave it out instead of guessing.
 
+**Long lists:** when a section has more than 15 rules, show 15 in full. Pick first the ones that need a decision (proposed rules, rules ignored at least as often as they were raised, rules with no `why`), then the most raised, and keep the file's order among the ones you show. Then one line such as "32 more. Ask for any by id, name or topic, or for the whole list." The count line at the top still counts every rule. If the user asks for the whole list, show it all.
+
 After the lists, add a divider and then only what applies, each as its own short paragraph starting with its label in bold:
 
 - **Rules that disagree:** name both and say which one is used. The one closer to the repo wins.
