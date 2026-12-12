@@ -160,7 +160,8 @@ Bug reports, ideas and pull requests are welcome. The [changelog](CHANGELOG.md) 
    | What he does after a review | `plugins/mr-feedback/skills/respond/SKILL.md` |
    | What he does before a PR | `plugins/mr-feedback/skills/check/SKILL.md` |
    | How he shows and changes rules | `plugins/mr-feedback/skills/rules/SKILL.md` |
-   | Codex listing and icons | `scripts/codex/` |
+   | Codex listing | `.codex-plugin/plugin.json` |
+   | Codex icons | `scripts/codex/assets/` |
    | Tests | `evals/` |
    | Website | `docs/` |
 
@@ -176,7 +177,7 @@ Bug reports, ideas and pull requests are welcome. The [changelog](CHANGELOG.md) 
 
 Anthropic's directory refuses plugins whose files contain code blocks, changed images, shell commands, web addresses, settings file names or Claude Code options, so keep those out of `plugins/mr-feedback/`. This README is fine.
 
-For OpenAI's plugin directory, `scripts/codex-zip.sh` builds a ZIP from the same skills, with the Codex listing from `scripts/codex/`.
+The Codex listing lives in `.codex-plugin/plugin.json` at the repo root and uses the same skills. When you bump the version in `plugins/mr-feedback/.claude-plugin/plugin.json`, bump it there too. For OpenAI's plugin directory, `scripts/codex-zip.sh` builds a ZIP from them, and stops if the two versions differ.
 
 Please keep him independent of any one code host, and never put real review comments, client names or private code in issues, tests or examples.
 

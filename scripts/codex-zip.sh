@@ -11,11 +11,16 @@ mkdir -p "$pkg/.codex-plugin"
 cp -R "$root/plugins/mr-feedback/skills" "$pkg/skills"
 cp -R "$root/scripts/codex/assets" "$pkg/assets"
 cp "$root/plugins/mr-feedback/LICENSE" "$pkg/LICENSE"
-python3 -I - "$root/plugins/mr-feedback/.claude-plugin/plugin.json" "$root/scripts/codex/plugin.json" "$pkg/.codex-plugin/plugin.json" <<'PY'
+python3 -I - "$root/plugins/mr-feedback/.claude-plugin/plugin.json" "$root/.codex-plugin/plugin.json" "$pkg/.codex-plugin/plugin.json" <<'PY'
 import json, sys
-version = json.load(open(sys.argv[1]))["version"]
+claude = json.load(open(sys.argv[1]))["version"]
 manifest = json.load(open(sys.argv[2]))
-manifest["version"] = version
+if manifest["version"] != claude:
+    sys.exit(f"Version mismatch: .codex-plugin/plugin.json has {manifest['version']}, the Claude plugin has {claude}. Bump both.")
+# The repo-root manifest points into the repo; the ZIP has skills and assets at its root.
+manifest["skills"] = "./skills/"
+for key in ("composerIcon", "logo"):
+    manifest["interface"][key] = manifest["interface"][key].replace("./scripts/codex/assets/", "./assets/")
 json.dump(manifest, open(sys.argv[3], "w"), indent=2, ensure_ascii=False)
 PY
 find "$pkg" -name .DS_Store -delete

@@ -1,6 +1,6 @@
 {
   "name": "mr-feedback",
-  "version": "set by scripts/codex-zip.sh",
+  "version": "0.13.1",
   "description": "Helps you work through code review and remembers what your team cares about. Drafts replies and fixes from PR/MR comments, posts the replies you pick, keeps the team conventions you approve as rules and checks your next PR against them.",
   "author": {
     "name": "Arkadiusz Komarnicki",
@@ -9,8 +9,13 @@
   "homepage": "https://arekom.github.io/mr-feedback/",
   "repository": "https://github.com/arekom/mr-feedback",
   "license": "MIT",
-  "keywords": ["code-review", "pull-request", "merge-request", "review-comments"],
-  "skills": "./skills/",
+  "keywords": [
+    "code-review",
+    "pull-request",
+    "merge-request",
+    "review-comments"
+  ],
+  "skills": "./plugins/mr-feedback/skills/",
   "interface": {
     "displayName": "Mr. Feedback",
     "shortDescription": "Learns from your PR reviews",
@@ -28,7 +33,7 @@
       "Show the review rules saved for this repo"
     ],
     "brandColor": "#d9301a",
-    "composerIcon": "./assets/icon.svg",
-    "logo": "./assets/logo.png"
+    "composerIcon": "./scripts/codex/assets/icon.svg",
+    "logo": "./scripts/codex/assets/logo.png"
   }
 }
