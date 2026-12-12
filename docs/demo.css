@@ -4,3 +4,36 @@
 .row .more { margin-top: 26px; }
 .note code { font-size: .88em; }
 .row .callout { margin-top: 22px !important; padding: 14px 20px; border-left: 4px solid var(--red); background: #f6f7f5; color: var(--ink); }
+
+/* Generic reply vs the user's own */
+.voice { margin-top: 26px; border: 2px solid var(--ink); }
+.voice .who { padding: 14px 20px; border-bottom: 1px solid var(--line); } .voice .who b { margin-right: 8px; }
+.voice .two { display: grid; grid-template-columns: 1fr 1fr; }
+.voice .two > div { padding: 14px 20px 18px; } .voice .two > div + div { border-left: 1px solid var(--line); }
+.voice small { display: block; margin-bottom: 6px; color: var(--soft); font-size: 14px; }
+.voice .two > div:first-child p { color: var(--soft); }
+.voice .you { background: #f6f7f5; } .voice .you small { color: var(--red); } .voice .you p { font-weight: 700; }
+
+/* Over time: fewer comments, more rules */
+.time { margin: 30px 0 0; }
+.time ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.time li { display: grid; grid-template-rows: auto 150px auto auto; gap: 14px; padding: 18px 18px 16px; border: 2px solid var(--ink); }
+.time h3 { font-size: 20px; letter-spacing: -.02em; }
+.time .cm { display: grid; align-content: start; gap: 7px; }
+.time .cm i { height: 10px; border-radius: 5px; background: var(--red); opacity: .8; }
+.time .cm i:nth-child(even) { width: 70%; }
+.time .rl { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; min-height: 46px; }
+.time .rl i { width: 20px; height: 20px; border-radius: 4px; background: #1a7f37; }
+.time li p { font-size: 16px; }
+.time figcaption { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: 14px; }
+.time .k::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
+.time .cm-k::before { background: var(--red); opacity: .8; } .time .rl-k::before { background: #1a7f37; }
+.time .soft { flex-basis: 100%; }
+.time .cm i, .time .rl i { transition: transform .45s ease, opacity .45s ease; transform-origin: left center; }
+.time.wait .cm i, .time.wait .rl i { transform: scale(0); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .time .cm i, .time .rl i { transition: none; } }
+@container (max-width: 620px) {
+  .voice .two { grid-template-columns: minmax(0, 1fr); } .voice .two > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .time ol { gap: 8px; } .time li { padding: 12px 10px; grid-template-rows: auto 110px auto auto; } .time h3 { font-size: 16px; } .time li p { font-size: 14px; }
+  .time .cm i { height: 8px; } .time .rl i { width: 14px; height: 14px; }
+}
