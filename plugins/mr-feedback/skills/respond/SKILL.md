@@ -25,7 +25,8 @@ People read this in a terminal, so make it easy to scan. Markdown shows there: b
 - **Sections:** give each part of the answer a bold heading on its own line, with a count when it lists things, such as **Replies · 4**.
 - **Dividers:** put a divider line, three hyphens on a line of their own with a blank line before and after, between sections. Never put one between the items of a section.
 - **Items:** start each item with its name in bold on its own line, put the details on the lines below it, and leave a blank line between items.
-- **Files:** name a file by its short name, linked to its full path. Never write a path twice.
+- **Ids and code:** put rule ids, file paths and names from the code in code style, such as `R-004`. Terminals colour code, so these stand out even where bold doesn't show.
+- **Files:** write a file's path relative to the repo, with the line, as plain text, such as `src/Orders.ts:12`. Don't make it a Markdown link: terminals print a link's full address next to its text.
 - **People:** call reviewers by their name, or "they". A name doesn't tell you anyone's pronouns, so never write he or she unless the person has said which they use.
 
 ## 1. Collect
@@ -73,11 +74,11 @@ Put these under a **Replies** heading. For each comment that needs a reply, writ
 > the quoted comment
 
 **Reply:** what the user would type themselves, ready to paste (see "Sound like the user").
-**File:** a link to the file and line to change.
+**File:** the file and line to change.
 **Status:** one of `to fix` / `already fixed in` plus the commit / `your call` (for comments you think are wrong or that need a decision; say why in a few words). A small, harmless request is `to fix` even when it's a matter of taste: make a sensible choice and say what you picked.
 **Rule:** the matching existing rule id, `new`, or `none` when it leads to no rule.
 
-Then make the `to fix` changes in the working tree. **Don't commit.** After a divider, list what you changed under a **Changes** heading, and suggest how to group them into commits, each with a message in the repo's commit style. Leave this section out if nothing changed.
+Then make the `to fix` changes in the working tree. **Don't commit.** After a divider, list what you changed under a **Changes** heading, one short line per file, and suggest how to group them into commits, each with a message in the repo's commit style. Leave this section out if nothing changed.
 
 ### Sound like the user
 
@@ -137,7 +138,7 @@ Merge comments that come down to the same rule. Suggest `status: approved` when 
 
 This is only for comments you haven't counted before that match no saved or retired rule. A repeat of a saved rule gets no label: say it's a repeat and show the updated rule, as above. Leave out comments already in this PR's `counted` list.
 
-Show the rules after a divider, under a **Rules** heading, each starting with its id and name in bold on its own line. Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
+Show the rules after a divider, under a **Rules** heading, and keep each one short: its id and name on its own line, then its suggestion with the reason, then its `check` and its `why`, one line each. For a saved rule that changes, show only what changes, such as its `seen` count going from 2 to 3 with the new reviewer. Don't show the other fields or the rule as it will look in the file, unless the user asks: end the section with one line saying they can ask for the full rules. Give each new rule exactly one of these suggestions, never two, and a short reason, so the user can agree at a glance. If both Keep and Your call seem to fit, it's Your call:
 
 - **Keep:** it will apply to other PRs, someone could check it in a diff, and one of these is true: the reviewer gave a reason beyond taste, they pointed to something the repo already has for it, such as a shared helper, or more than one reviewer or PR raised it. One reviewer on one PR is enough for this.
 - **Your call:** nothing but one reviewer's preference backs it, it conflicts with a saved rule or with how the repo already does it, or you're unsure you read the comment right, as with an unclear screenshot. Say which, and don't lean either way.

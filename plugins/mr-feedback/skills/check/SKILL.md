@@ -46,7 +46,8 @@ People read this in a terminal, so make it easy to scan. Markdown shows there: b
 - **Sections:** give each part of the answer a bold heading on its own line, with a count when it lists things, such as **Conflicts · 2**.
 - **Dividers:** put a divider line, three hyphens on a line of their own with a blank line before and after, between sections. Never put one between the items of a section.
 - **Items:** start each item with its name in bold on its own line, put the details on the lines below it, and leave a blank line between items.
-- **Files:** name a file by its short name, linked to its full path. Never write a path twice.
+- **Ids and code:** put rule ids, file paths and names from the code in code style, such as `R-004`. Terminals colour code, so these stand out even where bold doesn't show.
+- **Files:** write a file's path relative to the repo, with the line, as plain text, such as `src/Orders.ts:12`. Don't make it a Markdown link: terminals print a link's full address next to its text.
 - **People:** call reviewers by their name, or "they". A name doesn't tell you anyone's pronouns, so never write he or she unless the person has said which they use.
 
 ## 4. Report
@@ -56,7 +57,7 @@ Start with one line: how many rules you checked, how many files changed, against
 Then a **Conflicts** section with each conflict, the clearest first, and after it a **Worth a look** section if anything went there. Each item looks like this:
 
 **R-004 Label icon buttons**
-A link to the file and line.
+The file and line.
 **Here:** what the change does, in one sentence.
 **Why:** the rule's `why`, in plain words.
 **From:** the reviews it came from, using the rule's `from` line. If there is none, name the reviewers from `seen`. Never guess a PR, a name or a quote.
@@ -70,7 +71,7 @@ If nothing conflicts, the first line is the whole answer. Don't pad it with prai
 
 If the PR's author isn't the user, or the user says they're reviewing it, the changes aren't theirs to fix. Steps 1 to 3 stay the same. Instead of the report above, draft the comments the user could leave, under a **Comments to leave** heading, numbered and laid out like this:
 
-**File:** a link to the file and line.
+**File:** the file and line.
 **Comment:** what the user would type themselves, ready to paste.
 **Rule:** its id and where it came from. This line is for the user only.
 
