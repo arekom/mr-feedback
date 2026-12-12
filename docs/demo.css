@@ -20,14 +20,14 @@
 /* Over time: fewer comments, more rules */
 .time { margin: 30px 0 0; }
 .time ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.time li { display: grid; grid-template-rows: auto 150px auto auto; gap: 14px; padding: 18px 18px 16px; border: 2px solid var(--ink); }
+.time li { display: grid; grid-template-rows: auto 150px auto 1fr; gap: 14px; padding: 18px 18px 16px; border: 2px solid var(--ink); }
 .time h3 { font-size: 20px; letter-spacing: -.02em; }
 .time .cm { display: grid; align-content: start; gap: 7px; }
 .time .cm i, .time .cm-k::before { height: 10px; background: var(--red); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 10'%3E%3Cpath d='M-14 5.5Q-7 9.5 0 5.5T14 5.5T28 5.5T42 5.5' fill='none' stroke='%23000' stroke-width='2.8'/%3E%3C/svg%3E") left center / auto 100% repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 10'%3E%3Cpath d='M-14 5.5Q-7 9.5 0 5.5T14 5.5T28 5.5T42 5.5' fill='none' stroke='%23000' stroke-width='2.8'/%3E%3C/svg%3E") left center / auto 100% repeat-x; }
 .time .cm i:nth-child(even) { width: 70%; }
 .time .rl { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; min-height: 46px; }
 .time .rl i { width: 20px; height: 20px; background: var(--green); }
-.time li p { font-size: 16px; }
+.time li p { align-self: end; font-size: 16px; }
 .time figcaption { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 14px; font-size: 14px; }
 .time .k::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; }
 .time .cm-k::before { width: 28px; height: 10px; } .time .rl-k::before { background: var(--green); }
@@ -40,7 +40,7 @@
 .time.play li.on i { transform: none; opacity: 1; }
 .time.reset li, .time.reset i { transition: none !important; }
 @container (max-width: 620px) {
-  .time ol { gap: 8px; } .time li { padding: 12px 10px; grid-template-rows: auto 110px auto auto; } .time h3 { font-size: 16px; } .time li p { font-size: 14px; }
+  .time ol { gap: 8px; } .time li { padding: 12px 10px; grid-template-rows: auto 116px auto 1fr; } .time h3 { font-size: 16px; } .time li p { font-size: 14px; }
   .time .cm i { height: 8px; } .time .rl i { width: 14px; height: 14px; }
 }
 .row .hint { max-width: 40em; margin-top: 14px; font-size: 16px; } .voice + .hint { margin-top: 14px; } .hint + .hint { margin-top: 4px; }
