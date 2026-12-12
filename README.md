@@ -170,7 +170,7 @@ Please keep him independent of any one code host, and never put real review comm
 
 ## Privacy
 
-Mr. Feedback has no server and collects nothing. The [privacy policy](https://arekom.github.io/mr-feedback/privacy.html) says what he reads and saves.
+Mr. Feedback has no server and collects nothing. The [privacy policy](https://arekom.github.io/mr-feedback/privacy.html) says what he reads and saves, and the [terms](https://arekom.github.io/mr-feedback/terms.html) cover using him.
 
 ## License
 

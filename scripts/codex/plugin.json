@@ -21,6 +21,7 @@
     "websiteURL": "https://arekom.github.io/mr-feedback/",
     "supportURL": "https://github.com/arekom/mr-feedback/issues",
     "privacyPolicyURL": "https://arekom.github.io/mr-feedback/privacy.html",
+    "termsOfServiceURL": "https://arekom.github.io/mr-feedback/terms.html",
     "defaultPrompt": [
       "Go through the review comments on my PR",
       "Check my branch against our review rules",
