@@ -1,5 +1,5 @@
 /* One question, one answer. White, ink and the red of his hat band. */
-:root { color-scheme: light; --ink: #17211b; --red: #d9301a; --soft: #55605a; --line: #17211b26; --pad: max(4.2vw, 20px, (100% - 1320px) / 2); }
+:root { color-scheme: light; --ink: #17211b; --red: #d9301a; --green: #1a7f37; --soft: #55605a; --line: #17211b26; --pad: max(4.2vw, 20px, (100% - 1320px) / 2); }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
