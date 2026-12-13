@@ -109,7 +109,7 @@ Fix it, or leave it this time?</code></pre>
     <div class="row" id="rules-command"><h2><code>/mr-feedback:rules</code></h2><div class="doc"><p class="lead">Run it to see the rules saved for the repo you’re in, or to change one.</p>
 <div class="cmd"><code>/mr-feedback:rules</code><button class="copy" type="button">Copy</button></div>
 <h3>What it shows</h3>
-<p>Project rules first, then team rules, each with how often it has come up and who raised it. It also points out rules that disagree and rules with no reason saved. Tell it why one matters and it saves the reason, so <code>check</code> can explain it next time.</p>
+<p>Project rules first, then team rules, then rules shared in the repo, each with how often it has come up and who raised it. It also points out rules that disagree and rules with no reason saved. Tell it why one matters and it saves the reason, so <code>check</code> can explain it next time.</p>
 <pre tabindex="0"><code>5 rules for this repo: 3 project, 2 team.
 
 <b>Project rules · 3</b>
@@ -130,8 +130,9 @@ Flags fetch calls inside a component.
 <h3>What you can ask for</h3>
 <pre tabindex="0"><code>/mr-feedback:rules tests
 /mr-feedback:rules move R-001 to the team
+/mr-feedback:rules share R-001
 /mr-feedback:rules retire R-002, the linter does it now</code></pre>
-<p>You can edit, approve, lock, move, retire or bring back a rule. It shows you the change first and saves it only if you agree. If the id is already used where the rule is going, it gets a new one.</p></div></div>
+<p>You can edit, approve, lock, move, share, mute, retire or bring back a rule. It shows you the change first and saves it only if you agree. If the id is already used where the rule is going, it gets a new one.</p></div></div>
     <div class="row" id="rules"><h2>Rules</h2><div class="doc"><h3>What a rule looks like</h3>
 <pre tabindex="0"><code>## R-001 Keep API calls in hooks
 - status: approved
@@ -152,10 +153,24 @@ Flags fetch calls inside a component.
 <tr><td><code>locked</code></td><td>Optional. Add <code>locked: true</code> yourself, or ask for it, and it won’t suggest dropping the rule.</td></tr></tbody></table>
 <h3>Team and repo rules</h3>
 <p>A rule is saved for the repo unless you say it’s for the whole team. Both are used, and if two rules disagree, the one closer to the repo wins. To move a rule from one to the other, use <a href="#rules-command"><code>/mr-feedback:rules</code></a>.</p>
-<p>Both files are private to you. A team rule covers all of that team’s repos, but your teammates can’t see it.</p>
+<p>Both files are private to you. A team rule covers all of that team’s repos, but your teammates can’t see it. To give your team a rule, share it.</p>
+<h3 id="shared">Shared rules</h3>
+<p>Rules your team agrees on can live in the repo, one file per rule, so everyone gets them with a <code>git pull</code>:</p>
+<pre tabindex="0"><code>.mr-feedback/rules/a11y/label-icon-buttons.md
+
+# Label icon buttons
+- check: buttons with only an icon, no text and no aria-label
+- why: screen readers announce them as just "button"</code></pre>
+<p>Run <code>/mr-feedback:rules share R-001</code> and it writes the file as a change in your working tree, for you to commit or open a PR for. Nothing is committed or pushed unless you ask.</p>
+<ul>
+<li><b>No merge conflicts:</b> each rule is its own file, so two people adding rules never touch the same one. The path is the rule’s id, such as <code>a11y/label-icon-buttons</code>, so there are no numbers to clash. Rules are grouped in folders by area, and it reuses the folders already there.</li>
+<li><b>Nothing private:</b> a shared rule holds only what to look for, why, and maybe a made-up example and which files it’s about. Reviewers’ names, PR numbers, quotes and counts stay in your own file, which links to it with <code>shared: a11y/label-icon-buttons</code>.</li>
+<li><b>How they’re used:</b> <code>check</code> and <code>respond</code> use shared rules next to your own, and when they disagree, the shared one wins. To stop seeing one just for yourself, ask to mute it. That’s saved in your own file and doesn’t touch the repo.</li>
+<li><b>Changing them:</b> edit or delete a rule’s file in a PR, like any other change. When it checks someone else’s PR, it uses the shared rules from the base branch, so a PR can’t remove a rule to get past it.</li>
+</ul>
 <h3>Clearing out old rules</h3>
 <p>At the end of a round, it may suggest dropping rules you’ve ignored at least three times and as often as reviewers raised them, or proposed ones nobody has raised for three months. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
-    <div class="row" id="files"><h2>Files</h2><div class="doc"><p>Everything is plain Markdown in your home folder, outside your repos.</p>
+    <div class="row" id="files"><h2>Files</h2><div class="doc"><p>Everything is plain Markdown in your home folder, outside your repos. The one exception is <a href="#shared">shared rules</a>, which live in the repo.</p>
 <pre tabindex="0"><code>~/mr-feedback/
   voice.md                       how you write
   &lt;host&gt;/&lt;team&gt;/
@@ -167,8 +182,7 @@ Flags fetch calls inside a component.
 <h3>Writing style</h3>
 <p><code>voice.md</code> describes habits such as length, tone and punctuation, and never quotes you. It comes from your own earlier comments in the repo if your code host’s tool is set up, or from three to five replies you paste. You approve it before it’s saved. If you reword a draft, say what you sent and it’ll suggest an update.</p>
 <h3>Sharing rules with your team</h3>
-<p>There’s no built-in sync yet. The files are yours to copy, but they can contain reviewers’ names, so check before you pass them on.</p>
-<p><b>Coming soon: shared rules.</b> You’ll be able to share a rule into the repo you’re working in, as a change you commit or open a PR for like any other. Teammates get it with a <code>git pull</code>, and <code>check</code> uses it alongside their own rules. A shared rule holds only the rule, why it matters and a short example, never reviewers’ names or their words.</p>
+<p>Share the rules your team agrees on into the repo, as described in <a href="#shared">Shared rules</a>. Those are the only files Mr.&nbsp;Feedback writes into a repo, in <code>.mr-feedback/rules</code>, and only when you ask. Your own files can contain reviewers’ names, so check before you pass them on.</p>
 <h3>Coming from a version before 0.7.0</h3>
 <p>Files used to be in <code>~/.claude/review-memory</code>, or a folder you’d set. Copy everything inside it to <code>~/mr-feedback</code>.</p></div></div>
     <div class="row" id="privacy"><h2>Privacy</h2><div class="doc"><p>The plugin has no backend and collects no telemetry. Claude or Codex processes your code and comments, as in any other session. The <a href="../privacy.html">privacy policy</a> lists what’s read and saved.</p></div></div>

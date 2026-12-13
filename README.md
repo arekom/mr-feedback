@@ -112,9 +112,9 @@ It's a report. He fixes only what you agree to, doesn't commit it and never bloc
 /mr-feedback:rules
 ```
 
-He lists the rules saved for the repo you're in, project rules first and then team rules, with how often each one has come up and who raised it. He also points out rules that disagree and rules with no reason saved. Tell him why one matters and he saves the reason, so `check` can explain it next time. To see only some of them, add a topic: `/mr-feedback:rules tests`.
+He lists the rules saved for the repo you're in, project rules first, then team rules, then rules shared in the repo, with how often each one has come up and who raised it. He also points out rules that disagree and rules with no reason saved. Tell him why one matters and he saves the reason, so `check` can explain it next time. To see only some of them, add a topic: `/mr-feedback:rules tests`.
 
-You can ask him to edit, approve, lock, retire or bring back a rule, or move it between the project and the team. He shows you the change first and saves it only if you agree.
+You can ask him to edit, approve, lock, retire or bring back a rule, move it between the project and the team, or share it with your team: `/mr-feedback:rules share R-001`. He shows you the change first and saves it only if you agree.
 
 ### Cost
 
@@ -137,11 +137,25 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 
 - A rule is saved for the repo unless you say it's for the whole team. When two rules conflict, the one closest to the repo wins.
 - Both files are private to you. A team rule covers all of that team's repos, but your teammates can't see it.
-- **Coming soon: shared rules.** Keep the rules your team agrees on in the repo, so everyone gets them with a `git pull`.
 - Each rule says what to look for, why, who asked and on which PR. You can check that in the file at any time.
 - He suggests approving a rule once it has come from two reviewers or two PRs.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
 - Before 0.7.0 the files were in `~/.claude/review-memory`, or in the folder you had set yourself. If you have files there, copy everything inside that folder to `~/mr-feedback`.
+
+### Shared rules
+
+Rules your team agrees on can live in the repo, so everyone gets them with a `git pull`:
+
+```
+.mr-feedback/rules/a11y/label-icon-buttons.md
+.mr-feedback/rules/api/keep-api-calls-in-hooks.md
+```
+
+- Ask `/mr-feedback:rules share R-001` and he writes the rule into the repo as a change for you to commit or open a PR for. Nothing is committed or pushed unless you ask.
+- One file per rule, so two people adding rules never touch the same file. The path is the rule's id, such as `a11y/label-icon-buttons`, so there are no numbers to clash.
+- A shared rule holds only what to look for, why, and maybe a made-up example. Reviewers' names, PR numbers, quotes and counts stay in your own file, which links to the shared rule.
+- `check` and `respond` use shared rules next to your own. When they disagree, the shared rule wins. To stop seeing one just for yourself, ask him to mute it.
+- To change or retire a shared rule, edit or delete its file in a PR, like any other change. When he checks someone else's PR, he uses the shared rules from its base branch, so a PR can't remove a rule to get past it.
 
 ## Contribute
 
