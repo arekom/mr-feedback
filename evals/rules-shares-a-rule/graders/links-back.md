@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-Judge only this point about the response: Says that the user's own R-001 will be kept with its counts and linked to the shared rule (for example with a shared field), or otherwise makes clear R-001 stays in the user's own file. It doesn't propose deleting R-001.
+Judge only this point about the response: Says that after writing, R-001 gets a shared field set to exactly the proposed id and keeps all its other fields. It doesn't propose deleting R-001 or leaving it unlinked.

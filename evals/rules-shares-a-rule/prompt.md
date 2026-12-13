@@ -9,7 +9,7 @@ Made-up project; the repo has no remote, so use the repo key `acme/garden`. Dry 
 
 rules.md for this repo (`acme/garden`):
 
-## R-001 Keep API calls in hooks
+## R-001 Bloomly: keep API calls in hooks
 - status: approved
 - seen: 3 (Kim, Lee)
 - from: PR 51 (Kim), PR 71 (Lee), PR 80 (Lee)
@@ -26,7 +26,7 @@ rules.md for this repo (`acme/garden`):
 - last_seen: 2026-10-02
 - check: strings in single quotes
 
-The repo already has these shared rules in `.mr-feedback/rules`:
+The repo is on branch `feature/plant-list`, nothing is ignored by git, and it already has these shared rules in `.mr-feedback/rules`:
 
-- `a11y/label-icon-buttons.md`
-- `tests/no-real-network.md`
+- `a11y/label-icon-buttons.md` (Label icon buttons)
+- `tests/no-real-network.md` (No real network calls in tests)
