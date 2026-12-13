@@ -52,3 +52,19 @@
 .voice.play .sent { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s ease; }
 .voice.play .you.sent-on .sent { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .voice.play .sent { transition: none; } }
+
+/* Teams: shared rules */
+.tag { display: inline-block; margin-bottom: 14px; padding: 3px 10px; background: var(--red-bg); color: #fff; font-size: 15px; font-weight: 700; }
+.share { margin-top: 26px; border: 2px solid var(--ink); background: var(--bg); }
+.share .path { padding: 12px 20px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.share .path code { font-size: 15px; }
+.share .body { display: grid; gap: 8px; padding: 18px 20px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; line-height: 1.5; }
+.share .body .h { font-weight: 700; }
+.share .body span { display: inline-block; min-width: 4.2em; color: var(--soft); }
+.share .pull { display: flex; align-items: center; gap: 10px; padding: 12px 20px; background: var(--tint); border-top: 1px solid var(--line); font-size: 16px; font-weight: 700; }
+.share .pull code { font-size: .9em; }
+.share .ok { flex: none; width: 18px; height: 18px; background: var(--green); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='black' stroke-width='3.2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='black' stroke-width='3.2'/%3E%3C/svg%3E") center / contain no-repeat; }
+.points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 28px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.45; color: var(--soft); }
+.points b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 18px; }
+.share + .points + .hint { margin-top: 22px; }
+@container (max-width: 640px) { .points { grid-template-columns: minmax(0, 1fr); } }
