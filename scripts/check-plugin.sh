@@ -47,6 +47,12 @@ for f in sorted((plugin / "skills").rglob("*.md")):
         for name in re.findall(r"(?i)settings(?:\.local)?\.json|\.claude/|\.codex/|config\.toml", line):
             problems.append(f"{where}: settings file name: {name}")
 
+# 2b. Only text in the plugin: the directory refuses images and fonts it can't
+# check, even an icon the validator suggests adding.
+for f in sorted(plugin.rglob("*")):
+    if f.is_file() and f.suffix not in (".md", ".json") and f.name != "LICENSE":
+        problems.append(f"{f.relative_to(root)}: only Markdown, JSON and LICENSE belong in the plugin")
+
 # 3. Versions: both manifests and the newest changelog entry agree.
 versions = {}
 for rel in ("plugins/mr-feedback/.claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
