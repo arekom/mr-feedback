@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.14.2, 13 December 2026
+
+- The plugin's description in Claude's plugin directory and in Codex now mentions shared rules. The skills haven't changed.
+
 ## 0.14.1, 13 December 2026
 
 - Shared rules are harder to misuse. A `.mr-feedback` folder that is a link is never read or written through. On a PR from a fork, rules come from the upstream base branch. If a branch changes shared rules, `check` says so, and it treats changes from commits you didn't make like someone else's PR.
