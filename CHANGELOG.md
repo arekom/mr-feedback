@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.14.3, 13 December 2026
+
+- Reworded an example file name in the skills that the plugin directory's checks read as a web address. Nothing else changed.
+
 ## 0.14.2, 13 December 2026
 
 - The plugin's description in Claude's plugin directory and in Codex now mentions shared rules. The skills haven't changed.
