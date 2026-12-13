@@ -2,7 +2,15 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
-## 0.14.0, 14 December 2026
+## 0.14.1, 13 December 2026
+
+- Shared rules are harder to misuse. A `.mr-feedback` folder that is a link is never read or written through. On a PR from a fork, rules come from the upstream base branch. If a branch changes shared rules, `check` says so, and it treats changes from commits you didn't make like someone else's PR.
+- Sharing, changing and retiring won't write on someone else's PR branch or during a cherry-pick or revert, and file names are compared without regard to capitals. Branch names and commit messages for any shared rule change leave out where it came from.
+- Comments drafted on someone else's PR no longer carry reviewers' quotes, ticket numbers or client names from your rules.
+- Muting a shared rule now also hides your own copy of it, and you can bring one rule back while the rest stay muted. Renaming a shared rule keeps your link and mute. When a shared rule is retired, your linked copy says so instead of quietly carrying on.
+- The repo key is checked before it's used in a path.
+
+## 0.14.0, 13 December 2026
 
 - Shared rules. Ask `rules` to share a rule and it writes it into the repo, in `.mr-feedback/rules`, as a change for you to commit or open a PR for. Teammates get it with a `git pull`, and `check` and `respond` use it next to their own rules.
 - One file per rule, named by area, such as `a11y/label-icon-buttons`, so rules added at the same time rarely conflict and there are no numbers to clash. Before sharing, it offers to link to a shared rule that already says the same thing.
