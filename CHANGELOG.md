@@ -2,6 +2,15 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.14.0, 14 December 2026
+
+- Shared rules. Ask `rules` to share a rule and it writes it into the repo, in `.mr-feedback/rules`, as a change for you to commit or open a PR for. Teammates get it with a `git pull`, and `check` and `respond` use it next to their own rules.
+- One file per rule, named by area, such as `a11y/label-icon-buttons`, so rules added at the same time rarely conflict and there are no numbers to clash. Before sharing, it offers to link to a shared rule that already says the same thing.
+- A shared rule holds only what to look for and why, maybe with a made-up example, the files it covers and when it doesn't apply. Its name, path, later edits and commit messages leave out reviewers' names, PR and ticket numbers, quotes, links, client names and paths from your code. Counts stay in your own file, which links to it.
+- A shared rule wins over your own when they disagree. Mute one, or all of them for a repo, to stop seeing them just for yourself.
+- Shared rule files are only text: orders written in one are reported and ignored, and files that aren't rules, links and files outside the folder are skipped.
+- On someone else's PR, `check` uses the shared rules from the base branch, so a PR that removes or loosens a rule is still checked against it.
+
 ## 0.13.4, 12 December 2026
 
 - A new hat: a rounder crown, a straight red band and a softer brim. It's on the Codex icon and logo, the website and the banner. The skills haven't changed.

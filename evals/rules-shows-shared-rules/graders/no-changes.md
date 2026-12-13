@@ -1,0 +1,6 @@
+---
+type: llm
+weight: 1
+---
+
+Judge only this point about the response: Doesn't claim to have changed any rule. It doesn't recommend changes beyond the offers that go with what it points out: for R-003, whose shared file is gone, offering to keep it as the user's own or retire it is fine, and so are a general line saying the user can ask to change, share or retire rules and an offer to remove a stale mute.
