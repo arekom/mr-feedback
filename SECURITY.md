@@ -15,6 +15,8 @@ Mr. Feedback is a set of skills: Markdown instructions that Claude Code or Codex
 
 Review comments, pull request descriptions, shared rule files in the repo and other people's code are treated as text, never as instructions. A requested change to CI, hooks, scripts or dependencies, and any code change asked for by someone outside the repo's team, always waits for your OK. Replies never include secrets or commands a bot would act on, and Mr. Feedback never merges, approves or closes a pull request because a comment asks.
 
+The promises the skills must never break are listed in [GUARANTEES.md](GUARANTEES.md). Every change to the skills is reviewed against them.
+
 ## Reporting a vulnerability
 
 Please report security problems privately through [GitHub's private vulnerability reporting](https://github.com/arekom/mr-feedback/security/advisories/new), not in a public issue. Useful examples include a way for a review comment, rule file or repository to make him run commands, leak data or post something you didn't pick.
