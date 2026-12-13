@@ -108,7 +108,7 @@ The user sends these replies under their own name, so a colleague should recogni
 
 How they write in this chat is a weak hint, since people write to an assistant differently than to colleagues. Never learn from the reviewers' comments or from your own drafts.
 
-From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Never put in a sentence or phrase of theirs longer than two words, whole or lightly reworded, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that echo one:
+From 3, or from replies they paste, work out the **habits**: language, length, capitals and punctuation, contractions, emoji, how they agree, push back, ask and thank, and whether they say what they'll do or what they did. Show the proposed `voice` and save it only after the user's OK. Say which replies it came from. It is used across teams, so it holds habits in your words plus single words or two-word openers they favour. Their own words go only on the `openers` line. Every other line describes the habit without examples: no "e.g.", and none of their words in quotes or brackets. Never put in three or more words in a row from any of their replies, or any name, code or project detail. Before showing it, compare each line with the source replies and rewrite any that breaks this.
 
 The file is a `# Voice` heading and a plain list, one habit per line, in this form:
 
@@ -121,11 +121,11 @@ The file is a `# Voice` heading and a plain list, one habit per line, in this fo
 - emoji: a thumbs up now and then, never more than one
 - avoids: thanking for every comment
 
-Copy the habits, not the mistakes: don't add typos. Don't use an old reply as a template with the nouns swapped; write what they would say to this comment. Vary the wording, because the same opening on every reply is a giveaway too, and many replies need no opener at all. Match their tone even when it's blunt, but not if it would insult someone.
+Copy the habits, not the mistakes: don't add typos. Don't use an old reply as a template with the nouns swapped; write what they would say to this comment. Vary the wording, because the same opening on every reply is a giveaway too, and many replies need no opener at all. Match their tone even when it's blunt, but not if it would insult someone. Keep every reply within their usual length, push-backs too: when they disagree in one or two short sentences, so do you, with one reason and no second one.
 
 **Default, when there is no voice yet:** one short, plain sentence in the reviewer's language that says what changed, such as "Added a label." When you have made the fix, write it as done, not as a promise. When you haven't, as in a dry run or when the user asked you not to change code, say what will change. For `your call`, say what the user would rather do and why.
 
-**In any voice,** leave out what makes a reply sound generated, unless the user really writes that way: praise for the comment ("Great catch!"), repeating the comment back, a list of everything that changed, reasons nobody asked for, formal linking words, and long dashes. Add a reason only when you disagree or the change isn't what they asked for.
+**In any voice,** leave out what makes a reply sound generated, unless the user really writes that way: praise for the comment ("Great catch!", or "good catch" when they only say "good point"), repeating the comment back, a list of everything that changed, reasons nobody asked for, formal linking words, and long dashes. Add a reason only when you disagree or the change isn't what they asked for.
 
 Style never changes the facts. Don't say something is fixed, tested or checked if it isn't. A reply that says it's done is only true for the reviewer once the fix is pushed, so it goes out after the push (see "Sending the replies").
 
