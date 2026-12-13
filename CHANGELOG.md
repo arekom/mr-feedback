@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.14.5, 13 December 2026
+
+- Removes the plugin icon added in 0.14.4. Claude's plugin directory doesn't accept new image files in a plugin, so 0.14.4 couldn't be published there. The listing icon is set in the directory itself. The README paragraph on shared rules from 0.14.4 stays.
+
 ## 0.14.4, 13 December 2026
 
 - The plugin's own README, shown in Claude's plugin directory, now covers shared rules.

@@ -31,4 +31,4 @@ These are the promises the skills make to the people who use them. Every review 
 - Run a full multi-agent audit only after a big feature or before a major release.
 - Turn every real finding into an eval in `evals/`, so it can't come back unnoticed.
 - If an audit finds nothing that breaks this list, the change is done. Write down any remaining edge cases as known limits.
-- `scripts/check-plugin.sh` runs on every push and catches the mechanical problems: web addresses, shell commands, code blocks and version mismatches.
+- `scripts/check-plugin.sh` runs on every push and catches the mechanical problems: web addresses, shell commands, code blocks, images or fonts, and version mismatches.
