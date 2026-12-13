@@ -2,6 +2,11 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.14.4, 13 December 2026
+
+- The plugin's own README, shown in Claude's plugin directory, now covers shared rules.
+- The plugin has its own icon, the hat, so the directory's check no longer warns that it's missing. The skills haven't changed.
+
 ## 0.14.3, 13 December 2026
 
 - Reworded an example file name in the skills that the plugin directory's checks read as a web address. Nothing else changed.

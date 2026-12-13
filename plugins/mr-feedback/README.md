@@ -14,6 +14,8 @@ He has three commands. In Codex they start with a dollar sign instead of a slash
 
 **To see your rules:** run `/mr-feedback:rules`. He lists what's saved for the repo you're in, split into project and team rules. Ask him to edit, retire or move one, and he shows you the change before he saves it.
 
+**Sharing rules with your team:** ask him to share a rule and he writes it into the repo as one small file, ready for you to commit. Teammates get it with their next pull, and his checks use it for everyone. Don't want one? Mute it, and only you stop seeing it.
+
 ## What he does on his own
 
 - He reads review comments with the tools you already have set up, and edits files in your working folder.
@@ -22,4 +24,4 @@ He has three commands. In Codex they start with a dollar sign instead of a slash
 
 ## Your data
 
-Rules, history and your writing style are plain Markdown files on your machine, in `~/mr-feedback`. You can open, edit or delete them at any time. The plugin has no server and collects nothing. Claude or Codex processes what it reads, as in any other session.
+Rules, history and your writing style are plain Markdown files on your machine, in `~/mr-feedback`. You can open, edit or delete them at any time. Shared rules are the only exception: they sit in the repo, and hold just the rule, never who asked for it or where. The plugin has no server and collects nothing. Claude or Codex processes what it reads, as in any other session.
