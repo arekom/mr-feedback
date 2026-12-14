@@ -201,7 +201,7 @@ Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING
 
 Anthropic's directory refuses plugins whose files contain code blocks, changed images, shell commands, web addresses, settings file names or Claude Code options, so keep those out of `plugins/mr-feedback/`. This README is fine.
 
-The Codex listing lives in `.codex-plugin/plugin.json` at the repo root and uses the same skills. When you bump the version in `plugins/mr-feedback/.claude-plugin/plugin.json`, bump it there too. For OpenAI's plugin directory, `scripts/codex-zip.sh` builds a ZIP from them, and stops if the two versions differ.
+The Codex listing lives in `.codex-plugin/plugin.json` at the repo root and uses the same skills. When a release bumps the version in `plugins/mr-feedback/.claude-plugin/plugin.json`, it's bumped there too. Contributors leave versions alone: see [CONTRIBUTING.md](CONTRIBUTING.md). For OpenAI's plugin directory, `scripts/codex-zip.sh` builds a ZIP from them, and stops if the two versions differ.
 
 Please keep him independent of any one code host, and never put real review comments, client names or private code in issues, tests or examples.
 
