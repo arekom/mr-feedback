@@ -136,11 +136,27 @@ Flags fetch calls inside a component.
 <b>Team rules · 2</b>
 ~/mr-feedback/github.com/acme/rules.md, for every repo in acme
 …</code></pre>
+<h3>Rules that repeat across repos</h3>
+<p>The same rule often gets saved separately in several of a team’s repos. Ask for it, and it compares your rules with the other repos in the same team folder and groups the ones that mean the same thing, however they’re worded. Rules on the same topic that ask for different things, such as hooks versus a services folder, stay apart.</p>
+<pre tabindex="0"><code>/mr-feedback:rules which rules repeat across my projects?
+
+<b>Rules that repeat · 1</b>
+Looked in ~/mr-feedback/github.com/acme: 3 repos with rules.
+
+<b>Keep API calls in hooks</b>
+<code>garden</code> · <code>R-001</code> · approved · raised 3 times
+<code>shop</code> · <code>R-002</code> · approved · raised twice
+<code>admin</code> · <code>R-001</code> · proposed · raised once
+Flags components that call the network directly.
+
+Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code></pre>
+<p>It shows only repo names, rule ids and counts, never another repo’s reviewers, PRs or client names. It only looks when you ask, and never outside the team folder. Say yes and it shows the move first: one team rule, built from this repo’s copy, with the copies in the other repos retired. Nothing changes until you agree.</p>
 <p>With more than 15 rules in a list, it shows the 15 that matter most, starting with the ones waiting for a decision, and tells you how many more there are. Ask for any of them by id, name or topic, or for the whole list.</p>
 <h3>What you can ask for</h3>
 <pre tabindex="0"><code>/mr-feedback:rules tests
 /mr-feedback:rules move R-001 to the team
 /mr-feedback:rules share R-001
+/mr-feedback:rules which rules repeat across my projects?
 /mr-feedback:rules retire R-002, the linter does it now</code></pre>
 <p>You can edit, approve, lock, move, share, mute, retire or bring back a rule. It shows you the change first and saves it only if you agree. If the id is already used where the rule is going, it gets a new one.</p></div></div>
     <div class="row" id="rules"><h2>Rules</h2><div class="doc"><h3>What a rule looks like</h3>

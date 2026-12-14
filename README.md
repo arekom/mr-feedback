@@ -124,6 +124,8 @@ He lists the rules saved for the repo you're in, project rules first, then team 
 
 You can ask him to edit, approve, lock, retire or bring back a rule, move it between the project and the team, or share it with your team: `/mr-feedback:rules share R-001`. He shows you the change first and saves it only if you agree.
 
+**Same rule in several repos?** Ask `/mr-feedback:rules which rules repeat across my projects?` He compares your rules with the other repos in the same team folder, groups the ones that mean the same thing however they're worded, and offers to make one a team rule. He shows only repo names, rule ids and counts, never another repo's reviewers, PRs or client names, and he only looks when you ask.
+
 ### Cost
 
 There's no separate fee. He uses the Claude or OpenAI account you already work with.
@@ -145,6 +147,7 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 
 - A rule is saved for the repo unless you say it's for the whole team. When two of your rules conflict, the one closest to the repo wins. A shared rule beats both.
 - Both files are private to you. A team rule covers all of that team's repos, but your teammates can't see it.
+- He reads only the files for the repo you're in. The one exception is when you ask which rules repeat across your projects: then he reads the rules of the other repos in the same team folder, and nothing outside it.
 - Each rule says what to look for, why, who asked and on which PR. You can check that in the file at any time.
 - He suggests approving a rule once it has come from two reviewers or two PRs.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.

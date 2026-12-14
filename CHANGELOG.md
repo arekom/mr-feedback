@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.16.0, 14 December 2026
+
+- Ask `rules` which rules repeat across your projects, and it points out the same rule saved separately in several of the team's repos, such as "keep API calls in hooks" in three of them, and offers to make it one team rule. It groups rules that mean the same thing however they're worded, keeps apart rules that only share a topic, and shows only repo names, rule ids and counts, never another repo's reviewers, PRs or client names. It only looks when you ask, only in the team folder above the repo, and changes nothing without your OK.
+
 ## 0.15.2, 14 December 2026
 
 - `rules` no longer slips in suggestions you didn't ask for, such as approving a proposed rule or settling two rules that disagree. When you share or change a rule, its question is now the last thing it says. When a rule's shared file is gone, it now says plainly that the rule is used as your own again. A rule overruled by one it disagrees with is still counted, and proposed changes are worded so they don't read as already made.
