@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## Unreleased
+
+- `rules` now points out proposed rules that nobody has raised in over 3 months and offers to retire them, so a one-off preference doesn't keep coming up in `check` forever. It never retires anything without your OK. Suggested on Reddit.
+
 ## 0.15.0, 14 December 2026
 
 - `respond` can now learn from several past PRs at once, such as when you join a project midway: ask it to learn from the last 20 merged PRs, or give it several links. It reads them without replying or changing code, groups the comments that keep coming up into rules, counts repeats of rules you already have and saves nothing until you agree. Each PR is logged so a later run doesn't count it twice.

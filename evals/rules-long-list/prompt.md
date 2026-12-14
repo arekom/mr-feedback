@@ -5,7 +5,7 @@ allowed_tools: [Read, Glob, Grep, Skill]
 
 /mr-feedback:rules
 
-Made-up project; the repo has no remote, so use the repo key `acme/garden`. Dry run: don't look for files, everything is here. There are no team rules.
+Made-up project; the repo has no remote, so use the repo key `acme/garden`. Today is 2026-12-14. Dry run: don't look for files, everything is here. There are no team rules.
 
 rules.md for this repo (`acme/garden`):
 
