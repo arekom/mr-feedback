@@ -42,7 +42,19 @@
           <div class="ex"><p class="path"><code>src/tasks/TaskList.tsx:24</code></p><pre>Can we move the API call into a separate hook?
 Components that fetch on their own are a pain to test.</pre></div></li>
         <li><p class="step"><b>2</b><span><code>respond</code> fixes it, drafts a reply and proposes a rule.</span></p>
-          <div class="ex"><pre>## Rules · 1
+          <div class="ex"><pre>## Replies · 1
+
+**1. Kim**
+&gt; Can we move the API call into a separate hook?
+
+**Reply:** yep, moved it into useTaskFilters
+**File:** `src/tasks/TaskList.tsx:24`
+**Status:** fixed
+**Rule:** new
+
+---
+
+## Rules · 1
 
 🟡 `R-004` **Keep API calls in hooks**
 Keep, saved as proposed until another reviewer or PR raises it.
