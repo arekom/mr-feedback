@@ -2,7 +2,7 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
-## Unreleased
+## 0.15.1, 14 December 2026
 
 - `rules` now points out proposed rules that nobody has raised in over 3 months and offers to retire them, so a one-off preference doesn't keep coming up in `check` forever. It never retires anything without your OK. Suggested on Reddit.
 
