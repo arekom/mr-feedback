@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mr. Feedback: a plugin for Claude Code and Codex that learns from your PR reviews</title>
 <meta name="description" content="A free, open-source plugin for Claude Code and Codex. It learns from your code reviews, addresses feedback, drafts replies in your voice and checks future PRs against what your team has taught it.">
+<link rel="canonical" href="https://arekom.github.io/mr-feedback/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mr. Feedback">
 <meta property="og:title" content="Mr. Feedback: a plugin for Claude Code and Codex that learns from your PR reviews">
 <meta property="og:description" content="A free, open-source plugin for Claude Code and Codex. It learns from your code reviews, addresses feedback, drafts replies in your voice and checks future PRs against what your team has taught it.">
-<meta property="og:image" content="https://arekom.github.io/mr-feedback/banner.png?v=7">
 <meta property="og:url" content="https://arekom.github.io/mr-feedback/">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/og.png?v=1">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Mr. Feedback: Same comment, different PR. A plugin for Claude Code and Codex that learns from your code reviews.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mr. Feedback: a plugin for Claude Code and Codex that learns from your PR reviews">
+<meta name="twitter:description" content="A free, open-source plugin for Claude Code and Codex. It learns from your code reviews, addresses feedback, drafts replies in your voice and checks future PRs against what your team has taught it.">
+<meta name="twitter:image" content="https://arekom.github.io/mr-feedback/og.png?v=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="hat.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 <link rel="stylesheet" href="demo.css?v=27">
 </head>
 <body>
@@ -42,7 +51,8 @@
   <section class="rows">
     <div class="row"><h2>Why</h2><div>
       <p class="story">I use AI coding agents pretty much every day, and I review what they write. What I couldn’t catch were my team’s unwritten rules: API calls in hooks, timeouts in config, that kind of thing. Those only showed up in review. I’d fix it, the reviewer was happy, and a few PRs later the agent wrote it the old way again, because a new session doesn’t remember last week’s review.</p>
-      <p class="story">I wanted those rules to stick without maintaining a massive instructions file by hand, so I built Mr.&nbsp;Feedback.</p></div></div>
+      <p class="story">I wanted those rules to stick without maintaining a massive instructions file by hand, so I built Mr.&nbsp;Feedback.</p>
+      <p class="story"><a href="blog/pr-reviews/">What our PR reviews taught my coding agent</a>, the longer version.</p></div></div>
     <div class="row"><h2>What</h2><div class="scene">
       <p class="big">One comment, from reply to rule.</p>
       <ol class="flow">
@@ -134,7 +144,7 @@ Components that fetch on their own are a pain to test.</pre></div></li>
     </div></div>
   </section>
 </main>
-<footer><span>Built by <a href="https://github.com/arekom">Arkadiusz Komarnicki</a>. Free and open source.</span><a href="docs/">Docs</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
+<footer><span>Built by <a href="https://github.com/arekom">Arkadiusz Komarnicki</a>. Free and open source.</span><a href="docs/">Docs</a><a href="blog/pr-reviews/">Article</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
 <script src="app.js?v=22"></script>
 </body>
 </html>

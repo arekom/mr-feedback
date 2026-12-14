@@ -130,3 +130,8 @@ main:not(.docs) .row h2::before { content: counter(sec, decimal-leading-zero); d
 .player:fullscreen { display: flex; flex-direction: column; justify-content: center; max-width: none; background: #000; }
 .player:fullscreen video { flex: 1; min-height: 0; aspect-ratio: auto; }
 @media (max-width: 560px) { .player .time { display: none; } .player .big { font-size: 16px; padding: 0 18px; } }
+.article .kicker { margin: 0 0 18px; font-size: 16px; }
+.article h1 { max-width: 14em; font-size: clamp(40px, 6vw, 84px); letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+.article pre { margin: 18px 0; padding: 18px 20px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--code-line); font-size: 14px; line-height: 1.65; }
+.article pre code { font-size: inherit; overflow-wrap: normal; }
+.article .btn { margin-top: 4px; }
