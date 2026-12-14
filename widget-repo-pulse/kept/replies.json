@@ -1,0 +1,13 @@
+{
+  "https://api.github.com/repos/arekom/mr-feedback": {"full_name": "arekom/mr-feedback", "html_url": "https://github.com/arekom/mr-feedback", "stargazers_count": 0, "forks_count": 0, "open_issues_count": 0, "pushed_at": "2026-12-14T18:17:15Z"},
+  "https://api.github.com/repos/arekom/mr-feedback/pulls*": [
+    {"number": 32, "state": "closed", "draft": false, "merged_at": "2026-12-14T18:17:15Z", "title": "0.16.0: rules spots rules that repeat across the team's repos", "html_url": "https://github.com/arekom/mr-feedback/pull/32", "updated_at": "2026-12-14T18:17:16Z"},
+    {"number": 31, "state": "closed", "draft": false, "merged_at": "2026-12-14T17:55:15Z", "title": "0.15.2: rules stops unasked suggestions", "html_url": "https://github.com/arekom/mr-feedback/pull/31", "updated_at": "2026-12-14T17:55:16Z"},
+    {"number": 30, "state": "closed", "draft": false, "merged_at": "2026-12-14T17:45:17Z", "title": "Fix flaky rules evals", "html_url": "https://github.com/arekom/mr-feedback/pull/30", "updated_at": "2026-12-14T17:45:18Z"},
+    {"number": 29, "state": "closed", "draft": false, "merged_at": "2026-12-14T17:35:58Z", "title": "0.15.1: rules points out stale proposed rules", "html_url": "https://github.com/arekom/mr-feedback/pull/29", "updated_at": "2026-12-14T17:35:59Z"},
+    {"number": 28, "state": "closed", "draft": false, "merged_at": "2026-12-14T17:32:19Z", "title": "rules: point out proposed rules nobody has raised in a while", "html_url": "https://github.com/arekom/mr-feedback/pull/28", "updated_at": "2026-12-14T17:32:20Z"},
+    {"number": 27, "state": "closed", "draft": false, "merged_at": "2026-12-14T17:17:53Z", "title": "Add a contributing guide", "html_url": "https://github.com/arekom/mr-feedback/pull/27", "updated_at": "2026-12-14T17:17:54Z"},
+    {"number": 25, "state": "closed", "draft": false, "merged_at": "2026-12-14T13:53:52Z", "title": "Site: Google Search Console verification", "html_url": "https://github.com/arekom/mr-feedback/pull/25", "updated_at": "2026-12-14T13:53:53Z"},
+    {"number": 24, "state": "closed", "draft": false, "merged_at": "2026-12-14T13:47:52Z", "title": "Site: article and new link previews", "html_url": "https://github.com/arekom/mr-feedback/pull/24", "updated_at": "2026-12-14T13:47:53Z"}
+  ]
+}
