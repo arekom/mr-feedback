@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.14.6, 14 December 2026
+
+- `rules` now always ends by saying you can share a rule with your team, also when all your rules are team rules and nothing is shared yet, so the feature is easy to find.
+
 ## 0.14.5, 13 December 2026
 
 - Removes the plugin icon added in 0.14.4. Claude's plugin directory doesn't accept new image files in a plugin, so 0.14.4 couldn't be published there. The listing icon is set in the directory itself. The README paragraph on shared rules from 0.14.4 stays.
