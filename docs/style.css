@@ -112,4 +112,21 @@ main:not(.docs) .row h2::before { content: counter(sec, decimal-leading-zero); d
 .doc .cmd code { font-size: 14px; } .doc p code { overflow-wrap: normal; }
 .doc pre { padding: 18px 20px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--code-line); font-size: 14px; line-height: 1.65; } .doc pre code { overflow-wrap: normal; }
 .doc table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.4; } .doc th, .doc td { padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } .doc th { color: var(--soft); font-weight: 500; font-size: 16px; } .doc td:first-child { width: 34%; }
-.hero .demo { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; margin-top: clamp(30px, 4vw, 52px); border: 1px solid var(--line); border-radius: 12px; background: #f4f4f4; }
+.player { position: relative; max-width: 960px; margin: clamp(30px, 4vw, 52px) 0 0; box-shadow: 0 0 0 2px var(--ink); background: #f4f4f4; }
+.player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #f4f4f4; cursor: pointer; }
+.player .big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; font-weight: 700; }
+.player .big:hover, .player .big:focus-visible { background: var(--red-bg); }
+.player .big svg { width: 20px; height: 20px; fill: currentColor; }
+.player .big span { font: 500 16px "Geist Mono", ui-monospace, monospace; opacity: .75; }
+.player .bar { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: var(--ink); color: var(--bg); }
+.player .bar[hidden], .player .big[hidden] { display: none; }
+.player .bar button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: inherit; }
+.player .bar button:hover { color: #ff6a55; }
+.player .bar svg { width: 22px; height: 22px; fill: currentColor; }
+.player .pp .i-pause, .player.playing .pp .i-play, .player .mute .i-muted, .player.muted .mute .i-sound { display: none; }
+.player.playing .pp .i-pause, .player.muted .mute .i-muted { display: inline; }
+.player .seek { flex: 1; min-width: 60px; accent-color: var(--red); cursor: pointer; }
+.player .time { font: 500 15px "Geist Mono", ui-monospace, monospace; white-space: nowrap; }
+.player:fullscreen { display: flex; flex-direction: column; justify-content: center; max-width: none; background: #000; }
+.player:fullscreen video { flex: 1; min-height: 0; aspect-ratio: auto; }
+@media (max-width: 560px) { .player .time { display: none; } .player .big { font-size: 16px; padding: 0 18px; } }
