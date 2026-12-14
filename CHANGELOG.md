@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.15.0, 14 December 2026
+
+- `respond` can now learn from several past PRs at once, such as when you join a project midway: ask it to learn from the last 20 merged PRs, or give it several links. It reads them without replying or changing code, groups the comments that keep coming up into rules, counts repeats of rules you already have and saves nothing until you agree. Each PR is logged so a later run doesn't count it twice.
+
 ## 0.14.7, 14 December 2026
 
 - When `check` can't tell whether a rule covers some code, because the rule is vague about it, it now says that `rules` can add an exception, so the same doubt doesn't come up on every PR.

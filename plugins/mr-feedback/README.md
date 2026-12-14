@@ -8,6 +8,8 @@ He has three commands. In Codex they start with a dollar sign instead of a slash
 
 **After a review:** switch to your PR's branch, start a new session and run `/mr-feedback:respond`. Add a PR link, a screenshot or pasted comments, from any code host. If you've already answered the review, he tells you there's nothing left to reply to, checks that your fixes are really in the code and still learns from the comments. For each new rule he suggests Keep, Your call or Skip and says why, and saves nothing until you agree. When the fixes are pushed, say "send all" or pick replies by number, and he posts them to the PR for you. On someone else's PR he only suggests rules.
 
+**Joining a project midway:** run `/mr-feedback:respond` and ask him to learn from the last 20 merged PRs, or give him several links. He reads them without replying or changing code, groups the comments that keep coming up into rules and saves nothing until you agree.
+
 **Before your next PR:** run `/mr-feedback:check`. He compares what you've changed on this branch with the rules you saved, and shows which rule a change goes against, why and who asked for it. He isn't a general code reviewer, and he fixes nothing until you say so.
 
 **Reviewing someone else's PR:** run `/mr-feedback:check` with its link. He drafts comments in your writing style for anything that goes against your saved rules. Pick the ones to post and he posts them, or copy them yourself.
