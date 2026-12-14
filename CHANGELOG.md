@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.14.7, 14 December 2026
+
+- When `check` can't tell whether a rule covers some code, because the rule is vague about it, it now says that `rules` can add an exception, so the same doubt doesn't come up on every PR.
+
 ## 0.14.6, 14 December 2026
 
 - `rules` now always ends by saying you can share a rule with your team, also when all your rules are team rules and nothing is shared yet, so the feature is easy to find.
