@@ -1,7 +1,5 @@
-/* One question, one answer. White, ink and the red of his hat band. */
+/* White, ink and the red of his hat band. */
 :root { color-scheme: light; --bg: #fff; --ink: #17211b; --red: #d9301a; --red-bg: #d9301a; --green: #1a7f37; --green-bg: #1a7f37; --soft: #55605a; --line: #17211b26; --tint: #f6f7f5; --muted: #e9ece9; --code-bg: #f6f8fa; --code-line: #d0d7de; --pad: max(4.2vw, 20px, (100% - 1320px) / 2); }
-/* Dark: the same ink and hat band, turned around. Text red is a little lighter so it stays readable; filled buttons keep the deeper red behind white text. */
-:root[data-theme="dark"] { color-scheme: dark; --bg: #121815; --ink: #e7ece9; --red: #f2604a; --green: #3fa45b; --soft: #a4aea8; --line: #e7ece92b; --tint: #1b231f; --muted: #242c28; --code-bg: #1a211d; --code-line: #2f3833; }
 * { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
@@ -24,10 +22,6 @@ header { display: flex; align-items: center; gap: 26px; padding: 14px var(--pad)
 .logo svg { width: 42px; overflow: visible; }
 header a:not(.logo) { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 header a:not(.logo):hover { text-decoration: underline; }
-.theme { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -11px 0 -8px; padding: 0; border: 0; background: none; }
-.theme svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.theme:hover { color: var(--red); }
-:root[data-theme="dark"] .theme .moon, :root:not([data-theme="dark"]) .theme .sun { display: none; }
 section { padding: clamp(64px, 10vw, 150px) var(--pad) 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; background: var(--ink); color: var(--bg); font-size: 18px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; }
 .btn:hover { background: var(--red-bg); color: #fff; }
