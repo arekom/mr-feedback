@@ -20,6 +20,7 @@
 /* What: one comment, step by step */
 .flow { display: grid; gap: 26px; margin-top: 30px; }
 .flow li { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 10px 28px; align-items: start; }
+.flow .exs { display: grid; gap: 12px; }
 .step { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); text-wrap: pretty; }
 .step b { color: var(--red); font-variant-numeric: tabular-nums; }
 @container (max-width: 700px) {
