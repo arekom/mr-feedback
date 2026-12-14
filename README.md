@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/tgdFcA4AG_g">▶ 30-second demo</a> ·
+  <a href="https://arekom.github.io/mr-feedback/#demo">▶ 2-minute demo</a> ·
   <a href="https://arekom.github.io/mr-feedback/">Website</a> ·
   <a href="https://arekom.github.io/mr-feedback/docs/">Docs</a> ·
   <a href="#install">Install</a> ·

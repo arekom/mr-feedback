@@ -112,3 +112,4 @@ main:not(.docs) .row h2::before { content: counter(sec, decimal-leading-zero); d
 .doc .cmd code { font-size: 14px; } .doc p code { overflow-wrap: normal; }
 .doc pre { padding: 18px 20px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--code-line); font-size: 14px; line-height: 1.65; } .doc pre code { overflow-wrap: normal; }
 .doc table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.4; } .doc th, .doc td { padding: 11px 18px 11px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; } .doc th { color: var(--soft); font-weight: 500; font-size: 16px; } .doc td:first-child { width: 34%; }
+.hero .demo { display: block; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; margin-top: clamp(30px, 4vw, 52px); border: 1px solid var(--line); border-radius: 12px; background: #f4f4f4; }
