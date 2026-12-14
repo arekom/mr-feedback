@@ -57,7 +57,7 @@ Components that fetch on their own are a pain to test.</pre></div></li>
 - last_seen: 2026-12-10
 - check: fetch or API calls made directly inside a component
 - why: components that fetch on their own are a pain to test</pre></div></div></li>
-        <li><p class="step"><b>3</b><span>Your next PR gets checked. Two PRs later, <code>check</code> catches it first.</span></p>
+        <li><p class="step"><b>3</b><span>Your next PR gets checked. A few PRs later, Mr.&nbsp;Feedback catches it first.</span></p>
           <div class="ex"><div class="md"><p>Checked 4 rules against 6 changed files (base: main). 1 conflict.</p>
 <h4>Conflicts · 1</h4>
 <p>🔴 <code>R-004</code> <b>Keep API calls in hooks</b><br><code>src/projects/ProjectList.tsx:18</code><br><b>Here:</b> the component calls fetch inside a useEffect.<br><b>Why:</b> components that fetch on their own are a pain to test.<br><b>From:</b> PR 112 (Kim). Still proposed, so one reviewer’s view so far.<br><b>Fix:</b> move the call into a useProjects hook.</p></div></div></li>
@@ -67,7 +67,8 @@ Components that fetch on their own are a pain to test.</pre></div></li>
       <div class="cmdset">
         <h3>After a review</h3>
         <p class="run"><code>/mr-feedback:respond</code></p>
-        <p class="note">Takes a PR link, screenshots or pasted comments. Fixes the code, drafts replies, proposes rules; commits, posts or saves nothing without your yes. PR links need your Git host’s CLI or a connector. You can pick up where you left off. New to a repo? Ask it to learn from the last 20 merged PRs.</p>
+        <p class="note">Takes a PR link, screenshots or pasted comments. Fixes the code, drafts replies, proposes rules; commits, posts or saves nothing without your yes. PR links need your Git host’s CLI or a connector. You can pick up where you left off.</p>
+        <p class="note"><b>Already have a history of code reviews?</b> It can learn from your last 20 merged PRs, so you don’t start from scratch.</p>
         <figure class="voice">
           <div class="ex"><p class="path"><code>~/mr-feedback/voice.md</code></p><pre># Voice
 - length: a few words, one sentence at most
@@ -82,7 +83,7 @@ Components that fetch on their own are a pain to test.</pre></div></li>
       <div class="cmdset">
         <h3>Before your next PR</h3>
         <p class="run"><code>/mr-feedback:check</code></p>
-        <p class="note">Flags changed lines that break a kept rule, with why and who asked on which PR. No bug hunting; it fixes only what you agree to.</p>
+        <p class="note">Flags changes that go against your saved rules and shows why the rule exists, who asked for it and on which PR. No bug hunting; it fixes only what you agree to.</p>
       </div>
       <div class="cmdset">
         <h3>Reviewing someone else’s PR</h3>
