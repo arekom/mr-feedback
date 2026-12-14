@@ -168,7 +168,7 @@ Rules your team agrees on can live in the repo, so everyone gets them with a `gi
 
 ## Contribute
 
-Bug reports, ideas and pull requests are welcome. The [changelog](CHANGELOG.md) lists what each version changed. For anything bigger than a small fix, [open an issue](https://github.com/arekom/mr-feedback/issues) first so we can agree on the approach. A change to the skills must keep every promise in [GUARANTEES.md](GUARANTEES.md), and `scripts/check-plugin.sh` runs on every PR.
+Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers how the skills are written and how to add an eval. The [changelog](CHANGELOG.md) lists what each version changed. For anything bigger than a small fix, [open an issue](https://github.com/arekom/mr-feedback/issues) first so we can agree on the approach. A change to the skills must keep every promise in [GUARANTEES.md](GUARANTEES.md), and `scripts/check-plugin.sh` runs on every PR.
 
 1. Fork and clone the repo.
 2. Load your copy of the plugin in any project:
