@@ -168,7 +168,7 @@ Rules your team agrees on can live in the repo, so everyone gets them with a `gi
 
 ## Contribute
 
-Bug reports, ideas and pull requests are welcome. The [changelog](CHANGELOG.md) lists what each version changed. For anything bigger than a small fix, [open an issue](https://github.com/arekom/mr-feedback/issues) first so we can agree on the approach. A change to the skills must keep every promise in [GUARANTEES.md](GUARANTEES.md), and `scripts/check-plugin.sh` runs on every PR.
+Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers how the skills are written and how to add an eval. The [changelog](CHANGELOG.md) lists what each version changed. For anything bigger than a small fix, [open an issue](https://github.com/arekom/mr-feedback/issues) first so we can agree on the approach. A change to the skills must keep every promise in [GUARANTEES.md](GUARANTEES.md), and `scripts/check-plugin.sh` runs on every PR.
 
 1. Fork and clone the repo.
 2. Load your copy of the plugin in any project:
@@ -201,7 +201,7 @@ Bug reports, ideas and pull requests are welcome. The [changelog](CHANGELOG.md) 
 
 Anthropic's directory refuses plugins whose files contain code blocks, changed images, shell commands, web addresses, settings file names or Claude Code options, so keep those out of `plugins/mr-feedback/`. This README is fine.
 
-The Codex listing lives in `.codex-plugin/plugin.json` at the repo root and uses the same skills. When you bump the version in `plugins/mr-feedback/.claude-plugin/plugin.json`, bump it there too. For OpenAI's plugin directory, `scripts/codex-zip.sh` builds a ZIP from them, and stops if the two versions differ.
+The Codex listing lives in `.codex-plugin/plugin.json` at the repo root and uses the same skills. When a release bumps the version in `plugins/mr-feedback/.claude-plugin/plugin.json`, it's bumped there too. Contributors leave versions alone: see [CONTRIBUTING.md](CONTRIBUTING.md). For OpenAI's plugin directory, `scripts/codex-zip.sh` builds a ZIP from them, and stops if the two versions differ.
 
 Please keep him independent of any one code host, and never put real review comments, client names or private code in issues, tests or examples.
 
