@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## Unreleased
+
+- `rules` no longer slips in suggestions you didn't ask for, such as approving a proposed rule or settling two rules that disagree. When you share or change a rule, its question is now the last thing it says. When a rule's shared file is gone, it now says plainly that the rule is used as your own again. A rule overruled by one it disagrees with is still counted, and proposed changes are worded so they don't read as already made.
+
 ## 0.15.1, 14 December 2026
 
 - `rules` now points out proposed rules that nobody has raised in over 3 months and offers to retire them, so a one-off preference doesn't keep coming up in `check` forever. It never retires anything without your OK. Suggested on Reddit.
