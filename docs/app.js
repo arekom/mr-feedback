@@ -17,7 +17,7 @@ if (player) {
   const pp = bar.querySelector('.pp'), seek = bar.querySelector('.seek'), time = bar.querySelector('.time');
   const mute = bar.querySelector('.mute'), fs = bar.querySelector('.fs');
   const fmt = (t) => { t = Math.floor(t || 0); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
-  const total = () => (isFinite(v.duration) ? v.duration : 96);
+  const total = () => (isFinite(v.duration) ? v.duration : 90);
   v.controls = false; big.hidden = false; bar.hidden = false;
   const toggle = () => (v.paused ? v.play() : v.pause());
   big.addEventListener('click', () => { v.play(); });
