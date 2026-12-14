@@ -58,13 +58,12 @@ Flags icon buttons with no text or label.
 
 Copy ids, names and numbers as they are in the file. If a field is missing, leave it out instead of guessing.
 
-**Long lists:** when a section has more than 15 rules, show 15 in full. Pick first the ones that need a decision (proposed rules, rules ignored at least as often as they were raised, rules with no `why`, rules not raised in a while), then the most raised, and keep the file's order among the ones you show. For shared rules, pick the ones the user's rules link to first, then by id. Then one line such as "32 more. Ask for any by id, name or topic, or for the whole list." The count line at the top still counts every rule. If the user asks for the whole list, show it all.
+**Long lists:** when a section has more than 15 rules, show 15 in full. Pick first the ones that need a decision (proposed rules, rules ignored at least as often as they were raised, rules with no `why`), then the most raised, and keep the file's order among the ones you show. For shared rules, pick the ones the user's rules link to first, then by id. Then one line such as "32 more. Ask for any by id, name or topic, or for the whole list." The count line at the top still counts every rule. If the user asks for the whole list, show it all.
 
 After the lists, add a divider and then only what applies, each as its own short paragraph starting with its label in bold:
 
 - **Rules that disagree:** name both and say which one is used. A shared rule wins, then the one closer to the repo. Two shared rules that disagree are both left out until the team changes one.
 - **No reason saved:** name the rules with an empty or missing `why`, since Mr. Feedback's `check` command can't explain those. Add one line saying that if they tell you why any of these matter, you'll save the reason.
-- **Not raised in a while:** name each proposed rule whose `last_seen` is more than 3 months before today, with that date, and offer to retire it. One reviewer asked for it once and nobody has since, so it may have been one person's taste. Leave out approved and locked rules, rules linked to a shared rule, and rules with no `last_seen`. If you don't know today's date, skip this.
 - **Retired:** how many there are. List them only if the user asks.
 - **Muted:** how many shared rules the user has muted, or that all of them are. List them only if the user asks. Name any muted id that exists neither here nor on the remote's default branch. If a shared rule with the same name sits at another path, offer to move the mute to it, otherwise offer to remove it.
 - **Same as a shared rule:** name any rule of the user's with no `shared:` field that says the same thing as a shared rule, and offer to link it.
