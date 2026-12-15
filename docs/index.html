@@ -102,7 +102,12 @@ Components that fetch on their own are a pain to test.</pre></div></li>
       <div class="cmdset">
         <h3>Before your next PR</h3>
         <p class="run"><code>/mr-feedback:check</code></p>
-        <p class="note">Flags changes that go against your saved rules and shows why the rule exists, who asked for it and on which PR. No bug hunting; it fixes only what you agree to.</p>
+        <p class="note">Flags changes that go against your saved rules and shows why the rule exists, who asked for it and on which PR. No bug hunting on its own; it fixes only what you agree to.</p>
+      </div>
+      <div class="cmdset">
+        <h3>Plus Claude’s code review</h3>
+        <p class="run"><code>/mr-feedback:check --review</code></p>
+        <p class="note">Also runs Claude Code’s own <code>/code-review</code> on the same changes. Your team’s rules and its bugs in one report, duplicates merged.</p>
       </div>
       <div class="cmdset">
         <h3>Reviewing someone else’s PR</h3>

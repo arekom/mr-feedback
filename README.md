@@ -108,7 +108,7 @@ Then:
 /mr-feedback:check
 ```
 
-He compares what you've changed on this branch, committed or not, with the rules you've saved for the repo and its team. For each conflict he shows the line, the rule, why your team cares and who asked for it on which PR. He checks nothing else: no bug hunting and no rules of his own.
+He compares what you've changed on this branch, committed or not, with the rules you've saved for the repo and its team. For each conflict he shows the line, the rule, why your team cares and who asked for it on which PR. He checks nothing else: no bug hunting and no rules of his own. Add `--review` and he also runs Claude Code's code review on the same changes, with your rules and its bugs in one report.
 
 It's a report. He fixes only what you agree to, doesn't commit it and never blocks you. If a rule looks out of date, he says so and offers to reword or retire it.
 
