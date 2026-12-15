@@ -2,6 +2,11 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.16.2, 15 December 2026
+
+- When a review comment asks for several things and part of it is yours to do, such as updating a page outside the repo, `respond` no longer drafts a reply that says that part is done. The reply claims only what was changed, and the status tells you what's left, with the words to add once you've done it. Found while using it on a real project.
+- When `respond` asks one closing question that covers a fix, a push and sending the replies, it now still lets you pick which replies to send by number.
+
 ## 0.16.1, 15 December 2026
 
 - Each skill's description now opens with one short sentence, so the slash command menu, such as the one in VS Code, shows a clear preview instead of a long block of text. What the skills do is unchanged.

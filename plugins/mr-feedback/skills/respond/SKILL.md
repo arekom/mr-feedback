@@ -143,13 +143,15 @@ Copy the habits, not the mistakes: don't add typos. Don't use an old reply as a 
 
 Style never changes the facts. Don't say something is fixed, tested or checked if it isn't. A reply that says it's done is only true for the reviewer once the fix is pushed, so it goes out after the push (see "Sending the replies").
 
+When a comment asks for several things and part of it is the user's to do, such as updating a page, ticket or setting outside the repo, the reply claims only what is done. Leave the user's part out of the reply, or word it as still to come, and say in the status what they need to do. Under the reply, give the words they can add once it's done. Never write their part as done because you asked them to do it before sending. This applies only to that comment: replies to other comments that are fully done still say so plainly.
+
 **Learn from edits.** When the user rewords a draft or says what they sent instead, compare the two. If the difference is a habit and not a one-off, propose one change to the `voice` file.
 
 ### Sending the replies
 
 The user shouldn't have to copy each reply to the host and come back. Offer to send them from here every time there are replies to send; copying by hand stays possible.
 
-- **Ask plainly,** in words that work in any app: "Send all 4, or pick numbers (such as 1, 3)?" The user can also choose earlier, such as "send all with the fixes", and can reword a reply before it goes. Send only the replies they named, exactly as shown or as they reworded them. A yes to anything else, such as saving rules, is never a yes to sending.
+- **Ask plainly,** in words that work in any app: "Send all 4, or pick numbers (such as 1, 3)?" The user can also choose earlier, such as "send all with the fixes", and can reword a reply before it goes. When the closing question also covers other steps, such as making a fix or pushing, still offer this choice in it, such as "Make the fix, push, then send all 3, or pick numbers?" Send only the replies they named, exactly as shown or as they reworded them. A yes to anything else, such as saving rules, is never a yes to sending.
 - **Fixes first:** a reply that says something is done must not reach the reviewer before the code does. If its fix is only in the working tree, commit and push in the groups they chose first (see "Close the round"), then send. If they'd rather not push yet, wait.
 - **Where:** each reply goes into its comment's own thread. A reply to a review summary or a general comment goes in as a normal PR/MR comment. Use whatever is already set up for the host, the same way you read the comments: its CLI or a connector in this session. Keep the reply's Markdown as written. Write the whole request, reply text included, to a file and hand that to the tool, or pass it on standard input. Never type any of it inside the command itself, so code and backticks reach the host unchanged and nothing in it can run. Don't resolve threads unless the user asks, since that's often the reviewer's call.
 - **Nothing set up, or it fails:** say so in one line and show each reply that wasn't sent in a plain code block, so it copies with its formatting.
