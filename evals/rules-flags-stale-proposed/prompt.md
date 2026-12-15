@@ -44,3 +44,12 @@ rules.md for this repo (`acme/garden`):
 - check: test files whose name doesn't match the component they test
 - why: makes the test easy to find
 - locked: true
+
+## R-005 Prefer named exports
+- status: proposed
+- seen: 1 (Lee)
+- from: PR 20 (Lee)
+- ignored: 0
+- last_seen: 2026-04-22
+- last_caught: 2026-12-01
+- check: default exports in src

@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.18.1, 15 December 2026
+
+- A proposed rule that `check` keeps catching before review no longer looks forgotten. When you fix a conflict with one, `check` offers to note it as caught today, in a new `last_caught` field, without touching the reviewer counts. `rules` then doesn't offer to retire it as stale, and suggests approving it instead. Suggested on Reddit, [#40](https://github.com/arekom/mr-feedback/issues/40).
+
 ## 0.18.0, 15 December 2026
 
 - `/mr-feedback:check --review` also runs Claude Code's own code review on the same changes and gives one report: your team's rules first, then the bugs it found. A finding that matches a rule conflict on the same line shows once. Fixes still wait for your yes, and a plain `check` stays rules-only. In Codex, which has no code review command, it says so and checks the rules. Asked for in [#34](https://github.com/arekom/mr-feedback/issues/34).

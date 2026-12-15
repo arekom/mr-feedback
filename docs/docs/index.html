@@ -177,6 +177,7 @@ Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code
 <tr><td><code>from</code></td><td>The PRs it came from. Rules saved before 0.8.0 may not have this.</td></tr>
 <tr><td><code>ignored</code></td><td>How often it came up and you chose not to act on it</td></tr>
 <tr><td><code>last_seen</code></td><td>When a reviewer last raised it</td></tr>
+<tr><td><code>last_caught</code></td><td>When <code>check</code> last caught a proposed rule before review, after your OK. <code>rules</code> doesn’t offer to retire those as stale.</td></tr>
 <tr><td><code>check</code></td><td>What to look for in a diff</td></tr>
 <tr><td><code>why</code></td><td>The reason behind it</td></tr>
 <tr><td><code>locked</code></td><td>Optional. Add <code>locked: true</code> yourself, or ask for it, and it won’t suggest dropping the rule.</td></tr></tbody></table>
