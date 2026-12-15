@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 <link rel="stylesheet" href="demo.css?v=27">
 </head>
 <body>
@@ -103,11 +103,7 @@ Components that fetch on their own are a pain to test.</pre></div></li>
         <h3>Before your next PR</h3>
         <p class="run"><code>/mr-feedback:check</code></p>
         <p class="note">Flags changes that go against your saved rules and shows why the rule exists, who asked for it and on which PR. No bug hunting on its own; it fixes only what you agree to.</p>
-      </div>
-      <div class="cmdset">
-        <h3>Plus Claude’s code review</h3>
-        <p class="run"><code>/mr-feedback:check --review</code></p>
-        <p class="note">Also runs Claude Code’s own <code>/code-review</code> on the same changes. Your team’s rules and its bugs in one report, duplicates merged.</p>
+        <p class="note plus"><span class="tag">+ Claude’s code review</span> Add <code>--review</code> and it also runs Claude Code’s own <code>/code-review</code> on the same changes: your team’s rules and its bugs in one report, duplicates merged.</p>
       </div>
       <div class="cmdset">
         <h3>Reviewing someone else’s PR</h3>

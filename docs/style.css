@@ -135,3 +135,6 @@ main:not(.docs) .row h2::before { content: counter(sec, decimal-leading-zero); d
 .article pre { margin: 18px 0; padding: 18px 20px; overflow-x: auto; background: var(--code-bg); border: 1px solid var(--code-line); font-size: 14px; line-height: 1.65; }
 .article pre code { font-size: inherit; overflow-wrap: normal; }
 .article .btn { margin-top: 4px; }
+.note.plus { margin-top: 14px; }
+.plus .tag { display: inline-block; margin-right: 8px; padding: 2px 9px; background: var(--red); color: #fff; font-weight: 700; font-size: 15px; letter-spacing: -.01em; }
+.plus code { white-space: nowrap; }
