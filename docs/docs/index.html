@@ -114,8 +114,11 @@ Fix it, or leave it this time?</code></pre>
 <h3>On someone else’s PR</h3>
 <p>Add the link, or check out the branch and say whose it is. It drafts review comments in your writing style, each with the reason behind it, and leaves the code alone. Pick the ones you want and it posts them on the right lines as one review, or copy them yourself. It never approves the PR or requests changes.</p>
 <pre tabindex="0"><code>/mr-feedback:check &lt;PR link&gt;</code></pre>
+<h3>With a code review</h3>
+<p>Add <code>--review</code> to also run Claude Code’s own code review on the same changes. You get one report: your team’s rules first, then the bugs the code review found. Where both flag the same line for the same reason, it shows once. Fixes still wait for your yes. It takes longer and uses more of your Claude usage than a plain check, and Codex doesn’t have it, so there you get the rules part only.</p>
+<pre tabindex="0"><code>/mr-feedback:check --review</code></pre>
 <h3>What it doesn’t do</h3>
-<p>It doesn’t run by itself, look for bugs or block anything. If no saved rule covers a problem, it won’t mention it, so it doesn’t replace a review, a linter or your tests.</p></div></div>
+<p>It doesn’t run by itself, look for bugs or block anything. If no saved rule covers a problem, it won’t mention it, so it doesn’t replace a review, a linter or your tests. For bugs, add <code>--review</code>.</p></div></div>
     <div class="row" id="rules-command"><h2><code>/mr-feedback:rules</code></h2><div class="doc"><p class="lead">Run it to see the rules saved for the repo you’re in, or to change one.</p>
 <div class="cmd"><code>/mr-feedback:rules</code><button class="copy" type="button">Copy</button></div>
 <h3>What it shows</h3>
