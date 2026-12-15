@@ -1,6 +1,6 @@
 ---
 name: check
-description: Check the changes on the current branch against the rules saved from earlier code reviews and the rules shared in the repo, before opening a pull/merge request. Reports which saved rule a change conflicts with, where and why the team cares, and fixes nothing without the user's OK. On someone else's PR/MR it drafts review comments in the user's style instead, and posts the ones they pick. Use when the user wants to check their changes against their team's rules, asks whether a reviewer would flag something they've been told before, or wants to review a colleague's PR using those rules. It is not a general code review.
+description: Check your branch against your team's review rules before opening a PR. Compares the changes on the current branch with the rules saved from earlier code reviews and the rules shared in the repo, and reports which saved rule a change conflicts with, where and why the team cares, and fixes nothing without the user's OK. On someone else's PR/MR it drafts review comments in the user's style instead, and posts the ones they pick. Use when the user wants to check their changes against their team's rules, asks whether a reviewer would flag something they've been told before, or wants to review a colleague's PR using those rules. It is not a general code review.
 ---
 
 # Mr. Feedback: check

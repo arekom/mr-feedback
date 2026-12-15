@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.16.1, 15 December 2026
+
+- Each skill's description now opens with one short sentence, so the slash command menu, such as the one in VS Code, shows a clear preview instead of a long block of text. What the skills do is unchanged.
+
 ## 0.16.0, 14 December 2026
 
 - Ask `rules` which rules repeat across your projects, and it points out the same rule saved separately in several of the team's repos, such as "keep API calls in hooks" in three of them, and offers to make it one team rule. It groups rules that mean the same thing however they're worded, keeps apart rules that only share a topic, and shows only repo names, rule ids and counts, never another repo's reviewers, PRs or client names. It only looks when you ask, only in the team folder above the repo, and changes nothing without your OK.

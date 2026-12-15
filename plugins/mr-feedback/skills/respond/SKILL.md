@@ -1,6 +1,6 @@
 ---
 name: respond
-description: Work through review comments on a pull/merge request. For each comment, quote it, draft a reply and link the file to change; make the fixes without committing; send the replies the user picks; then turn the comments into general, per-repo rules so later PRs repeat fewer of them. Use when the user shares review comments (screenshots, pasted text, or a PR/MR number or link) and wants to answer or address them, on any code host. Also use it to learn rules from several past or merged PRs at once, such as when joining a project midway.
+description: Answer review comments on a PR: draft replies, make the fixes and learn rules. For each comment on a pull/merge request, quote it, draft a reply and link the file to change; make the fixes without committing; send the replies the user picks; then turn the comments into general, per-repo rules so later PRs repeat fewer of them. Use when the user shares review comments (screenshots, pasted text, or a PR/MR number or link) and wants to answer or address them, on any code host. Also use it to learn rules from several past or merged PRs at once, such as when joining a project midway.
 ---
 
 # Mr. Feedback: respond
