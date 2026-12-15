@@ -132,7 +132,7 @@ There's no separate fee. He uses the Claude or OpenAI account you already work w
 
 ## Replies that sound like you
 
-He drafts replies the way you write them. He looks at your own earlier comments in the repo if your host's tool is set up, or you can paste 3 to 5 replies you've sent. He shows you what he noticed, such as length, tone and emoji, and saves it only if you agree.
+He drafts replies the way you write them. He looks at your own earlier comments in the repo if your host's tool is set up, or you can paste 3 to 5 replies you've sent. He shows you what he noticed, such as length, tone and emoji, and saves it only if you agree. If you'd rather give small, finished fixes a 👍 reaction than a reply, tell him once and he'll do that too, after your yes.
 
 The result is a short `voice.md` next to your rules. It describes habits and never quotes your messages. Edit it whenever you like. If you reword one of his drafts, tell him what you sent and he'll suggest an update.
 

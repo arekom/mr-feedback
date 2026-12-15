@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.17.0, 15 December 2026
+
+- `respond` can answer small, finished fixes with a 👍 reaction instead of a reply, if your writing style says you do that. Add the habit to your `voice` file or tell `respond` once. Reactions are sent like replies, only after your yes and after the push, and questions and push-backs always get words. A thread where you only reacted now counts as answered, so it isn't drafted again. If your code host can't add reactions, it offers a short text reply instead. Asked for in [#36](https://github.com/arekom/mr-feedback/issues/36).
+
 ## 0.16.2, 15 December 2026
 
 - When a review comment asks for several things and part of it is yours to do, such as updating a page outside the repo, `respond` no longer drafts a reply that says that part is done. The reply claims only what was changed, and the status tells you what's left, with the words to add once you've done it. Found while using it on a real project.
