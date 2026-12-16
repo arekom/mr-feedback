@@ -2,6 +2,20 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.18.2, 16 December 2026
+
+- `rules` no longer offers to approve a proposed rule just because `check` caught it recently. A catch keeps the rule from looking stale, but approving still takes a second reviewer or PR. Suggested on Reddit.
+- A review of how rules are counted and how the flows fit together found more gaps of the same kind, now fixed:
+  - `respond`'s end-of-round tidy-up uses the same test as `rules`, so it no longer offers to drop a rule `check` keeps catching, and it retires rules instead of deleting them.
+  - Your own comments, such as ones posted with `check`, no longer count as a reviewer raising a rule. A reviewer leaving the same note on several lines of one PR counts once, and a follow-up in a thread already counted isn't counted again.
+  - `check` no longer counts a rule as ignored when you leave it, so running it several times can't push a working rule towards retirement. Only declining a reviewer's comment counts.
+  - A retired rule you bring back because a reviewer raised it again counts that comment, so it isn't flagged as stale straight away.
+  - Exceptions work on your own rules, not just shared ones.
+  - `check` numbers its findings, so you can pick which to fix.
+  - Replies that say a fix is done wait until it's pushed, also when it's committed locally. "Send all" asks before committing.
+  - Re-running `check` on a colleague's PR doesn't post the same point twice.
+  - New rule ids don't clash with team rules.
+
 ## 0.18.1, 15 December 2026
 
 - A proposed rule that `check` keeps catching before review no longer looks forgotten. When you fix a conflict with one, `check` offers to note it as caught today, in a new `last_caught` field, without touching the reviewer counts. `rules` then doesn't offer to retire it as stale, and suggests approving it instead. Suggested on Reddit, [#40](https://github.com/arekom/mr-feedback/issues/40).

@@ -108,7 +108,7 @@ Fix it, or leave it this time?</code></pre>
 <h3>What you can do with a finding</h3>
 <ul>
 <li><b>Fix it.</b> It changes only what you agreed to and doesn’t commit.</li>
-<li><b>Leave it.</b> It offers to add an exception to the rule, or counts the rule as ignored this time.</li>
+<li><b>Leave it.</b> It offers to add an exception to the rule if the reason would come up again. Leaving it doesn’t count against the rule.</li>
 <li><b>Change the rule.</b> If it’s out of date, reword or retire it.</li>
 </ul>
 <h3>On someone else’s PR</h3>
@@ -175,7 +175,7 @@ Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code
 <tr><td><code>status</code></td><td><code>proposed</code> or <code>approved</code>. It suggests approving a rule once two reviewers, or two PRs, have raised it. Both kinds are checked, and proposed ones are marked as one reviewer’s view.</td></tr>
 <tr><td><code>seen</code></td><td>How often reviewers raised it, and who</td></tr>
 <tr><td><code>from</code></td><td>The PRs it came from. Rules saved before 0.8.0 may not have this.</td></tr>
-<tr><td><code>ignored</code></td><td>How often it came up and you chose not to act on it</td></tr>
+<tr><td><code>ignored</code></td><td>How often a reviewer raised it and you chose not to act on it</td></tr>
 <tr><td><code>last_seen</code></td><td>When a reviewer last raised it</td></tr>
 <tr><td><code>last_caught</code></td><td>When <code>check</code> last caught a proposed rule before review, after your OK. <code>rules</code> doesn’t offer to retire those as stale.</td></tr>
 <tr><td><code>check</code></td><td>What to look for in a diff</td></tr>
@@ -199,7 +199,7 @@ Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code
 <li><b>Changing them:</b> edit or delete a rule’s file in a PR, like any other change. Renaming a file changes the rule’s id. If he does the rename, your own link and mute move with it, but teammates’ don’t. When it checks someone else’s PR, it reads the shared rules from the base branch, so a PR that removes or loosens a rule is still checked against it.</li>
 </ul>
 <h3>Clearing out old rules</h3>
-<p>At the end of a round, it may suggest dropping rules you’ve ignored at least three times and as often as reviewers raised them, or proposed ones nobody has raised for three months. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
+<p>At the end of a round, it may suggest retiring rules you’ve ignored at least three times and as often as reviewers raised them, or proposed ones nobody has raised for three months and <code>check</code> hasn’t caught lately. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
     <div class="row" id="files"><h2>Files</h2><div class="doc"><p>Everything is plain Markdown in your home folder, outside your repos. The one exception is <a href="#shared">shared rules</a>, which live in the repo.</p>
 <pre tabindex="0"><code>~/mr-feedback/
   voice.md                       how you write
