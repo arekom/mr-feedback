@@ -70,7 +70,7 @@ The commands start with a dollar sign there: `$mr-feedback:respond`, `$mr-feedba
 
 - **In Codex:** run `codex plugin marketplace upgrade mr-feedback`, then start a new session.
 
-Your rules stay as they are. A new version can take up to an hour to reach Anthropic's directory.
+Your rules stay as they are. A new version reaches Anthropic's directory once the directory has reviewed it, usually within a day or two of the release.
 
 ## Use it
 
