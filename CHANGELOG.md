@@ -2,6 +2,26 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.19.0, 16 December 2026
+
+- Add a rule of your own: `/mr-feedback:rules add: no default exports, they're hard to rename`. It's saved as approved, since it's your decision, and nothing is saved without your OK.
+- Comments from an automated code reviewer, such as an AI review tool, now count like any reviewer's, so he's useful when you work solo. CI and tooling bots are still skipped.
+- His rules stand apart from your other instructions. He never treats your project's agent instructions, the assistant's memory or another tool's rules as his own, and never writes to them. If a rule and those instructions ask for opposite things, `check` and `respond` say so and let you choose, and `respond` no longer suggests saving a second copy of something they already say.
+- On a fork, or after a repo is renamed or moved, tell him which folder key to use and he can save it in that clone's local git settings. A repo with no remote is asked for its key once, not every session.
+- `respond` checks that the PR's branch is the one checked out before it changes code. If it isn't, it drafts the replies and leaves the code alone. You can also ask for replies only.
+- A question that needs an answer and no code change gets its own status, `no change`.
+- A suggested rule he isn't sure about is now marked Maybe, not Your call, so `your call` only ever means a reply that needs your decision.
+- New rule folders are all lowercase, so the same repo can't end up with two folders that differ only in capitals. A folder you already have with capitals keeps working.
+- A full audit of the three commands found places where they disagreed, now fixed:
+  - The test for retiring an ignored rule said two different things. It's now "ignored at least as often as reviewers raised it".
+  - A rule you shared on a branch that isn't merged yet is no longer reported as gone on other branches.
+  - When someone else's commits on your branch change shared rules, those rules are read from the base, and the rest of the run stays yours.
+  - `rules` no longer offers to link a team rule to a shared rule, which can't be done. It offers to move it to the repo first.
+  - A comment that matches both a rule in use and a retired copy counts for the one in use.
+  - Retired rules have one written form, new writing styles have a set place, and a review with no visible PR number is logged under one you give or the branch.
+  - The guarantees now say plainly that `respond` makes its fixes uncommitted before you answer, and logs the PR whether you say yes or no.
+- The paragraphs the three commands share are now checked on every push to be word for word the same, so they can't drift again.
+
 ## 0.18.2, 16 December 2026
 
 - `rules` no longer offers to approve a proposed rule just because `check` caught it recently. A catch keeps the rule from looking stale, but approving still takes a second reviewer or PR. Suggested on Reddit.

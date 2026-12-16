@@ -53,6 +53,26 @@ for f in sorted(plugin.rglob("*")):
     if f.is_file() and f.suffix not in (".md", ".json") and f.name != "LICENSE":
         problems.append(f"{f.relative_to(root)}: only Markdown, JSON and LICENSE belong in the plugin")
 
+# 2c. The three skills repeat the paragraphs on finding rules and on layout.
+# They must stay word for word the same, or the commands start to disagree.
+SAME = ["Repo key", "Shared rules", "Which copy", "Names in commands", "What a shared file holds",
+        "How they count", "Muted and linked", "Others wrote them", "Nothing else is a rule",
+        "Status", "Dividers", "Items", "Ids and code", "Files", "People"]
+copies = {}
+skills = sorted((plugin / "skills").glob("*/SKILL.md"))
+for f in skills:
+    for line in f.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"- \*\*([^*]+?):\*\* ", line)
+        if m and m.group(1) in SAME:
+            copies.setdefault(m.group(1), {})[f.parent.name] = line
+for label in SAME:
+    found = copies.get(label, {})
+    missing = [f.parent.name for f in skills if f.parent.name not in found]
+    if missing:
+        problems.append(f"shared paragraph \"{label}\" is missing from: {', '.join(missing)}")
+    elif len(set(found.values())) > 1:
+        problems.append(f"shared paragraph \"{label}\" differs between the skills: make it the same in all of them")
+
 # 3. Versions: both manifests and the newest changelog entry agree.
 versions = {}
 for rel in ("plugins/mr-feedback/.claude-plugin/plugin.json", ".codex-plugin/plugin.json"):

@@ -60,7 +60,7 @@
 <li><b>A reply for each open comment,</b> written the way you write, saying what was changed.</li>
 <li><b>Fixes in your working tree,</b> uncommitted, with a suggestion for how to group them into commits.</li>
 <li><b>Comments it disagrees with</b> or can’t decide on, marked as your call, with the reason.</li>
-<li><b>Suggested rules,</b> each new one marked Keep, Your call or Skip with a short reason, and a note when a comment repeats a rule you already have. They’re saved once you say yes.</li>
+<li><b>Suggested rules,</b> each new one marked Keep, Maybe or Skip with a short reason, and a note when a comment repeats a rule you already have. They’re saved once you say yes.</li>
 </ul>
 <p>When you say the round is done, it commits in the groups you picked and pushes.</p>
 <h3>Learning from past PRs</h3>
@@ -72,12 +72,12 @@
 <h3>Which rules to keep</h3>
 <table><thead><tr><th>Suggestion</th><th>When</th></tr></thead><tbody>
 <tr><td>Keep</td><td>It applies to other PRs, can be checked in code, and has something behind it: a clear reason, a helper the repo already has, or more than one reviewer or PR</td></tr>
-<tr><td>Your call</td><td>It may be one reviewer’s taste, it conflicts with a rule or the existing code, or the comment was hard to read</td></tr>
+<tr><td>Maybe</td><td>It may be one reviewer’s taste, it conflicts with a rule or the existing code, or the comment was hard to read</td></tr>
 <tr><td>Skip</td><td>It’s a one-off, too vague to check, or already covered by your linter</td></tr></tbody></table>
 <p>Each rule starts with a circle for how it would be saved, in the same colours as <code>/mr-feedback:rules</code>: green for approved, yellow for proposed, white for not saved. A rule from one reviewer is saved as proposed, so it’s yellow even when it says Keep. When a repeat brings a proposed rule to a second reviewer or PR, it suggests approving it.</p>
 <p>It ends with a question that names what it would save, approvals included. Say yes to save exactly that, or change any of it. A comment that repeats a saved rule isn’t marked, it’s added to that rule’s count.</p>
 <h3>On a PR you’ve already answered</h3>
-<p>It won’t draft replies you don’t need. It checks that the fixes you promised are in the code, then goes to the rules. Running it twice on the same PR doesn’t count anything twice. It handles one PR at a time, so to catch up on old reviews, run it on each one.</p>
+<p>It won’t draft replies you don’t need. It checks that the fixes you promised are in the code, then goes to the rules. Running it twice on the same PR doesn’t count anything twice. To catch up on old reviews, see <em>Learning from past PRs</em> above.</p>
 <h3>On a long review</h3>
 <p>The answer stays short however many comments there are. It shows up to five new rules in full, the ones with the most behind them first, and lists the rest by name so you can ask for any of them. Its question still covers all of them. Each rule is one idea: if a comment raises two things to check, you get two rules.</p>
 <h3>On someone else’s PR</h3>
@@ -157,11 +157,12 @@ Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code
 <p>With more than 15 rules in a list, it shows the 15 that matter most, starting with the ones waiting for a decision, and tells you how many more there are. Ask for any of them by id, name or topic, or for the whole list.</p>
 <h3>What you can ask for</h3>
 <pre tabindex="0"><code>/mr-feedback:rules tests
+/mr-feedback:rules add: no default exports, they're hard to rename
 /mr-feedback:rules move R-001 to the team
 /mr-feedback:rules share R-001
 /mr-feedback:rules which rules repeat across my projects?
 /mr-feedback:rules retire R-002, the linter does it now</code></pre>
-<p>You can edit, approve, lock, move, share, mute, retire or bring back a rule. It shows you the change first and saves it only if you agree. If the id is already used where the rule is going, it gets a new one.</p></div></div>
+<p>You can add a rule of your own, and edit, approve, lock, move, share, mute, retire or bring back one. A rule you add is saved as approved, since it’s your decision. It shows you the change first and saves it only if you agree. If the id is already used where the rule is going, it gets a new one.</p></div></div>
     <div class="row" id="rules"><h2>Rules</h2><div class="doc"><h3>What a rule looks like</h3>
 <pre tabindex="0"><code>## R-001 Keep API calls in hooks
 - status: approved
@@ -208,7 +209,7 @@ Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code
     &lt;repo&gt;/
       rules.md                   rules for one repo
       history.md                 PRs already counted</code></pre>
-<p>The folders follow your repo’s <code>origin</code> address. If there isn’t one, you’re asked for a name. Only files for the repo you’re in are opened, plus <code>voice.md</code>.</p>
+<p>The folders follow your repo’s <code>origin</code> address. If there isn’t one, you’re asked for a name. On a fork, or after a repo is renamed or moved, tell it which key to use and it can save it in that clone’s local git settings, so you’re asked once. These files are the only rules it uses: it never treats your project’s agent instructions or the assistant’s memory as rules, and never writes to them. Only files for the repo you’re in are opened, plus <code>voice.md</code>.</p>
 <h3>Writing style</h3>
 <p><code>voice.md</code> describes habits such as length, tone and punctuation, and never quotes you. It comes from your own earlier comments in the repo if your code host’s tool is set up, or from three to five replies you paste. You approve it before it’s saved. If you reword a draft, say what you sent and it’ll suggest an update.</p>
 <p>If you’d rather give small, finished fixes a thumbs-up than a reply, add that habit to <code>voice.md</code>, or tell <code>respond</code> once. Those comments then get a 👍 reaction, sent like a reply: after your yes and after the push. Questions and push-backs always get words, and a thread where you only reacted counts as answered on the next run.</p>
