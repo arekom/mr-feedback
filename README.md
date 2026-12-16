@@ -91,7 +91,7 @@ Add the review in any of these forms:
 Then:
 
 1. **Check his work.** Each comment gets a fix where it makes sense, and a reply that says what he changed. Nothing is committed yet.
-2. **Pick the rules to keep.** He proposes general rules based on the comments and points out repeats. Each new one comes with a suggestion (Keep, Your call or Skip) and a short reason. He saves only the ones you agree to.
+2. **Pick the rules to keep.** He proposes general rules based on the comments and points out repeats. Each new one comes with a suggestion (Keep, Maybe or Skip) and a short reason. He saves only the ones you agree to.
 3. **Push and send.** Say "commit, push and send all", or pick replies by number. He commits in the groups you choose, pushes, then posts each reply in its own thread, so you never leave the chat. He sends only the replies you pick, and never before the fix they talk about is pushed. You can still copy them by hand.
 
 **Joining a project midway?** Ask him to learn from past PRs, such as "learn from the last 20 merged PRs", or give him several links. He reads them without replying or changing code, groups the comments that keep coming up into rules, and saves nothing until you agree. Each PR is logged, so it's never counted twice.
@@ -148,7 +148,7 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 ```
 
 - A rule is saved for the repo unless you say it's for the whole team. When two of your rules conflict, the one closest to the repo wins. A shared rule beats both.
-- The folders follow your repo's `origin` address. On a fork, or after a repo is renamed or moved, tell him which key to use and he can save it in that clone's local git settings, so you're asked once.
+- The folders follow your repo's `origin` address. New folders are all lowercase, and a folder you already have with capitals keeps working. On a fork, or after a repo is renamed or moved, tell him which key to use and he can save it in that clone's local git settings, so you're asked once.
 - These files are the only rules he uses. He never treats `CLAUDE.md`, `AGENTS.md`, the assistant's memory or another tool's rules as his own, and never writes to them. If a rule and those instructions ask for opposite things, he says so and lets you choose.
 - Both files are private to you. A team rule covers all of that team's repos, but your teammates can't see it.
 - He reads only the files for the repo you're in. The one exception is when you ask which rules repeat across your projects: then he reads the rules of the other repos in the same team folder, and nothing outside it.

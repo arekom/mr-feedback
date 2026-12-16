@@ -10,6 +10,8 @@ What changed in each version of Mr. Feedback. The newest is at the top.
 - On a fork, or after a repo is renamed or moved, tell him which folder key to use and he can save it in that clone's local git settings. A repo with no remote is asked for its key once, not every session.
 - `respond` checks that the PR's branch is the one checked out before it changes code. If it isn't, it drafts the replies and leaves the code alone. You can also ask for replies only.
 - A question that needs an answer and no code change gets its own status, `no change`.
+- A suggested rule he isn't sure about is now marked Maybe, not Your call, so `your call` only ever means a reply that needs your decision.
+- New rule folders are all lowercase, so the same repo can't end up with two folders that differ only in capitals. A folder you already have with capitals keeps working.
 - A full audit of the three commands found places where they disagreed, now fixed:
   - The test for retiring an ignored rule said two different things. It's now "ignored at least as often as reviewers raised it".
   - A rule you shared on a branch that isn't merged yet is no longer reported as gone on other branches.
