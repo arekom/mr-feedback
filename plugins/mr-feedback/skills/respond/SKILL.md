@@ -114,7 +114,7 @@ Put these under a `## Replies` heading. For each comment that needs a reply, wri
 
 Make the fixes in the working tree before you write this section, so each reply and status says what was actually done. **Don't commit.** If the user later undoes a fix or turns down a `your call`, redraft that reply and status before anything is sent, and offer to add one to the matching rule's `ignored` count.
 
-**Replies only:** when the user asks for replies without code changes, such as a dry run, or the fixes can't go into this branch, change nothing. A comment that needs a change is then `not changed`, with what would change in a few words, and its reply says what will change, not that it's done. Keep `your call` for the comments that would be `your call` anyway.
+**Replies only:** when the user asks for replies without code changes, such as a dry run, or the fixes can't go into this branch, change nothing. A comment that needs a change is then `not changed`, with what would change in a few words, and its reply says what will change, not that it's done. Keep `your call` for the comments that would be `your call` anyway. Nothing else changes: still offer to send the replies, all or by number, and go on to "Learn".
 
 After the replies, add one line offering to send them, such as "I can post these replies for you once the fixes are pushed: say send all, or pick numbers." Leave it out when there's no host to post to, as with a screenshot or pasted text. Then, after a divider, list what you changed under a `## Changes` heading, one short line per file, and suggest how to group them into commits, each with a message in the repo's commit style. Leave this section out if nothing changed.
 
