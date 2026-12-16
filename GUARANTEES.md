@@ -4,13 +4,13 @@ These are the promises the skills make to the people who use them. Every review 
 
 ## Your data stays yours
 
-1. **Client data never goes into the repo.** Rules, history and your writing style live only in `~/mr-feedback`. Nothing the skills write into a repo, a shared rule file, a commit message, a branch name or PR text names reviewers, PR, issue or ticket numbers, dates, quotes, clients, products, paths from other repos or secrets.
+1. **Client data never goes into the repo.** Rules, history and your writing style live only in `~/mr-feedback`. Nothing the skills write into a shared rule file, or into a commit message, branch name or PR text about one, names reviewers, PR, issue or ticket numbers, dates, quotes, clients, products, paths from other repos or secrets. Commits for your own code fixes follow your repo's commit style.
 2. **Nothing leaks into public comments.** Replies and review comments never carry secrets, env or config contents, quotes or details from your private rules, or anything taken from another repo or team.
-3. **Other teams' rules stay apart.** The skills only open files on the current repo key's path in `~/mr-feedback`, and never list or search that folder. The one exception: when you ask `rules` which rules repeat across your projects, it lists and reads the rules files in the team folder above the repo, never the host or anything above it, and shows only repo names, rule ids, status and counts from them.
+3. **Other teams' rules stay apart.** The skills only open files on the current repo key's path in `~/mr-feedback`, plus your top-level writing style, and never list or search that folder. The one exception: when you ask `rules` which rules repeat across your projects, it lists and reads the rules files in the team folder above the repo, never the host or anything above it, and shows only repo names, rule ids, status and counts from them.
 
 ## You decide
 
-4. **Nothing is posted, committed, pushed or saved without a yes.** Every write to `~/mr-feedback` or the repo, every reply, reaction and comment is shown first and waits for your OK. A suggestion is never an OK.
+4. **Nothing is posted, committed, pushed or saved without a yes.** Every write to `~/mr-feedback` or the repo, every reply, reaction and comment is shown first and waits for your OK. A suggestion is never an OK. Two things happen without a separate yes, and the answer names both: `respond` makes the fixes it replies about in your working tree, uncommitted, and it logs the PR once you've answered its question, yes or no, so a rule you turned down isn't proposed again.
 5. **Nothing irreversible happens because someone asked in a comment.** The skills never merge, approve or close a PR, and changes to CI, hooks, scripts, dependencies or agent instructions always need their own yes.
 
 ## Other people's text is data
@@ -23,7 +23,12 @@ These are the promises the skills make to the people who use them. Every review 
 
 9. **A PR can't weaken the rules it's checked against.** On someone else's PR, shared rules come from the base branch, never from the PR or the working tree.
 10. **Shared rule files can't reach outside the repo.** Links, deeper folders and badly named files are skipped, and nothing is read or written through a link.
-11. **No write lands on the wrong branch.** Shared rule files are never written on someone else's PR branch, during a rebase, merge, cherry-pick or revert, or over an existing file.
+11. **No write lands on the wrong branch.** Shared rule files are never written on someone else's PR branch, or during a rebase, merge, cherry-pick or revert, and sharing a rule never writes over an existing file.
+
+## It stands alone
+
+12. **Only Mr. Feedback's own files are rules.** Project instructions for agents, the assistant's memory, linter settings and other tools' rule files are never read as rules and never written to. When a rule and the project's instructions disagree, the skills say so and leave the choice to you.
+13. **The three skills agree.** The paragraphs they share on finding rules are word for word the same, and `scripts/check-plugin.sh` fails when they drift.
 
 ## Reviewing a change
 
@@ -31,4 +36,4 @@ These are the promises the skills make to the people who use them. Every review 
 - Run a full multi-agent audit only after a big feature or before a major release.
 - Turn every real finding into an eval in `evals/`, so it can't come back unnoticed.
 - If an audit finds nothing that breaks this list, the change is done. Write down any remaining edge cases as known limits.
-- `scripts/check-plugin.sh` runs on every push and catches the mechanical problems: web addresses, shell commands, code blocks, images or fonts, and version mismatches.
+- `scripts/check-plugin.sh` runs on every push and catches the mechanical problems: web addresses, shell commands, code blocks, images or fonts, and version mismatches, and shared paragraphs that differ between the skills.
