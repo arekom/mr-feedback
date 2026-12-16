@@ -122,11 +122,11 @@ Fix it, or leave it this time?</code></pre>
     <div class="row" id="rules-command"><h2><code>/mr-feedback:rules</code></h2><div class="doc"><p class="lead">Run it to see the rules saved for the repo you’re in, or to change one.</p>
 <div class="cmd"><code>/mr-feedback:rules</code><button class="copy" type="button">Copy</button></div>
 <h3>What it shows</h3>
-<p>Project rules first, then team rules, then rules shared in the repo. Your own rules show how often each has come up and who raised it. It also points out rules that disagree and rules with no reason saved. Tell it why one matters and it saves the reason, so <code>check</code> can explain it next time.</p>
-<pre tabindex="0"><code>5 rules for this repo: 3 project, 2 team.
+<p>Your rules for this repo first, then your rules for all of that owner’s repos, then the rules shared with your team. Your own rules show how often each has come up and who raised it. It also points out rules that disagree and rules with no reason saved. Tell it why one matters and it saves the reason, so <code>check</code> can explain it next time.</p>
+<pre tabindex="0"><code>5 rules for this repo: 3 yours for this repo, 2 yours for all acme repos.
 
-<b>Project rules · 3</b>
-~/mr-feedback/github.com/acme/shop/rules.md
+<b>Your rules for this repo · 3</b>
+~/mr-feedback/github.com/acme/shop/rules.md, private to you
 
 🟢 <code>R-001</code> <b>Keep API calls in hooks</b>
 approved · raised 3 times, by Kim and Lee
@@ -136,8 +136,8 @@ Flags fetch calls inside a component.
 
 ---
 
-<b>Team rules · 2</b>
-~/mr-feedback/github.com/acme/rules.md, for every repo in acme
+<b>Your rules for all acme repos · 2</b>
+~/mr-feedback/github.com/acme/rules.md, private to you
 …</code></pre>
 <h3>Rules that repeat across repos</h3>
 <p>The same rule often gets saved separately in several of a team’s repos. Ask for it, and it compares your rules with the other repos in the same team folder and groups the ones that mean the same thing, however they’re worded. Rules on the same topic that ask for different things, such as hooks versus a services folder, stay apart.</p>
@@ -152,13 +152,13 @@ Looked in ~/mr-feedback/github.com/acme: 3 repos with rules.
 <code>admin</code> · <code>R-001</code> · proposed · raised once
 Flags components that call the network directly.
 
-Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code></pre>
-<p>It shows only repo names, rule ids and counts, never another repo’s reviewers, PRs or client names. It only looks when you ask, and never outside the team folder. Say yes and it shows the move first: one team rule, built from this repo’s copy, with the copies in the other repos retired. Nothing changes until you agree.</p>
+Make Keep API calls in hooks one rule for all your <code>github.com/acme</code> repos?</code></pre>
+<p>It shows only repo names, rule ids and counts, never another repo’s reviewers, PRs or client names. It only looks when you ask, and never outside that owner’s folder. Say yes and it shows the move first: one rule for all of them, built from this repo’s copy, with the copies in the other repos retired. Nothing changes until you agree.</p>
 <p>With more than 15 rules in a list, it shows the 15 that matter most, starting with the ones waiting for a decision, and tells you how many more there are. Ask for any of them by id, name or topic, or for the whole list.</p>
 <h3>What you can ask for</h3>
 <pre tabindex="0"><code>/mr-feedback:rules tests
 /mr-feedback:rules add: no default exports, they're hard to rename
-/mr-feedback:rules move R-001 to the team
+/mr-feedback:rules move R-001 to all my acme repos
 /mr-feedback:rules share R-001
 /mr-feedback:rules which rules repeat across my projects?
 /mr-feedback:rules retire R-002, the linter does it now</code></pre>
@@ -183,8 +183,8 @@ Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code
 <tr><td><code>why</code></td><td>The reason behind it</td></tr>
 <tr><td><code>locked</code></td><td>Optional. Add <code>locked: true</code> yourself, or ask for it, and it won’t suggest dropping the rule.</td></tr></tbody></table>
 <h3>Team and repo rules</h3>
-<p>A rule is saved for the repo unless you say it’s for the whole team. Both are used, and if two of them disagree, the one closer to the repo wins. A <a href="#shared">shared rule</a> beats both. To move a rule from one to the other, use <a href="#rules-command"><code>/mr-feedback:rules</code></a>.</p>
-<p>Both files are private to you. A team rule covers all of that team’s repos, but your teammates can’t see it. To give your team a rule, share it.</p>
+<p>A rule is saved for the repo unless you say it’s for all your repos under that owner. Both are used, and if two of them disagree, the one closer to the repo wins. A <a href="#shared">shared rule</a> beats both. To move a rule from one to the other, use <a href="#rules-command"><code>/mr-feedback:rules</code></a>.</p>
+<p>Both files are private to you, so teammates never see them. “Team” only ever means <a href="#shared">shared rules</a>. If you ask to move a rule “to the team”, it asks which you mean: your own rules for all those repos, or sharing it.</p>
 <h3 id="shared">Shared rules</h3>
 <p>Rules your team agrees on can live in the repo, one file per rule, so everyone gets them with a <code>git pull</code>:</p>
 <pre tabindex="0"><code>.mr-feedback/rules/a11y/label-icon-buttons.md
@@ -204,10 +204,10 @@ Make Keep API calls in hooks a team rule for <code>github.com/acme</code>?</code
     <div class="row" id="files"><h2>Files</h2><div class="doc"><p>Everything is plain Markdown in your home folder, outside your repos. The one exception is <a href="#shared">shared rules</a>, which live in the repo.</p>
 <pre tabindex="0"><code>~/mr-feedback/
   voice.md                       how you write
-  &lt;host&gt;/&lt;team&gt;/
-    rules.md                     rules for the whole team
+  &lt;host&gt;/&lt;owner&gt;/
+    rules.md                     yours, for all of that owner’s repos
     &lt;repo&gt;/
-      rules.md                   rules for one repo
+      rules.md                   yours, for one repo
       history.md                 PRs already counted</code></pre>
 <p>The folders follow your repo’s <code>origin</code> address. If there isn’t one, you’re asked for a name. On a fork, or after a repo is renamed or moved, tell it which key to use and it can save it in that clone’s local git settings, so you’re asked once. These files are the only rules it uses: it never treats your project’s agent instructions or the assistant’s memory as rules, and never writes to them. Only files for the repo you’re in are opened, plus <code>voice.md</code>.</p>
 <h3>Writing style</h3>

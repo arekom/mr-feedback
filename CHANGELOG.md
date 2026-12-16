@@ -2,6 +2,11 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.20.0, 16 December 2026
+
+- Clearer names for where a rule lives. What `rules` used to call "Project rules" and "Team rules" are both private to you, so they're now "Your rules for this repo" and "Your rules for all acme repos", named after the folder. "Team" now only means the rules shared in the repo, under "Shared with the team". Your files and folders don't change.
+- If you ask `rules` to move a rule "to the team", it asks which you mean: your own rules for all those repos, or sharing it with the team.
+
 ## 0.19.0, 16 December 2026
 
 - Add a rule of your own: `/mr-feedback:rules add: no default exports, they're hard to rename`. It's saved as approved, since it's your decision, and nothing is saved without your OK.
