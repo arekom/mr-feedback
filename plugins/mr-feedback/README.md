@@ -14,7 +14,7 @@ He has three commands. In Codex they start with a dollar sign instead of a slash
 
 **Reviewing someone else's PR:** run `/mr-feedback:check` with its link. He drafts comments in your writing style for anything that goes against your saved rules. Pick the ones to post and he posts them, or copy them yourself.
 
-**To see your rules:** run `/mr-feedback:rules`. He lists what's saved for the repo you're in, split into project and team rules. Ask him to add one of your own, or to edit, retire or move one, and he shows you the change before he saves it. Ask which rules repeat across your projects, and he points out the same rule saved in several of the team's repos and offers to make it a team rule.
+**To see your rules:** run `/mr-feedback:rules`. He lists what's saved for the repo you're in, split into your rules for this repo, your rules for all of that owner's repos and the rules shared with your team. Ask him to add one of your own, or to edit, retire or move one, and he shows you the change before he saves it. Ask which rules repeat across your projects, and he points out the same rule saved in several of your repos and offers to make it one rule for all of them.
 
 **Sharing rules with your team:** ask him to share a rule and he writes it into the repo as one small file, ready for you to commit. Teammates get it with their next pull, and his checks use it for everyone. Don't want one? Mute it, and only you stop seeing it.
 

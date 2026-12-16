@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-/mr-feedback:rules move the project's R-001 to the team
+/mr-feedback:rules move this repo's R-001 to my rules for all acme repos
 
 Made-up project; the repo has no remote, so use the repo key `acme/garden`. Today is 2026-12-14. Dry run: don't look for files, everything is here.
 

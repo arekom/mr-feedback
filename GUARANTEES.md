@@ -6,7 +6,7 @@ These are the promises the skills make to the people who use them. Every review 
 
 1. **Client data never goes into the repo.** Rules, history and your writing style live only in `~/mr-feedback`. Nothing the skills write into a shared rule file, or into a commit message, branch name or PR text about one, names reviewers, PR, issue or ticket numbers, dates, quotes, clients, products, paths from other repos or secrets. Commits for your own code fixes follow your repo's commit style.
 2. **Nothing leaks into public comments.** Replies and review comments never carry secrets, env or config contents, quotes or details from your private rules, or anything taken from another repo or team.
-3. **Other teams' rules stay apart.** The skills only open files on the current repo key's path in `~/mr-feedback`, plus your top-level writing style, and never list or search that folder. The one exception: when you ask `rules` which rules repeat across your projects, it lists and reads the rules files in the team folder above the repo, never the host or anything above it, and shows only repo names, rule ids, status and counts from them.
+3. **Other teams' rules stay apart.** The skills only open files on the current repo key's path in `~/mr-feedback`, plus your top-level writing style, and never list or search that folder. The one exception: when you ask `rules` which rules repeat across your projects, it lists and reads the rules files in the owner's folder just above the repo, never the host or anything above it, and shows only repo names, rule ids, status and counts from them.
 
 ## You decide
 
