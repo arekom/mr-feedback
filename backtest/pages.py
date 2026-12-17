@@ -18,8 +18,8 @@ HAT = '<svg viewBox="-104 -72 208 98" aria-hidden="true"><g class="tip"><g fill=
 
 # Totals over the 10 projects.
 T = {k: sum(D[p["key"]][k] for p in P) for k in ("comments", "feedback", "said", "cs_said", "cf_said")}
-checked = sum(r["hand_check"] == "match checked by hand" for r in ROWS)
-removed = sum(r["hand_check"].startswith("removed") for r in ROWS)
+checked = sum(r["second_check"] == "match checked, held up" for r in ROWS)
+removed = sum(r["second_check"].startswith("removed") for r in ROWS)
 BOT_TOTAL = sum(b["bot"] for b in BOTS.values())
 BOT_PROJECTS = len(BOTS)
 
@@ -94,8 +94,8 @@ for i, p in enumerate(P):
     said, fb, css, cfs, nd = d["said"], d["feedback"], d["cs_said"], d["cf_said"], d.get("said_nondiff", 0)  # not recorded for the first runs
     big = f"{pc(said, fb)}%"
     nxt = P[(i + 1) % len(P)]
-    gone = [r for r in ROWS if r["project"] == p["repo"] and r["hand_check"].startswith("removed")]
-    mine = sum(r["project"] == p["repo"] and r["hand_check"] != "" for r in ROWS)
+    gone = [r for r in ROWS if r["project"] == p["repo"] and r["second_check"].startswith("removed")]
+    mine = sum(r["project"] == p["repo"] and r["second_check"] != "" for r in ROWS)
     rows_html.append(f'<tr><th scope="row"><a href="{slug}/">{esc(name)}</a><span>{esc(p["lang"])}</span></th>'
                      f'<td>{fb}</td><td><b class="red">{big}</b> <span>{said} of {fb}</span></td>'
                      f'<td><b class="green">{css}</b> <span>of {said}</span></td><td><b class="green">{cfs}</b> <span>of {said}</span></td></tr>')
@@ -108,8 +108,8 @@ for i, p in enumerate(P):
         cmp = f"Here the rules learned on Fable caught more."
     else:
         cmp = "Here both caught the same number."
-    hand = (f"Every match was then read by hand. {plural(len(gone), 'match')} didn’t hold up and {'was' if len(gone) == 1 else 'were'} removed."
-            if gone else ("Every match was then read by hand, and " + ("it held up." if mine == 1 else "both held up." if mine == 2 else f"all {mine} held up."))) if mine else "No rule matched, so there was nothing to check by hand."
+    hand = (f"Claude then read every match again, one at a time, in a separate pass from the judges. {plural(len(gone), 'match')} didn’t hold up and {'was' if len(gone) == 1 else 'were'} removed."
+            if gone else ("Claude then read every match again, one at a time, in a separate pass from the judges, and " + ("it held up." if mine == 1 else "both held up." if mine == 2 else f"all {mine} held up."))) if mine else "No rule matched, so there was nothing to check by hand."
     body = f"""<section class="hero">
   <p class="crumb soft"><a href="../">Use cases</a> / {esc(name)}</p>
   <h1><span class="red">{big}</span> of what {esc(name)}’s reviewers asked for had been asked&nbsp;before.</h1>
@@ -168,7 +168,7 @@ index = f"""<section class="hero">
     <div class="fig"><b class="red">{said_pct}%</b><span>of change requests had been asked before ({T['said']} of {T['feedback']})</span></div>
     <div class="fig"><b class="green">{pc(T['cs_said'], T['said'])}%</b><span>of those repeats caught with rules learned on Sonnet ({T['cs_said']})</span></div>
     <div class="fig"><b class="green">{pc(T['cf_said'], T['said'])}%</b><span>caught with rules learned on Fable ({T['cf_said']})</span></div>
-    <div class="fig"><b>{num(T['comments'])}</b><span>review comments from people, every match read by hand</span></div>
+    <div class="fig"><b>{num(T['comments'])}</b><span>review comments from people, every match checked one by one</span></div>
   </div>
 </section>
 <section id="projects">

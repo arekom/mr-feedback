@@ -1,4 +1,4 @@
-"""Final numbers from the one-pass judging: stats, cumulative series, data file, matches to check by hand, stability check.
+"""Final numbers from the one-pass judging: stats, cumulative series, data file, matches to check one by one, stability check.
 usage: final.py [project ...]  (default: all; the named projects replace theirs in results/, the rest are kept)"""
 import csv, json, os, re, sys
 from collections import Counter
@@ -61,7 +61,7 @@ for n, repo in ((n, REPO[n]) for n in RUN):
                 if hf: per_f[rf] = per_f.get(rf, 0) + 1
             rows.append({"project": repo, "pr": p["number"], "merged": p["mergedAt"][:10], "kind": kind, "comment_url": url,
                          "asks_for_change": fb, "asked_before": said,
-                         "caught_by_sonnet_rule": rs if hs else "", "caught_by_fable_rule": rf if hf else "", "hand_check": ("removed: match did not hold up" if url in EXCLUDE else ("match checked by hand" if (hs or hf) else ""))})
+                         "caught_by_sonnet_rule": rs if hs else "", "caught_by_fable_rule": rf if hf else "", "second_check": ("removed: match did not hold up" if url in EXCLUDE else ("match checked, held up" if (hs or hf) else ""))})
             if (hs or hf):
                 audit.append((n, url, rs if hs else None, rf if hf else None, i["text"]))
         tot += fb_pr; ls += ls_pr; lf += lf_pr
@@ -98,12 +98,15 @@ json.dump(bots, open("results/bots.json", "w"), indent=1)
 # Keep other projects' rows, in REPO order.
 done = {REPO[n] for n in RUN}
 old = list(csv.DictReader(open("results/comments.csv"))) if os.path.exists("results/comments.csv") else []
+for r in old:  # rows written before the column was renamed
+    if "hand_check" in r:
+        v = r.pop("hand_check"); r["second_check"] = "match checked, held up" if v == "match checked by hand" else v
 order = list(REPO.values())
 allrows = sorted([r for r in old if r["project"] not in done] + rows, key=lambda r: order.index(r["project"]))
 with open("results/comments.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(allrows)
-# Every match, to read by hand; ones that don't hold up go in EXCLUDE.
+# Every match, to read one by one; ones that don't hold up go in EXCLUDE.
 with open("matches.md", "w") as f:
     for n, url, rs, rf, text in audit:
         f.write(f"### {n} {url}\nS: {rs}  F: {rf}\n{text[:700]}\n\n")
-print("csv rows:", len(allrows), "| matches to check by hand:", len(audit))
+print("csv rows:", len(allrows), "| matches to check one by one:", len(audit))

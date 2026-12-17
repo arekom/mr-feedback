@@ -1,4 +1,4 @@
-project,pr,merged,kind,comment_url,asks_for_change,asked_before,caught_by_sonnet_rule,caught_by_fable_rule,hand_check
+project,pr,merged,kind,comment_url,asks_for_change,asked_before,caught_by_sonnet_rule,caught_by_fable_rule,second_check
 django/django,22277,2026-11-11,review,https://github.com/django/django/pull/22277#pullrequestreview-5862709341,False,False,,,
 django/django,22250,2026-11-12,review,https://github.com/django/django/pull/22250#pullrequestreview-5859568085,False,False,,,
 django/django,22255,2026-11-12,line,https://github.com/django/django/pull/22255#discussion_r4515304489,True,False,,,
@@ -11,20 +11,20 @@ django/django,22235,2026-11-13,review,https://github.com/django/django/pull/2223
 django/django,22235,2026-11-13,review,https://github.com/django/django/pull/22235#pullrequestreview-5858280365,False,False,,,
 django/django,22280,2026-11-13,review,https://github.com/django/django/pull/22280#pullrequestreview-5890919828,False,False,,,
 django/django,22282,2026-11-13,review,https://github.com/django/django/pull/22282#pullrequestreview-5887264489,False,False,,,
-django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4432541366,True,True,,F:R-013,match checked by hand
+django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4432541366,True,True,,F:R-013,"match checked, held up"
 django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4432541372,True,False,,,
 django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4494593034,True,False,,,
 django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4494612580,True,False,,,
 django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4494616622,True,False,,,
 django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4518768551,True,False,,,
-django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4543660641,True,True,S:R-001,F:R-001,match checked by hand
+django/django,22208,2026-11-16,line,https://github.com/django/django/pull/22208#discussion_r4543660641,True,True,S:R-001,F:R-001,"match checked, held up"
 django/django,22208,2026-11-16,review,https://github.com/django/django/pull/22208#pullrequestreview-5803046148,False,False,,,
 django/django,22208,2026-11-16,review,https://github.com/django/django/pull/22208#pullrequestreview-5865763998,False,False,,,
 django/django,22208,2026-11-16,review,https://github.com/django/django/pull/22208#pullrequestreview-5891509404,False,False,,,
 django/django,22208,2026-11-16,review,https://github.com/django/django/pull/22208#pullrequestreview-5922177226,False,False,,,
 django/django,22279,2026-11-16,line,https://github.com/django/django/pull/22279#discussion_r4565909463,True,False,,,
-django/django,22279,2026-11-16,line,https://github.com/django/django/pull/22279#discussion_r4565912524,True,True,S:R-003,F:R-003,match checked by hand
-django/django,22279,2026-11-16,line,https://github.com/django/django/pull/22279#discussion_r4565929452,True,True,S:R-008,,match checked by hand
+django/django,22279,2026-11-16,line,https://github.com/django/django/pull/22279#discussion_r4565912524,True,True,S:R-003,F:R-003,"match checked, held up"
+django/django,22279,2026-11-16,line,https://github.com/django/django/pull/22279#discussion_r4565929452,True,True,S:R-008,,"match checked, held up"
 django/django,22279,2026-11-16,line,https://github.com/django/django/pull/22279#discussion_r4565937900,True,False,,,
 django/django,22279,2026-11-16,line,https://github.com/django/django/pull/22279#discussion_r4565951891,True,False,,,
 django/django,22279,2026-11-16,line,https://github.com/django/django/pull/22279#discussion_r4566181866,True,False,,,
@@ -33,7 +33,7 @@ django/django,22279,2026-11-16,review,https://github.com/django/django/pull/2227
 django/django,22279,2026-11-16,review,https://github.com/django/django/pull/22279#pullrequestreview-5895490963,False,False,,,
 django/django,22279,2026-11-16,review,https://github.com/django/django/pull/22279#pullrequestreview-5921827842,False,False,,,
 django/django,22294,2026-11-17,review,https://github.com/django/django/pull/22294#pullrequestreview-5945709774,False,False,,,
-django/django,22323,2026-11-21,line,https://github.com/django/django/pull/22323#discussion_r4653525309,True,True,S:R-010,,match checked by hand
+django/django,22323,2026-11-21,line,https://github.com/django/django/pull/22323#discussion_r4653525309,True,True,S:R-010,,"match checked, held up"
 django/django,22323,2026-11-21,review,https://github.com/django/django/pull/22323#pullrequestreview-6006517856,False,False,,,
 django/django,22296,2026-11-23,review,https://github.com/django/django/pull/22296#pullrequestreview-5976116854,False,False,,,
 django/django,22319,2026-11-23,line,https://github.com/django/django/pull/22319#discussion_r4645352869,True,False,,,
@@ -45,7 +45,7 @@ django/django,22322,2026-11-23,review,https://github.com/django/django/pull/2232
 django/django,22322,2026-11-23,review,https://github.com/django/django/pull/22322#pullrequestreview-6022772962,False,False,,,
 django/django,22247,2026-11-23,review,https://github.com/django/django/pull/22247#pullrequestreview-6023265981,True,True,,,
 django/django,22335,2026-11-25,review,https://github.com/django/django/pull/22335#pullrequestreview-6056526406,False,False,,,
-django/django,22333,2026-11-26,review,https://github.com/django/django/pull/22333#pullrequestreview-6044462142,True,True,S:R-002,,match checked by hand
+django/django,22333,2026-11-26,review,https://github.com/django/django/pull/22333#pullrequestreview-6044462142,True,True,S:R-002,,"match checked, held up"
 django/django,22333,2026-11-26,review,https://github.com/django/django/pull/22333#pullrequestreview-6071264712,False,False,,,
 django/django,22308,2026-11-26,line,https://github.com/django/django/pull/22308#discussion_r4629948792,True,False,,,
 django/django,22308,2026-11-26,review,https://github.com/django/django/pull/22308#pullrequestreview-5976640830,False,False,,,
@@ -63,13 +63,13 @@ django/django,22394,2026-12-04,review,https://github.com/django/django/pull/2239
 django/django,22331,2026-12-07,review,https://github.com/django/django/pull/22331#pullrequestreview-6034777204,False,False,,,
 django/django,22331,2026-12-07,review,https://github.com/django/django/pull/22331#pullrequestreview-6221481676,False,False,,,
 django/django,22326,2026-12-07,review,https://github.com/django/django/pull/22326#pullrequestreview-6225355277,False,False,,,
-django/django,22350,2026-12-07,review,https://github.com/django/django/pull/22350#pullrequestreview-6227247176,True,True,S:R-003,F:R-003,match checked by hand
+django/django,22350,2026-12-07,review,https://github.com/django/django/pull/22350#pullrequestreview-6227247176,True,True,S:R-003,F:R-003,"match checked, held up"
 django/django,22414,2026-12-07,line,https://github.com/django/django/pull/22414#discussion_r4832322240,True,False,,,
 django/django,22414,2026-12-07,review,https://github.com/django/django/pull/22414#pullrequestreview-6229966942,False,False,,,
 django/django,22410,2026-12-09,review,https://github.com/django/django/pull/22410#pullrequestreview-6263649286,False,False,,,
 django/django,22370,2026-12-09,line,https://github.com/django/django/pull/22370#discussion_r4830625896,True,False,,,
-django/django,22370,2026-12-09,line,https://github.com/django/django/pull/22370#discussion_r4830665316,True,True,S:R-006,F:R-002,match checked by hand
-django/django,22370,2026-12-09,line,https://github.com/django/django/pull/22370#discussion_r4831462428,True,True,S:R-003,F:R-003,match checked by hand
+django/django,22370,2026-12-09,line,https://github.com/django/django/pull/22370#discussion_r4830665316,True,True,S:R-006,F:R-002,"match checked, held up"
+django/django,22370,2026-12-09,line,https://github.com/django/django/pull/22370#discussion_r4831462428,True,True,S:R-003,F:R-003,"match checked, held up"
 django/django,22370,2026-12-09,review,https://github.com/django/django/pull/22370#pullrequestreview-6266364080,False,False,,,
 django/django,22262,2026-12-09,line,https://github.com/django/django/pull/22262#discussion_r4543351108,True,True,,,
 django/django,22262,2026-12-09,line,https://github.com/django/django/pull/22262#discussion_r4588115141,False,False,,,
@@ -99,14 +99,14 @@ django/django,22258,2026-12-10,line,https://github.com/django/django/pull/22258#
 django/django,22258,2026-12-10,line,https://github.com/django/django/pull/22258#discussion_r4505607943,True,False,,,
 django/django,22258,2026-12-10,line,https://github.com/django/django/pull/22258#discussion_r4801312041,True,False,,,
 django/django,22258,2026-12-10,line,https://github.com/django/django/pull/22258#discussion_r4801313879,True,False,,,
-django/django,22258,2026-12-10,review,https://github.com/django/django/pull/22258#pullrequestreview-5817232084,True,True,S:R-004,,match checked by hand
+django/django,22258,2026-12-10,review,https://github.com/django/django/pull/22258#pullrequestreview-5817232084,True,True,S:R-004,,"match checked, held up"
 django/django,22258,2026-12-10,review,https://github.com/django/django/pull/22258#pullrequestreview-5817903207,False,False,,,
 django/django,22258,2026-12-10,review,https://github.com/django/django/pull/22258#pullrequestreview-6190962496,True,False,,,
 django/django,22258,2026-12-10,review,https://github.com/django/django/pull/22258#pullrequestreview-6262833876,False,False,,,
 django/django,22258,2026-12-10,review,https://github.com/django/django/pull/22258#pullrequestreview-6276689531,False,False,,,
 django/django,22421,2026-12-10,review,https://github.com/django/django/pull/22421#pullrequestreview-6282419754,False,False,,,
 django/django,22404,2026-12-11,line,https://github.com/django/django/pull/22404#discussion_r4837383138,True,True,,,removed: match did not hold up
-django/django,22404,2026-12-11,review,https://github.com/django/django/pull/22404#pullrequestreview-6230530692,True,True,S:R-001,F:R-001,match checked by hand
+django/django,22404,2026-12-11,review,https://github.com/django/django/pull/22404#pullrequestreview-6230530692,True,True,S:R-001,F:R-001,"match checked, held up"
 django/django,22404,2026-12-11,review,https://github.com/django/django/pull/22404#pullrequestreview-6295334829,False,False,,,
 django/django,22409,2026-12-11,line,https://github.com/django/django/pull/22409#discussion_r4885471947,False,False,,,
 django/django,22409,2026-12-11,review,https://github.com/django/django/pull/22409#pullrequestreview-6295832698,False,False,,,
@@ -167,7 +167,7 @@ calcom/cal.com,30111,2026-09-09,review,https://github.com/calcom/cal.com/pull/30
 calcom/cal.com,30124,2026-09-09,review,https://github.com/calcom/cal.com/pull/30124#pullrequestreview-5156809263,False,False,,,
 calcom/cal.com,30140,2026-09-11,review,https://github.com/calcom/cal.com/pull/30140#pullrequestreview-5183893283,False,False,,,
 calcom/cal.com,30134,2026-09-12,review,https://github.com/calcom/cal.com/pull/30134#pullrequestreview-5185634527,False,False,,,
-calcom/cal.com,30135,2026-09-14,line,https://github.com/calcom/cal.com/pull/30135#discussion_r3988288751,True,True,,F:R-005,match checked by hand
+calcom/cal.com,30135,2026-09-14,line,https://github.com/calcom/cal.com/pull/30135#discussion_r3988288751,True,True,,F:R-005,"match checked, held up"
 calcom/cal.com,30135,2026-09-14,line,https://github.com/calcom/cal.com/pull/30135#discussion_r3988407199,False,False,,,
 calcom/cal.com,30135,2026-09-14,review,https://github.com/calcom/cal.com/pull/30135#pullrequestreview-5177816456,False,False,,,
 calcom/cal.com,30135,2026-09-14,review,https://github.com/calcom/cal.com/pull/30135#pullrequestreview-5195546048,False,False,,,
@@ -212,10 +212,10 @@ scikit-learn/scikit-learn,35295,2026-12-05,review,https://github.com/scikit-lear
 scikit-learn/scikit-learn,35603,2026-12-05,line,https://github.com/scikit-learn/scikit-learn/pull/35603#discussion_r4782396140,True,False,,,
 scikit-learn/scikit-learn,35603,2026-12-05,review,https://github.com/scikit-learn/scikit-learn/pull/35603#pullrequestreview-6166772966,False,False,,,
 scikit-learn/scikit-learn,35603,2026-12-05,review,https://github.com/scikit-learn/scikit-learn/pull/35603#pullrequestreview-6191796864,False,False,,,
-scikit-learn/scikit-learn,35606,2026-12-07,line,https://github.com/scikit-learn/scikit-learn/pull/35606#discussion_r4772366602,True,True,S:R-005,,match checked by hand
+scikit-learn/scikit-learn,35606,2026-12-07,line,https://github.com/scikit-learn/scikit-learn/pull/35606#discussion_r4772366602,True,True,S:R-005,,"match checked, held up"
 scikit-learn/scikit-learn,35606,2026-12-07,review,https://github.com/scikit-learn/scikit-learn/pull/35606#pullrequestreview-6154411149,True,False,,,
-scikit-learn/scikit-learn,35606,2026-12-07,review,https://github.com/scikit-learn/scikit-learn/pull/35606#pullrequestreview-6198025766,True,True,S:R-004,F:R-005,match checked by hand
-scikit-learn/scikit-learn,35601,2026-12-07,line,https://github.com/scikit-learn/scikit-learn/pull/35601#discussion_r4771744478,True,True,S:R-006,F:R-001,match checked by hand
+scikit-learn/scikit-learn,35606,2026-12-07,review,https://github.com/scikit-learn/scikit-learn/pull/35606#pullrequestreview-6198025766,True,True,S:R-004,F:R-005,"match checked, held up"
+scikit-learn/scikit-learn,35601,2026-12-07,line,https://github.com/scikit-learn/scikit-learn/pull/35601#discussion_r4771744478,True,True,S:R-006,F:R-001,"match checked, held up"
 scikit-learn/scikit-learn,35601,2026-12-07,line,https://github.com/scikit-learn/scikit-learn/pull/35601#discussion_r4772507691,False,False,,,
 scikit-learn/scikit-learn,35601,2026-12-07,line,https://github.com/scikit-learn/scikit-learn/pull/35601#discussion_r4773111555,True,False,,,
 scikit-learn/scikit-learn,35601,2026-12-07,line,https://github.com/scikit-learn/scikit-learn/pull/35601#discussion_r4773172521,False,False,,,
@@ -226,7 +226,7 @@ scikit-learn/scikit-learn,35601,2026-12-07,line,https://github.com/scikit-learn/
 scikit-learn/scikit-learn,35601,2026-12-07,line,https://github.com/scikit-learn/scikit-learn/pull/35601#discussion_r4825271657,True,False,,,
 scikit-learn/scikit-learn,35601,2026-12-07,review,https://github.com/scikit-learn/scikit-learn/pull/35601#pullrequestreview-6153607783,False,False,,,
 scikit-learn/scikit-learn,35633,2026-12-07,review,https://github.com/scikit-learn/scikit-learn/pull/35633#pullrequestreview-6225715839,False,False,,,
-scikit-learn/scikit-learn,35644,2026-12-08,line,https://github.com/scikit-learn/scikit-learn/pull/35644#discussion_r4838076960,True,True,S:R-006,F:R-001,match checked by hand
+scikit-learn/scikit-learn,35644,2026-12-08,line,https://github.com/scikit-learn/scikit-learn/pull/35644#discussion_r4838076960,True,True,S:R-006,F:R-001,"match checked, held up"
 scikit-learn/scikit-learn,35644,2026-12-08,review,https://github.com/scikit-learn/scikit-learn/pull/35644#pullrequestreview-6236943865,False,False,,,
 scikit-learn/scikit-learn,35644,2026-12-08,review,https://github.com/scikit-learn/scikit-learn/pull/35644#pullrequestreview-6238805568,False,False,,,
 scikit-learn/scikit-learn,35591,2026-12-08,review,https://github.com/scikit-learn/scikit-learn/pull/35591#pullrequestreview-6235010328,False,False,,,
@@ -269,7 +269,7 @@ scikit-learn/scikit-learn,35686,2026-12-10,review,https://github.com/scikit-lear
 scikit-learn/scikit-learn,35686,2026-12-10,review,https://github.com/scikit-learn/scikit-learn/pull/35686#pullrequestreview-6282556244,False,False,,,
 scikit-learn/scikit-learn,35596,2026-12-10,review,https://github.com/scikit-learn/scikit-learn/pull/35596#pullrequestreview-6278954696,False,False,,,
 scikit-learn/scikit-learn,35674,2026-12-10,line,https://github.com/scikit-learn/scikit-learn/pull/35674#discussion_r4871480317,True,False,,,
-scikit-learn/scikit-learn,35674,2026-12-10,line,https://github.com/scikit-learn/scikit-learn/pull/35674#discussion_r4871480361,True,True,S:R-003,,match checked by hand
+scikit-learn/scikit-learn,35674,2026-12-10,line,https://github.com/scikit-learn/scikit-learn/pull/35674#discussion_r4871480361,True,True,S:R-003,,"match checked, held up"
 scikit-learn/scikit-learn,35674,2026-12-10,line,https://github.com/scikit-learn/scikit-learn/pull/35674#discussion_r4875291750,False,False,,,
 scikit-learn/scikit-learn,35674,2026-12-10,review,https://github.com/scikit-learn/scikit-learn/pull/35674#pullrequestreview-6276015016,False,False,,,
 scikit-learn/scikit-learn,35674,2026-12-10,review,https://github.com/scikit-learn/scikit-learn/pull/35674#pullrequestreview-6278772829,False,False,,,
@@ -287,7 +287,7 @@ scikit-learn/scikit-learn,35335,2026-12-11,line,https://github.com/scikit-learn/
 scikit-learn/scikit-learn,35335,2026-12-11,line,https://github.com/scikit-learn/scikit-learn/pull/35335#discussion_r4505922629,True,False,,,
 scikit-learn/scikit-learn,35335,2026-12-11,line,https://github.com/scikit-learn/scikit-learn/pull/35335#discussion_r4505930426,True,False,,,
 scikit-learn/scikit-learn,35335,2026-12-11,line,https://github.com/scikit-learn/scikit-learn/pull/35335#discussion_r4583577758,True,False,,,
-scikit-learn/scikit-learn,35335,2026-12-11,review,https://github.com/scikit-learn/scikit-learn/pull/35335#pullrequestreview-5817563506,True,True,S:R-003,,match checked by hand
+scikit-learn/scikit-learn,35335,2026-12-11,review,https://github.com/scikit-learn/scikit-learn/pull/35335#pullrequestreview-5817563506,True,True,S:R-003,,"match checked, held up"
 scikit-learn/scikit-learn,35335,2026-12-11,review,https://github.com/scikit-learn/scikit-learn/pull/35335#pullrequestreview-5817596678,False,False,,,
 scikit-learn/scikit-learn,35335,2026-12-11,review,https://github.com/scikit-learn/scikit-learn/pull/35335#pullrequestreview-5917171392,True,False,,,
 scikit-learn/scikit-learn,35335,2026-12-11,review,https://github.com/scikit-learn/scikit-learn/pull/35335#pullrequestreview-5918760766,False,False,,,
@@ -312,7 +312,7 @@ scikit-learn/scikit-learn,35696,2026-12-14,line,https://github.com/scikit-learn/
 scikit-learn/scikit-learn,35696,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35696#pullrequestreview-6311992781,False,False,,,
 scikit-learn/scikit-learn,35696,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35696#pullrequestreview-6324586978,False,False,,,
 scikit-learn/scikit-learn,35665,2026-12-14,line,https://github.com/scikit-learn/scikit-learn/pull/35665#discussion_r4889149921,True,False,,,
-scikit-learn/scikit-learn,35665,2026-12-14,line,https://github.com/scikit-learn/scikit-learn/pull/35665#discussion_r4889149946,True,False,S:R-003,,match checked by hand
+scikit-learn/scikit-learn,35665,2026-12-14,line,https://github.com/scikit-learn/scikit-learn/pull/35665#discussion_r4889149946,True,False,S:R-003,,"match checked, held up"
 scikit-learn/scikit-learn,35665,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35665#pullrequestreview-6300504604,False,False,,,
 scikit-learn/scikit-learn,35665,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35665#pullrequestreview-6302517430,False,False,,,
 scikit-learn/scikit-learn,35665,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35665#pullrequestreview-6323321016,True,False,,,
@@ -322,21 +322,21 @@ scikit-learn/scikit-learn,35677,2026-12-14,line,https://github.com/scikit-learn/
 scikit-learn/scikit-learn,35677,2026-12-14,line,https://github.com/scikit-learn/scikit-learn/pull/35677#discussion_r4874396433,True,False,,,
 scikit-learn/scikit-learn,35677,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35677#pullrequestreview-6282418039,False,False,,,
 scikit-learn/scikit-learn,35677,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35677#pullrequestreview-6291855702,True,False,,,
-scikit-learn/scikit-learn,35544,2026-12-14,line,https://github.com/scikit-learn/scikit-learn/pull/35544#discussion_r4754964491,True,True,S:R-001,,match checked by hand
-scikit-learn/scikit-learn,35544,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35544#pullrequestreview-6132364750,True,True,S:R-001,,match checked by hand
+scikit-learn/scikit-learn,35544,2026-12-14,line,https://github.com/scikit-learn/scikit-learn/pull/35544#discussion_r4754964491,True,True,S:R-001,,"match checked, held up"
+scikit-learn/scikit-learn,35544,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35544#pullrequestreview-6132364750,True,True,S:R-001,,"match checked, held up"
 scikit-learn/scikit-learn,35544,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35544#pullrequestreview-6217633823,False,False,,,
 scikit-learn/scikit-learn,35590,2026-12-14,review,https://github.com/scikit-learn/scikit-learn/pull/35590#pullrequestreview-6338983867,False,False,,,
 scikit-learn/scikit-learn,35691,2026-12-15,line,https://github.com/scikit-learn/scikit-learn/pull/35691#discussion_r4919902209,True,False,,,
 scikit-learn/scikit-learn,35691,2026-12-15,line,https://github.com/scikit-learn/scikit-learn/pull/35691#discussion_r4919917503,True,False,,,
-scikit-learn/scikit-learn,35691,2026-12-15,line,https://github.com/scikit-learn/scikit-learn/pull/35691#discussion_r4919952124,True,True,S:R-006,F:R-001,match checked by hand
-scikit-learn/scikit-learn,35691,2026-12-15,line,https://github.com/scikit-learn/scikit-learn/pull/35691#discussion_r4920030825,True,True,S:R-006,F:R-001,match checked by hand
-scikit-learn/scikit-learn,35691,2026-12-15,line,https://github.com/scikit-learn/scikit-learn/pull/35691#discussion_r4926923873,True,True,S:R-006,F:R-001,match checked by hand
+scikit-learn/scikit-learn,35691,2026-12-15,line,https://github.com/scikit-learn/scikit-learn/pull/35691#discussion_r4919952124,True,True,S:R-006,F:R-001,"match checked, held up"
+scikit-learn/scikit-learn,35691,2026-12-15,line,https://github.com/scikit-learn/scikit-learn/pull/35691#discussion_r4920030825,True,True,S:R-006,F:R-001,"match checked, held up"
+scikit-learn/scikit-learn,35691,2026-12-15,line,https://github.com/scikit-learn/scikit-learn/pull/35691#discussion_r4926923873,True,True,S:R-006,F:R-001,"match checked, held up"
 scikit-learn/scikit-learn,35743,2026-12-15,review,https://github.com/scikit-learn/scikit-learn/pull/35743#pullrequestreview-6353296959,False,False,,,
 scikit-learn/scikit-learn,35736,2026-12-16,review,https://github.com/scikit-learn/scikit-learn/pull/35736#pullrequestreview-6366876440,False,False,,,
 scikit-learn/scikit-learn,35710,2026-12-16,review,https://github.com/scikit-learn/scikit-learn/pull/35710#pullrequestreview-6367993545,False,False,,,
 scikit-learn/scikit-learn,35710,2026-12-16,review,https://github.com/scikit-learn/scikit-learn/pull/35710#pullrequestreview-6369115094,False,False,,,
 scikit-learn/scikit-learn,35734,2026-12-17,line,https://github.com/scikit-learn/scikit-learn/pull/35734#discussion_r4926023556,False,False,,,
-scikit-learn/scikit-learn,35734,2026-12-17,review,https://github.com/scikit-learn/scikit-learn/pull/35734#pullrequestreview-6370986129,True,True,S:R-003,,match checked by hand
+scikit-learn/scikit-learn,35734,2026-12-17,review,https://github.com/scikit-learn/scikit-learn/pull/35734#pullrequestreview-6370986129,True,True,S:R-003,,"match checked, held up"
 rust-lang/cargo,17783,2026-11-21,review,https://github.com/rust-lang/cargo/pull/17783#pullrequestreview-6005638906,False,False,,,
 rust-lang/cargo,17789,2026-11-23,line,https://github.com/rust-lang/cargo/pull/17789#discussion_r4665950300,True,False,,,
 rust-lang/cargo,17789,2026-11-23,line,https://github.com/rust-lang/cargo/pull/17789#discussion_r4665954284,True,False,,,
@@ -359,7 +359,7 @@ rust-lang/cargo,17822,2026-11-27,line,https://github.com/rust-lang/cargo/pull/17
 rust-lang/cargo,17822,2026-11-27,review,https://github.com/rust-lang/cargo/pull/17822#pullrequestreview-6093336806,False,False,,,
 rust-lang/cargo,17823,2026-11-28,line,https://github.com/rust-lang/cargo/pull/17823#discussion_r4725299690,True,False,,,
 rust-lang/cargo,17823,2026-11-28,line,https://github.com/rust-lang/cargo/pull/17823#discussion_r4725311980,True,False,,,
-rust-lang/cargo,17823,2026-11-28,line,https://github.com/rust-lang/cargo/pull/17823#discussion_r4725321719,True,True,S:R-004,F:R-003,match checked by hand
+rust-lang/cargo,17823,2026-11-28,line,https://github.com/rust-lang/cargo/pull/17823#discussion_r4725321719,True,True,S:R-004,F:R-003,"match checked, held up"
 rust-lang/cargo,17823,2026-11-28,line,https://github.com/rust-lang/cargo/pull/17823#discussion_r4725326012,True,False,,,
 rust-lang/cargo,17823,2026-11-28,line,https://github.com/rust-lang/cargo/pull/17823#discussion_r4725493954,True,True,,,
 rust-lang/cargo,17823,2026-11-28,line,https://github.com/rust-lang/cargo/pull/17823#discussion_r4725498331,True,False,,,
@@ -465,7 +465,7 @@ rust-lang/cargo,17881,2026-12-13,line,https://github.com/rust-lang/cargo/pull/17
 rust-lang/cargo,17881,2026-12-13,line,https://github.com/rust-lang/cargo/pull/17881#discussion_r4889098102,True,False,,,
 rust-lang/cargo,17881,2026-12-13,line,https://github.com/rust-lang/cargo/pull/17881#discussion_r4889098280,False,False,,,
 rust-lang/cargo,17881,2026-12-13,line,https://github.com/rust-lang/cargo/pull/17881#discussion_r4889098694,True,False,,,
-rust-lang/cargo,17881,2026-12-13,line,https://github.com/rust-lang/cargo/pull/17881#discussion_r4889225085,True,True,S:R-004,F:R-003,match checked by hand
+rust-lang/cargo,17881,2026-12-13,line,https://github.com/rust-lang/cargo/pull/17881#discussion_r4889225085,True,True,S:R-004,F:R-003,"match checked, held up"
 rust-lang/cargo,17881,2026-12-13,review,https://github.com/rust-lang/cargo/pull/17881#pullrequestreview-6300232108,False,False,,,
 rust-lang/cargo,17881,2026-12-13,review,https://github.com/rust-lang/cargo/pull/17881#pullrequestreview-6320243535,False,False,,,
 rust-lang/cargo,17906,2026-12-14,review,https://github.com/rust-lang/cargo/pull/17906#pullrequestreview-6324165614,False,False,,,
@@ -503,11 +503,11 @@ apache/kafka,24480,2026-12-08,line,https://github.com/apache/kafka/pull/24480#di
 apache/kafka,24480,2026-12-08,line,https://github.com/apache/kafka/pull/24480#discussion_r4762426138,True,False,,,
 apache/kafka,24480,2026-12-08,review,https://github.com/apache/kafka/pull/24480#pullrequestreview-6156316702,False,False,,,
 apache/kafka,24480,2026-12-08,review,https://github.com/apache/kafka/pull/24480#pullrequestreview-6169863306,False,False,,,
-apache/kafka,24482,2026-12-08,line,https://github.com/apache/kafka/pull/24482#discussion_r4776058175,True,True,S:R-003,F:R-001,match checked by hand
+apache/kafka,24482,2026-12-08,line,https://github.com/apache/kafka/pull/24482#discussion_r4776058175,True,True,S:R-003,F:R-001,"match checked, held up"
 apache/kafka,24482,2026-12-08,line,https://github.com/apache/kafka/pull/24482#discussion_r4776125780,True,False,,,
 apache/kafka,24482,2026-12-08,review,https://github.com/apache/kafka/pull/24482#pullrequestreview-6241748150,False,False,,,
-apache/kafka,24501,2026-12-08,line,https://github.com/apache/kafka/pull/24501#discussion_r4823440326,True,True,S:R-002,F:R-002,match checked by hand
-apache/kafka,24501,2026-12-08,line,https://github.com/apache/kafka/pull/24501#discussion_r4823440710,True,True,S:R-005,F:R-003,match checked by hand
+apache/kafka,24501,2026-12-08,line,https://github.com/apache/kafka/pull/24501#discussion_r4823440326,True,True,S:R-002,F:R-002,"match checked, held up"
+apache/kafka,24501,2026-12-08,line,https://github.com/apache/kafka/pull/24501#discussion_r4823440710,True,True,S:R-005,F:R-003,"match checked, held up"
 apache/kafka,24501,2026-12-08,review,https://github.com/apache/kafka/pull/24501#pullrequestreview-6218966920,False,False,,,
 apache/kafka,24573,2026-12-08,line,https://github.com/apache/kafka/pull/24573#discussion_r4840482183,True,False,,,
 apache/kafka,24573,2026-12-08,review,https://github.com/apache/kafka/pull/24573#pullrequestreview-6240134070,False,False,,,
@@ -516,7 +516,7 @@ apache/kafka,24522,2026-12-08,line,https://github.com/apache/kafka/pull/24522#di
 apache/kafka,24522,2026-12-08,line,https://github.com/apache/kafka/pull/24522#discussion_r4802845221,True,False,,,
 apache/kafka,24522,2026-12-08,line,https://github.com/apache/kafka/pull/24522#discussion_r4802953266,True,True,,,
 apache/kafka,24522,2026-12-08,line,https://github.com/apache/kafka/pull/24522#discussion_r4802973203,True,False,,,
-apache/kafka,24522,2026-12-08,line,https://github.com/apache/kafka/pull/24522#discussion_r4803035454,True,True,S:R-007,F:R-009,match checked by hand
+apache/kafka,24522,2026-12-08,line,https://github.com/apache/kafka/pull/24522#discussion_r4803035454,True,True,S:R-007,F:R-009,"match checked, held up"
 apache/kafka,24522,2026-12-08,line,https://github.com/apache/kafka/pull/24522#discussion_r4803271260,True,False,,,
 apache/kafka,24522,2026-12-08,line,https://github.com/apache/kafka/pull/24522#discussion_r4841429973,True,False,,,
 apache/kafka,24359,2026-12-10,line,https://github.com/apache/kafka/pull/24359#discussion_r4835286652,True,False,,,
@@ -524,18 +524,18 @@ apache/kafka,24359,2026-12-10,line,https://github.com/apache/kafka/pull/24359#di
 apache/kafka,24359,2026-12-10,line,https://github.com/apache/kafka/pull/24359#discussion_r4848111286,False,False,,,
 apache/kafka,24359,2026-12-10,line,https://github.com/apache/kafka/pull/24359#discussion_r4867245192,False,False,,,
 apache/kafka,24579,2026-12-11,line,https://github.com/apache/kafka/pull/24579#discussion_r4866844702,True,False,,,
-apache/kafka,24579,2026-12-11,line,https://github.com/apache/kafka/pull/24579#discussion_r4883892374,True,True,S:R-001,F:R-017,match checked by hand
+apache/kafka,24579,2026-12-11,line,https://github.com/apache/kafka/pull/24579#discussion_r4883892374,True,True,S:R-001,F:R-017,"match checked, held up"
 apache/kafka,24579,2026-12-11,line,https://github.com/apache/kafka/pull/24579#discussion_r4883905521,True,False,,,
 apache/kafka,24579,2026-12-11,review,https://github.com/apache/kafka/pull/24579#pullrequestreview-6293889222,False,False,,,
 apache/kafka,24554,2026-12-11,review,https://github.com/apache/kafka/pull/24554#pullrequestreview-6209025760,False,False,,,
-apache/kafka,24575,2026-12-11,line,https://github.com/apache/kafka/pull/24575#discussion_r4857803226,True,True,S:R-005,F:R-003,match checked by hand
-apache/kafka,24575,2026-12-11,line,https://github.com/apache/kafka/pull/24575#discussion_r4857803857,True,True,S:R-002,F:R-002,match checked by hand
+apache/kafka,24575,2026-12-11,line,https://github.com/apache/kafka/pull/24575#discussion_r4857803226,True,True,S:R-005,F:R-003,"match checked, held up"
+apache/kafka,24575,2026-12-11,line,https://github.com/apache/kafka/pull/24575#discussion_r4857803857,True,True,S:R-002,F:R-002,"match checked, held up"
 apache/kafka,24575,2026-12-11,review,https://github.com/apache/kafka/pull/24575#pullrequestreview-6261835747,False,False,,,
 apache/kafka,24575,2026-12-11,review,https://github.com/apache/kafka/pull/24575#pullrequestreview-6277523227,False,False,,,
 apache/kafka,24603,2026-12-11,line,https://github.com/apache/kafka/pull/24603#discussion_r4885957336,True,False,,,
 apache/kafka,24603,2026-12-11,review,https://github.com/apache/kafka/pull/24603#pullrequestreview-6280868252,False,False,,,
 apache/kafka,24576,2026-12-11,line,https://github.com/apache/kafka/pull/24576#discussion_r4871342194,True,False,,,
-apache/kafka,24576,2026-12-11,line,https://github.com/apache/kafka/pull/24576#discussion_r4871342556,True,True,S:R-007,,match checked by hand
+apache/kafka,24576,2026-12-11,line,https://github.com/apache/kafka/pull/24576#discussion_r4871342556,True,True,S:R-007,,"match checked, held up"
 apache/kafka,24576,2026-12-11,review,https://github.com/apache/kafka/pull/24576#pullrequestreview-6278159468,False,False,,,
 apache/kafka,24578,2026-12-11,review,https://github.com/apache/kafka/pull/24578#pullrequestreview-6299007506,False,False,,,
 apache/kafka,24524,2026-12-11,line,https://github.com/apache/kafka/pull/24524#discussion_r4826868218,True,True,,,
@@ -551,7 +551,7 @@ apache/kafka,24553,2026-12-11,line,https://github.com/apache/kafka/pull/24553#di
 apache/kafka,24553,2026-12-11,review,https://github.com/apache/kafka/pull/24553#pullrequestreview-6209020462,False,False,,,
 apache/kafka,24553,2026-12-11,review,https://github.com/apache/kafka/pull/24553#pullrequestreview-6296295185,True,False,,,
 apache/kafka,24553,2026-12-11,review,https://github.com/apache/kafka/pull/24553#pullrequestreview-6302579445,False,False,,,
-apache/kafka,24591,2026-12-11,line,https://github.com/apache/kafka/pull/24591#discussion_r4870967614,True,True,,F:R-002,match checked by hand
+apache/kafka,24591,2026-12-11,line,https://github.com/apache/kafka/pull/24591#discussion_r4870967614,True,True,,F:R-002,"match checked, held up"
 apache/kafka,24591,2026-12-11,line,https://github.com/apache/kafka/pull/24591#discussion_r4870967628,True,False,,,
 apache/kafka,24591,2026-12-11,line,https://github.com/apache/kafka/pull/24591#discussion_r4870967635,False,False,,,
 apache/kafka,24591,2026-12-11,review,https://github.com/apache/kafka/pull/24591#pullrequestreview-6298765888,False,False,,,
@@ -559,7 +559,7 @@ apache/kafka,24591,2026-12-11,review,https://github.com/apache/kafka/pull/24591#
 apache/kafka,24549,2026-12-11,line,https://github.com/apache/kafka/pull/24549#discussion_r4848409137,True,False,,,
 apache/kafka,24549,2026-12-11,line,https://github.com/apache/kafka/pull/24549#discussion_r4848412485,True,False,,,
 apache/kafka,24549,2026-12-11,line,https://github.com/apache/kafka/pull/24549#discussion_r4848487677,False,False,,,
-apache/kafka,24549,2026-12-11,line,https://github.com/apache/kafka/pull/24549#discussion_r4874368501,True,True,S:R-002,F:R-002,match checked by hand
+apache/kafka,24549,2026-12-11,line,https://github.com/apache/kafka/pull/24549#discussion_r4874368501,True,True,S:R-002,F:R-002,"match checked, held up"
 apache/kafka,24549,2026-12-11,review,https://github.com/apache/kafka/pull/24549#pullrequestreview-6250337348,False,False,,,
 apache/kafka,24549,2026-12-11,review,https://github.com/apache/kafka/pull/24549#pullrequestreview-6282383650,False,False,,,
 apache/kafka,24549,2026-12-11,review,https://github.com/apache/kafka/pull/24549#pullrequestreview-6286262183,False,False,,,
@@ -569,9 +569,9 @@ apache/kafka,24580,2026-12-12,review,https://github.com/apache/kafka/pull/24580#
 apache/kafka,24631,2026-12-12,review,https://github.com/apache/kafka/pull/24631#pullrequestreview-6313336167,False,False,,,
 apache/kafka,24638,2026-12-13,line,https://github.com/apache/kafka/pull/24638#discussion_r4898914750,True,False,,,
 apache/kafka,24638,2026-12-13,review,https://github.com/apache/kafka/pull/24638#pullrequestreview-6317006320,False,False,,,
-apache/kafka,24582,2026-12-13,line,https://github.com/apache/kafka/pull/24582#discussion_r4884506056,True,True,S:R-005,F:R-003,match checked by hand
+apache/kafka,24582,2026-12-13,line,https://github.com/apache/kafka/pull/24582#discussion_r4884506056,True,True,S:R-005,F:R-003,"match checked, held up"
 apache/kafka,24582,2026-12-13,line,https://github.com/apache/kafka/pull/24582#discussion_r4898335157,True,False,,,
-apache/kafka,24582,2026-12-13,line,https://github.com/apache/kafka/pull/24582#discussion_r4898349546,True,True,S:R-005,F:R-003,match checked by hand
+apache/kafka,24582,2026-12-13,line,https://github.com/apache/kafka/pull/24582#discussion_r4898349546,True,True,S:R-005,F:R-003,"match checked, held up"
 apache/kafka,24582,2026-12-13,line,https://github.com/apache/kafka/pull/24582#discussion_r4901988287,False,False,,,
 apache/kafka,24582,2026-12-13,review,https://github.com/apache/kafka/pull/24582#pullrequestreview-6276192642,False,False,,,
 apache/kafka,24582,2026-12-13,review,https://github.com/apache/kafka/pull/24582#pullrequestreview-6277390106,False,False,,,
@@ -583,21 +583,21 @@ apache/kafka,24502,2026-12-13,review,https://github.com/apache/kafka/pull/24502#
 apache/kafka,24502,2026-12-13,review,https://github.com/apache/kafka/pull/24502#pullrequestreview-6253452007,False,False,,,
 apache/kafka,24645,2026-12-14,review,https://github.com/apache/kafka/pull/24645#pullrequestreview-6324629717,False,False,,,
 apache/kafka,24659,2026-12-14,line,https://github.com/apache/kafka/pull/24659#discussion_r4908651497,False,False,,,
-apache/kafka,24628,2026-12-14,line,https://github.com/apache/kafka/pull/24628#discussion_r4903927763,True,True,S:R-010,F:R-007,match checked by hand
+apache/kafka,24628,2026-12-14,line,https://github.com/apache/kafka/pull/24628#discussion_r4903927763,True,True,S:R-010,F:R-007,"match checked, held up"
 apache/kafka,24628,2026-12-14,line,https://github.com/apache/kafka/pull/24628#discussion_r4903933229,False,False,,,
 apache/kafka,24628,2026-12-14,review,https://github.com/apache/kafka/pull/24628#pullrequestreview-6325785549,False,False,,,
-apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4896292454,True,True,S:R-010,F:R-007,match checked by hand
-apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4896294316,True,True,S:R-010,F:R-007,match checked by hand
+apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4896292454,True,True,S:R-010,F:R-007,"match checked, held up"
+apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4896294316,True,True,S:R-010,F:R-007,"match checked, held up"
 apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4903957124,True,False,,,
-apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4903964455,True,True,S:R-010,F:R-007,match checked by hand
+apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4903964455,True,True,S:R-010,F:R-007,"match checked, held up"
 apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4903967329,True,False,,,
 apache/kafka,24623,2026-12-14,line,https://github.com/apache/kafka/pull/24623#discussion_r4909336016,True,False,,,
 apache/kafka,24551,2026-12-14,line,https://github.com/apache/kafka/pull/24551#discussion_r4823829255,False,False,,,
 apache/kafka,24551,2026-12-14,line,https://github.com/apache/kafka/pull/24551#discussion_r4823902195,False,False,,,
 apache/kafka,24551,2026-12-14,review,https://github.com/apache/kafka/pull/24551#pullrequestreview-6333480824,False,False,,,
-apache/kafka,24619,2026-12-14,line,https://github.com/apache/kafka/pull/24619#discussion_r4894743694,True,True,S:R-003,F:R-001,match checked by hand
-apache/kafka,24619,2026-12-14,line,https://github.com/apache/kafka/pull/24619#discussion_r4894763045,True,True,S:R-003,F:R-001,match checked by hand
-apache/kafka,24619,2026-12-14,line,https://github.com/apache/kafka/pull/24619#discussion_r4894814270,True,True,S:R-003,F:R-001,match checked by hand
+apache/kafka,24619,2026-12-14,line,https://github.com/apache/kafka/pull/24619#discussion_r4894743694,True,True,S:R-003,F:R-001,"match checked, held up"
+apache/kafka,24619,2026-12-14,line,https://github.com/apache/kafka/pull/24619#discussion_r4894763045,True,True,S:R-003,F:R-001,"match checked, held up"
+apache/kafka,24619,2026-12-14,line,https://github.com/apache/kafka/pull/24619#discussion_r4894814270,True,True,S:R-003,F:R-001,"match checked, held up"
 apache/kafka,24619,2026-12-14,review,https://github.com/apache/kafka/pull/24619#pullrequestreview-6307632420,False,False,,,
 apache/kafka,24619,2026-12-14,review,https://github.com/apache/kafka/pull/24619#pullrequestreview-6307934135,False,False,,,
 apache/kafka,24640,2026-12-14,line,https://github.com/apache/kafka/pull/24640#discussion_r4899095872,True,True,,,
@@ -605,7 +605,7 @@ apache/kafka,24640,2026-12-14,review,https://github.com/apache/kafka/pull/24640#
 apache/kafka,24640,2026-12-14,review,https://github.com/apache/kafka/pull/24640#pullrequestreview-6325344697,False,False,,,
 apache/kafka,24617,2026-12-14,line,https://github.com/apache/kafka/pull/24617#discussion_r4910646077,True,False,,,
 apache/kafka,24617,2026-12-14,line,https://github.com/apache/kafka/pull/24617#discussion_r4910646086,True,False,,,
-apache/kafka,24617,2026-12-14,line,https://github.com/apache/kafka/pull/24617#discussion_r4910646096,True,True,S:R-007,,match checked by hand
+apache/kafka,24617,2026-12-14,line,https://github.com/apache/kafka/pull/24617#discussion_r4910646096,True,True,S:R-007,,"match checked, held up"
 apache/kafka,24617,2026-12-14,review,https://github.com/apache/kafka/pull/24617#pullrequestreview-6327638377,False,False,,,
 apache/kafka,24666,2026-12-14,review,https://github.com/apache/kafka/pull/24666#pullrequestreview-6335080826,False,False,,,
 apache/kafka,24675,2026-12-14,review,https://github.com/apache/kafka/pull/24675#pullrequestreview-6335598809,False,False,,,
@@ -620,20 +620,20 @@ apache/kafka,24608,2026-12-14,line,https://github.com/apache/kafka/pull/24608#di
 apache/kafka,24608,2026-12-14,review,https://github.com/apache/kafka/pull/24608#pullrequestreview-6302912868,False,False,,,
 apache/kafka,24608,2026-12-14,review,https://github.com/apache/kafka/pull/24608#pullrequestreview-6339028229,False,False,,,
 apache/kafka,24528,2026-12-14,line,https://github.com/apache/kafka/pull/24528#discussion_r4914954207,True,True,,,
-apache/kafka,24528,2026-12-14,line,https://github.com/apache/kafka/pull/24528#discussion_r4914954226,True,True,S:R-003,F:R-001,match checked by hand
-apache/kafka,24613,2026-12-15,line,https://github.com/apache/kafka/pull/24613#discussion_r4904134022,True,True,S:R-003,F:R-001,match checked by hand
+apache/kafka,24528,2026-12-14,line,https://github.com/apache/kafka/pull/24528#discussion_r4914954226,True,True,S:R-003,F:R-001,"match checked, held up"
+apache/kafka,24613,2026-12-15,line,https://github.com/apache/kafka/pull/24613#discussion_r4904134022,True,True,S:R-003,F:R-001,"match checked, held up"
 apache/kafka,24613,2026-12-15,line,https://github.com/apache/kafka/pull/24613#discussion_r4908928706,True,False,,,
 apache/kafka,24613,2026-12-15,line,https://github.com/apache/kafka/pull/24613#discussion_r4908937523,True,False,,,
-apache/kafka,24613,2026-12-15,line,https://github.com/apache/kafka/pull/24613#discussion_r4926490689,True,True,S:R-007,,match checked by hand
+apache/kafka,24613,2026-12-15,line,https://github.com/apache/kafka/pull/24613#discussion_r4926490689,True,True,S:R-007,,"match checked, held up"
 apache/kafka,24613,2026-12-15,line,https://github.com/apache/kafka/pull/24613#discussion_r4926514278,False,False,,,
 apache/kafka,24613,2026-12-15,review,https://github.com/apache/kafka/pull/24613#pullrequestreview-6325434971,True,False,,,
 apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4834478895,True,False,,,
 apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4834489973,True,False,,,
 apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4834537215,False,False,,,
 apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4834607520,True,False,,,
-apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4870871012,True,True,S:R-003,F:R-001,match checked by hand
+apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4870871012,True,True,S:R-003,F:R-001,"match checked, held up"
 apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4870892091,True,False,,,
-apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4927293984,True,True,S:R-011,F:R-008,match checked by hand
+apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4927293984,True,True,S:R-011,F:R-008,"match checked, held up"
 apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4927316667,True,False,,,
 apache/kafka,24387,2026-12-15,line,https://github.com/apache/kafka/pull/24387#discussion_r4927353723,True,False,,,
 apache/kafka,24387,2026-12-15,review,https://github.com/apache/kafka/pull/24387#pullrequestreview-6278025108,False,False,,,
@@ -652,7 +652,7 @@ apache/kafka,24536,2026-12-16,line,https://github.com/apache/kafka/pull/24536#di
 apache/kafka,24536,2026-12-16,line,https://github.com/apache/kafka/pull/24536#discussion_r4832021853,True,False,,,
 apache/kafka,24536,2026-12-16,line,https://github.com/apache/kafka/pull/24536#discussion_r4832033003,True,True,,,
 apache/kafka,24536,2026-12-16,line,https://github.com/apache/kafka/pull/24536#discussion_r4832040490,True,False,,,
-apache/kafka,24536,2026-12-16,review,https://github.com/apache/kafka/pull/24536#pullrequestreview-6229647524,True,True,S:R-003,F:R-001,match checked by hand
+apache/kafka,24536,2026-12-16,review,https://github.com/apache/kafka/pull/24536#pullrequestreview-6229647524,True,True,S:R-003,F:R-001,"match checked, held up"
 apache/kafka,24647,2026-12-16,line,https://github.com/apache/kafka/pull/24647#discussion_r4903638224,True,False,,,
 apache/kafka,24647,2026-12-16,line,https://github.com/apache/kafka/pull/24647#discussion_r4933831202,False,False,,,
 apache/kafka,24647,2026-12-16,review,https://github.com/apache/kafka/pull/24647#pullrequestreview-6372216065,False,False,,,
@@ -665,23 +665,23 @@ apache/kafka,24679,2026-12-16,review,https://github.com/apache/kafka/pull/24679#
 apache/kafka,24357,2026-12-16,line,https://github.com/apache/kafka/pull/24357#discussion_r4835315459,True,False,,,
 apache/kafka,24357,2026-12-16,line,https://github.com/apache/kafka/pull/24357#discussion_r4842914692,True,False,,,
 apache/kafka,24357,2026-12-16,line,https://github.com/apache/kafka/pull/24357#discussion_r4842962403,False,False,,,
-apache/kafka,24357,2026-12-16,line,https://github.com/apache/kafka/pull/24357#discussion_r4881927833,True,True,,F:R-001,match checked by hand
-apache/kafka,24357,2026-12-16,line,https://github.com/apache/kafka/pull/24357#discussion_r4881945165,True,True,,F:R-001,match checked by hand
+apache/kafka,24357,2026-12-16,line,https://github.com/apache/kafka/pull/24357#discussion_r4881927833,True,True,,F:R-001,"match checked, held up"
+apache/kafka,24357,2026-12-16,line,https://github.com/apache/kafka/pull/24357#discussion_r4881945165,True,True,,F:R-001,"match checked, held up"
 apache/kafka,24357,2026-12-16,line,https://github.com/apache/kafka/pull/24357#discussion_r4927099966,True,False,,,
 apache/kafka,24589,2026-12-16,line,https://github.com/apache/kafka/pull/24589#discussion_r4866301604,True,False,,,
 apache/kafka,24589,2026-12-16,line,https://github.com/apache/kafka/pull/24589#discussion_r4866303224,True,False,,,
 apache/kafka,24589,2026-12-16,line,https://github.com/apache/kafka/pull/24589#discussion_r4883863579,False,False,,,
-apache/kafka,24380,2026-12-16,line,https://github.com/apache/kafka/pull/24380#discussion_r4755898088,True,True,S:R-006,,match checked by hand
+apache/kafka,24380,2026-12-16,line,https://github.com/apache/kafka/pull/24380#discussion_r4755898088,True,True,S:R-006,,"match checked, held up"
 apache/kafka,24380,2026-12-16,line,https://github.com/apache/kafka/pull/24380#discussion_r4755975441,True,True,,,
 apache/kafka,24380,2026-12-16,review,https://github.com/apache/kafka/pull/24380#pullrequestreview-6146530602,True,True,,,
 apache/kafka,24680,2026-12-17,review,https://github.com/apache/kafka/pull/24680#pullrequestreview-6386826762,False,False,,,
 apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4906374421,True,False,,,
-apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4915345085,True,True,,F:R-011,match checked by hand
+apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4915345085,True,True,,F:R-011,"match checked, held up"
 apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4915354067,True,False,,,
 apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4920552105,True,False,,,
 apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4920552113,True,False,,,
 apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4920552119,True,True,,,removed: match did not hold up
-apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4920552139,True,True,S:R-010,F:R-007,match checked by hand
+apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4920552139,True,True,S:R-010,F:R-007,"match checked, held up"
 apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4920552145,True,True,,,
 apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4920552159,True,True,,,
 apache/kafka,24641,2026-12-17,line,https://github.com/apache/kafka/pull/24641#discussion_r4945773654,True,False,,,
@@ -700,19 +700,19 @@ scipy/scipy,27076,2026-12-08,line,https://github.com/scipy/scipy/pull/27076#disc
 scipy/scipy,27076,2026-12-08,review,https://github.com/scipy/scipy/pull/27076#pullrequestreview-6245664976,True,False,,,
 scipy/scipy,26939,2026-12-08,line,https://github.com/scipy/scipy/pull/26939#discussion_r4819177920,True,False,,,
 scipy/scipy,27083,2026-12-08,review,https://github.com/scipy/scipy/pull/27083#pullrequestreview-6251005314,False,False,,,
-scipy/scipy,27074,2026-12-09,line,https://github.com/scipy/scipy/pull/27074#discussion_r4840012023,True,True,S:R-002,,match checked by hand
+scipy/scipy,27074,2026-12-09,line,https://github.com/scipy/scipy/pull/27074#discussion_r4840012023,True,True,S:R-002,,"match checked, held up"
 scipy/scipy,27074,2026-12-09,line,https://github.com/scipy/scipy/pull/27074#discussion_r4842196645,True,False,,,
-scipy/scipy,27074,2026-12-09,review,https://github.com/scipy/scipy/pull/27074#pullrequestreview-6239468413,True,True,S:R-002,,match checked by hand
+scipy/scipy,27074,2026-12-09,review,https://github.com/scipy/scipy/pull/27074#pullrequestreview-6239468413,True,True,S:R-002,,"match checked, held up"
 scipy/scipy,27074,2026-12-09,review,https://github.com/scipy/scipy/pull/27074#pullrequestreview-6252161577,False,False,,,
 scipy/scipy,27089,2026-12-09,review,https://github.com/scipy/scipy/pull/27089#pullrequestreview-6252448941,False,False,,,
 scipy/scipy,27049,2026-12-09,line,https://github.com/scipy/scipy/pull/27049#discussion_r4828263171,True,False,,,
 scipy/scipy,27049,2026-12-09,review,https://github.com/scipy/scipy/pull/27049#pullrequestreview-6258313514,False,False,,,
 scipy/scipy,27085,2026-12-09,line,https://github.com/scipy/scipy/pull/27085#discussion_r4850021860,True,True,,,
-scipy/scipy,27085,2026-12-09,line,https://github.com/scipy/scipy/pull/27085#discussion_r4850066621,True,True,,F:R-007,match checked by hand
+scipy/scipy,27085,2026-12-09,line,https://github.com/scipy/scipy/pull/27085#discussion_r4850066621,True,True,,F:R-007,"match checked, held up"
 scipy/scipy,27085,2026-12-09,review,https://github.com/scipy/scipy/pull/27085#pullrequestreview-6252254564,False,False,,,
 scipy/scipy,27085,2026-12-09,review,https://github.com/scipy/scipy/pull/27085#pullrequestreview-6261371576,False,False,,,
 scipy/scipy,27086,2026-12-09,review,https://github.com/scipy/scipy/pull/27086#pullrequestreview-6252499634,False,False,,,
-scipy/scipy,27094,2026-12-10,line,https://github.com/scipy/scipy/pull/27094#discussion_r4856953055,True,True,S:R-003,,match checked by hand
+scipy/scipy,27094,2026-12-10,line,https://github.com/scipy/scipy/pull/27094#discussion_r4856953055,True,True,S:R-003,,"match checked, held up"
 scipy/scipy,27094,2026-12-10,review,https://github.com/scipy/scipy/pull/27094#pullrequestreview-6264145765,False,False,,,
 scipy/scipy,27079,2026-12-10,line,https://github.com/scipy/scipy/pull/27079#discussion_r4846367663,True,False,,,
 scipy/scipy,27079,2026-12-10,line,https://github.com/scipy/scipy/pull/27079#discussion_r4846406292,True,False,,,
@@ -754,7 +754,7 @@ scipy/scipy,27053,2026-12-11,review,https://github.com/scipy/scipy/pull/27053#pu
 scipy/scipy,27133,2026-12-12,review,https://github.com/scipy/scipy/pull/27133#pullrequestreview-6300081913,False,False,,,
 scipy/scipy,27133,2026-12-12,review,https://github.com/scipy/scipy/pull/27133#pullrequestreview-6300100573,False,False,,,
 scipy/scipy,27133,2026-12-12,review,https://github.com/scipy/scipy/pull/27133#pullrequestreview-6309438836,False,False,,,
-scipy/scipy,27125,2026-12-12,line,https://github.com/scipy/scipy/pull/27125#discussion_r4897601093,True,True,S:R-005,,match checked by hand
+scipy/scipy,27125,2026-12-12,line,https://github.com/scipy/scipy/pull/27125#discussion_r4897601093,True,True,S:R-005,,"match checked, held up"
 scipy/scipy,27125,2026-12-12,review,https://github.com/scipy/scipy/pull/27125#pullrequestreview-6311702573,False,False,,,
 scipy/scipy,27125,2026-12-12,review,https://github.com/scipy/scipy/pull/27125#pullrequestreview-6311766904,False,False,,,
 scipy/scipy,27138,2026-12-12,review,https://github.com/scipy/scipy/pull/27138#pullrequestreview-6311898274,False,False,,,
@@ -785,7 +785,7 @@ scipy/scipy,27162,2026-12-13,line,https://github.com/scipy/scipy/pull/27162#disc
 scipy/scipy,26987,2026-12-13,line,https://github.com/scipy/scipy/pull/26987#discussion_r4904866230,True,False,,,
 scipy/scipy,26987,2026-12-13,review,https://github.com/scipy/scipy/pull/26987#pullrequestreview-6320704452,True,False,,,
 scipy/scipy,26987,2026-12-13,review,https://github.com/scipy/scipy/pull/26987#pullrequestreview-6321979158,False,False,,,
-scipy/scipy,27169,2026-12-14,line,https://github.com/scipy/scipy/pull/27169#discussion_r4905475173,True,True,,F:R-007,match checked by hand
+scipy/scipy,27169,2026-12-14,line,https://github.com/scipy/scipy/pull/27169#discussion_r4905475173,True,True,,F:R-007,"match checked, held up"
 scipy/scipy,27169,2026-12-14,review,https://github.com/scipy/scipy/pull/27169#pullrequestreview-6321360834,False,False,,,
 scipy/scipy,27169,2026-12-14,review,https://github.com/scipy/scipy/pull/27169#pullrequestreview-6321364086,False,False,,,
 scipy/scipy,27169,2026-12-14,review,https://github.com/scipy/scipy/pull/27169#pullrequestreview-6321426140,False,False,,,
@@ -797,7 +797,7 @@ scipy/scipy,27158,2026-12-14,line,https://github.com/scipy/scipy/pull/27158#disc
 scipy/scipy,27158,2026-12-14,review,https://github.com/scipy/scipy/pull/27158#pullrequestreview-6328635262,False,False,,,
 scipy/scipy,27170,2026-12-14,line,https://github.com/scipy/scipy/pull/27170#discussion_r4906060148,True,False,,,
 scipy/scipy,27170,2026-12-14,line,https://github.com/scipy/scipy/pull/27170#discussion_r4911056771,True,False,,,
-scipy/scipy,27170,2026-12-14,line,https://github.com/scipy/scipy/pull/27170#discussion_r4911128112,True,True,S:R-005,,match checked by hand
+scipy/scipy,27170,2026-12-14,line,https://github.com/scipy/scipy/pull/27170#discussion_r4911128112,True,True,S:R-005,,"match checked, held up"
 scipy/scipy,27170,2026-12-14,line,https://github.com/scipy/scipy/pull/27170#discussion_r4911414278,True,True,,,
 scipy/scipy,27170,2026-12-14,line,https://github.com/scipy/scipy/pull/27170#discussion_r4911504431,False,False,,,
 scipy/scipy,27170,2026-12-14,line,https://github.com/scipy/scipy/pull/27170#discussion_r4911573351,False,False,,,
@@ -827,9 +827,9 @@ scipy/scipy,26963,2026-12-17,review,https://github.com/scipy/scipy/pull/26963#pu
 apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4578292716,True,True,,,
 apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4578302535,True,False,,,
 apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4656342474,True,False,,,
-apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4656345700,True,True,S:R-004,,match checked by hand
+apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4656345700,True,True,S:R-004,,"match checked, held up"
 apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4656357656,True,False,,,
-apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4656362482,True,True,S:R-004,,match checked by hand
+apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4656362482,True,True,S:R-004,,"match checked, held up"
 apache/arrow,55604,2026-12-01,line,https://github.com/apache/arrow/pull/55604#discussion_r4656436134,True,False,,,
 apache/arrow,55604,2026-12-01,review,https://github.com/apache/arrow/pull/55604#pullrequestreview-6125416098,False,False,,,
 apache/arrow,55804,2026-12-01,line,https://github.com/apache/arrow/pull/55804#discussion_r4749861688,True,True,,,
@@ -839,14 +839,14 @@ apache/arrow,55862,2026-12-01,line,https://github.com/apache/arrow/pull/55862#di
 apache/arrow,55887,2026-12-01,line,https://github.com/apache/arrow/pull/55887#discussion_r4758412366,True,False,,,
 apache/arrow,55887,2026-12-01,review,https://github.com/apache/arrow/pull/55887#pullrequestreview-6136046575,False,False,,,
 apache/arrow,55771,2026-12-01,line,https://github.com/apache/arrow/pull/55771#discussion_r4758159179,True,False,,,
-apache/arrow,55771,2026-12-01,line,https://github.com/apache/arrow/pull/55771#discussion_r4758386284,True,True,S:R-003,F:R-011,match checked by hand
-apache/arrow,55771,2026-12-01,line,https://github.com/apache/arrow/pull/55771#discussion_r4758389225,True,True,S:R-003,,match checked by hand
+apache/arrow,55771,2026-12-01,line,https://github.com/apache/arrow/pull/55771#discussion_r4758386284,True,True,S:R-003,F:R-011,"match checked, held up"
+apache/arrow,55771,2026-12-01,line,https://github.com/apache/arrow/pull/55771#discussion_r4758389225,True,True,S:R-003,,"match checked, held up"
 apache/arrow,55771,2026-12-01,review,https://github.com/apache/arrow/pull/55771#pullrequestreview-6136440468,False,False,,,
 apache/arrow,55771,2026-12-01,review,https://github.com/apache/arrow/pull/55771#pullrequestreview-6137306508,False,False,,,
 apache/arrow,55686,2026-12-02,line,https://github.com/apache/arrow/pull/55686#discussion_r4661296749,True,True,,,
 apache/arrow,55686,2026-12-02,line,https://github.com/apache/arrow/pull/55686#discussion_r4668703941,True,False,,,
 apache/arrow,55686,2026-12-02,review,https://github.com/apache/arrow/pull/55686#pullrequestreview-6015950914,False,False,,,
-apache/arrow,55608,2026-12-02,line,https://github.com/apache/arrow/pull/55608#discussion_r4604934616,True,True,S:R-013,F:R-017,match checked by hand
+apache/arrow,55608,2026-12-02,line,https://github.com/apache/arrow/pull/55608#discussion_r4604934616,True,True,S:R-013,F:R-017,"match checked, held up"
 apache/arrow,55608,2026-12-02,line,https://github.com/apache/arrow/pull/55608#discussion_r4605025695,True,False,,,
 apache/arrow,55608,2026-12-02,review,https://github.com/apache/arrow/pull/55608#pullrequestreview-6090105285,False,False,,,
 apache/arrow,55592,2026-12-02,line,https://github.com/apache/arrow/pull/55592#discussion_r4717888685,True,False,,,
@@ -855,18 +855,18 @@ apache/arrow,55592,2026-12-02,line,https://github.com/apache/arrow/pull/55592#di
 apache/arrow,55592,2026-12-02,review,https://github.com/apache/arrow/pull/55592#pullrequestreview-6127826323,False,False,,,
 apache/arrow,55891,2026-12-02,review,https://github.com/apache/arrow/pull/55891#pullrequestreview-6143854819,False,False,,,
 apache/arrow,55891,2026-12-02,review,https://github.com/apache/arrow/pull/55891#pullrequestreview-6147214754,False,False,,,
-apache/arrow,55585,2026-12-02,line,https://github.com/apache/arrow/pull/55585#discussion_r4665103239,True,True,S:R-004,,match checked by hand
-apache/arrow,55585,2026-12-02,review,https://github.com/apache/arrow/pull/55585#pullrequestreview-6020913469,True,True,S:R-001,F:R-002,match checked by hand
+apache/arrow,55585,2026-12-02,line,https://github.com/apache/arrow/pull/55585#discussion_r4665103239,True,True,S:R-004,,"match checked, held up"
+apache/arrow,55585,2026-12-02,review,https://github.com/apache/arrow/pull/55585#pullrequestreview-6020913469,True,True,S:R-001,F:R-002,"match checked, held up"
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4726094024,True,False,,,
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4726095412,True,False,,,
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699488,True,False,,,
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699505,True,False,,,
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699518,True,False,,,
-apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699548,True,True,S:R-004,,match checked by hand
-apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699574,True,True,S:R-001,F:R-009,match checked by hand
-apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699581,True,True,S:R-004,,match checked by hand
+apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699548,True,True,S:R-004,,"match checked, held up"
+apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699574,True,True,S:R-001,F:R-009,"match checked, held up"
+apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699581,True,True,S:R-004,,"match checked, held up"
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699601,True,False,,,
-apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699630,True,True,S:R-003,,match checked by hand
+apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768699630,True,True,S:R-003,,"match checked, held up"
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4768856729,True,False,,,
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4769022291,True,False,,,
 apache/arrow,55811,2026-12-02,line,https://github.com/apache/arrow/pull/55811#discussion_r4769193835,True,False,,,
@@ -892,7 +892,7 @@ apache/arrow,55863,2026-12-03,review,https://github.com/apache/arrow/pull/55863#
 apache/arrow,55863,2026-12-03,review,https://github.com/apache/arrow/pull/55863#pullrequestreview-6164542063,False,False,,,
 apache/arrow,55897,2026-12-03,line,https://github.com/apache/arrow/pull/55897#discussion_r4780717981,True,False,,,
 apache/arrow,55897,2026-12-03,review,https://github.com/apache/arrow/pull/55897#pullrequestreview-6147701707,False,False,,,
-apache/arrow,55881,2026-12-03,line,https://github.com/apache/arrow/pull/55881#discussion_r4766504918,True,True,S:R-002,,match checked by hand
+apache/arrow,55881,2026-12-03,line,https://github.com/apache/arrow/pull/55881#discussion_r4766504918,True,True,S:R-002,,"match checked, held up"
 apache/arrow,55881,2026-12-03,line,https://github.com/apache/arrow/pull/55881#discussion_r4766690354,True,False,,,
 apache/arrow,55881,2026-12-03,review,https://github.com/apache/arrow/pull/55881#pullrequestreview-6146906196,False,False,,,
 apache/arrow,55881,2026-12-03,review,https://github.com/apache/arrow/pull/55881#pullrequestreview-6165866660,False,False,,,
@@ -906,7 +906,7 @@ apache/arrow,55901,2026-12-08,line,https://github.com/apache/arrow/pull/55901#di
 apache/arrow,55974,2026-12-08,review,https://github.com/apache/arrow/pull/55974#pullrequestreview-6239220317,False,False,,,
 apache/arrow,55963,2026-12-09,review,https://github.com/apache/arrow/pull/55963#pullrequestreview-6256603722,False,False,,,
 apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4786512168,True,False,,,
-apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4786550494,True,True,S:R-003,,match checked by hand
+apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4786550494,True,True,S:R-003,,"match checked, held up"
 apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4786572546,True,False,,,
 apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4787333177,True,False,,,
 apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4799167857,True,False,,,
@@ -914,7 +914,7 @@ apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#di
 apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4799841239,True,False,,,
 apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4799898232,True,False,,,
 apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4823582815,True,False,,,
-apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4845890267,True,True,S:R-007,F:R-001,match checked by hand
+apache/arrow,55759,2026-12-09,line,https://github.com/apache/arrow/pull/55759#discussion_r4845890267,True,True,S:R-007,F:R-001,"match checked, held up"
 apache/arrow,55759,2026-12-09,review,https://github.com/apache/arrow/pull/55759#pullrequestreview-6188119396,False,False,,,
 apache/arrow,55759,2026-12-09,review,https://github.com/apache/arrow/pull/55759#pullrequestreview-6219059705,False,False,,,
 apache/arrow,55759,2026-12-09,review,https://github.com/apache/arrow/pull/55759#pullrequestreview-6247176101,False,False,,,
@@ -938,7 +938,7 @@ apache/arrow,55990,2026-12-10,line,https://github.com/apache/arrow/pull/55990#di
 apache/arrow,55990,2026-12-10,line,https://github.com/apache/arrow/pull/55990#discussion_r4854822813,True,False,,,
 apache/arrow,55990,2026-12-10,line,https://github.com/apache/arrow/pull/55990#discussion_r4858943761,True,False,,,
 apache/arrow,55990,2026-12-10,line,https://github.com/apache/arrow/pull/55990#discussion_r4858943781,True,False,,,
-apache/arrow,55990,2026-12-10,line,https://github.com/apache/arrow/pull/55990#discussion_r4858943796,True,True,S:R-003,F:R-011,match checked by hand
+apache/arrow,55990,2026-12-10,line,https://github.com/apache/arrow/pull/55990#discussion_r4858943796,True,True,S:R-003,F:R-011,"match checked, held up"
 apache/arrow,55990,2026-12-10,line,https://github.com/apache/arrow/pull/55990#discussion_r4859377704,True,False,,,
 apache/arrow,55990,2026-12-10,review,https://github.com/apache/arrow/pull/55990#pullrequestreview-6257893210,False,False,,,
 apache/arrow,55990,2026-12-10,review,https://github.com/apache/arrow/pull/55990#pullrequestreview-6263407984,False,False,,,
@@ -952,7 +952,7 @@ apache/arrow,55841,2026-12-10,review,https://github.com/apache/arrow/pull/55841#
 apache/arrow,55869,2026-12-11,line,https://github.com/apache/arrow/pull/55869#discussion_r4781027680,True,True,,,
 apache/arrow,55869,2026-12-11,line,https://github.com/apache/arrow/pull/55869#discussion_r4781186145,True,False,,,
 apache/arrow,55869,2026-12-11,line,https://github.com/apache/arrow/pull/55869#discussion_r4819026104,True,True,,,
-apache/arrow,55869,2026-12-11,line,https://github.com/apache/arrow/pull/55869#discussion_r4848411767,True,True,,F:R-009,match checked by hand
+apache/arrow,55869,2026-12-11,line,https://github.com/apache/arrow/pull/55869#discussion_r4848411767,True,True,,F:R-009,"match checked, held up"
 apache/arrow,55869,2026-12-11,review,https://github.com/apache/arrow/pull/55869#pullrequestreview-6291060696,False,False,,,
 apache/arrow,56036,2026-12-11,review,https://github.com/apache/arrow/pull/56036#pullrequestreview-6291469555,False,False,,,
 apache/arrow,56041,2026-12-11,review,https://github.com/apache/arrow/pull/56041#pullrequestreview-6291849482,False,False,,,
@@ -973,7 +973,7 @@ apache/arrow,55803,2026-12-11,review,https://github.com/apache/arrow/pull/55803#
 apache/arrow,56017,2026-12-11,line,https://github.com/apache/arrow/pull/56017#discussion_r4857185480,True,False,,,
 apache/arrow,56017,2026-12-11,line,https://github.com/apache/arrow/pull/56017#discussion_r4857557451,True,False,,,
 apache/arrow,56017,2026-12-11,line,https://github.com/apache/arrow/pull/56017#discussion_r4857557479,True,False,,,
-apache/arrow,56017,2026-12-11,line,https://github.com/apache/arrow/pull/56017#discussion_r4857557491,True,True,S:R-001,,match checked by hand
+apache/arrow,56017,2026-12-11,line,https://github.com/apache/arrow/pull/56017#discussion_r4857557491,True,True,S:R-001,,"match checked, held up"
 apache/arrow,56017,2026-12-11,line,https://github.com/apache/arrow/pull/56017#discussion_r4857557500,True,False,,,
 apache/arrow,56017,2026-12-11,review,https://github.com/apache/arrow/pull/56017#pullrequestreview-6261531671,False,False,,,
 apache/arrow,56017,2026-12-11,review,https://github.com/apache/arrow/pull/56017#pullrequestreview-6275108013,False,False,,,
@@ -988,11 +988,11 @@ apache/arrow,55786,2026-12-11,line,https://github.com/apache/arrow/pull/55786#di
 apache/arrow,55786,2026-12-11,review,https://github.com/apache/arrow/pull/55786#pullrequestreview-6299851226,False,False,,,
 apache/arrow,55864,2026-12-14,line,https://github.com/apache/arrow/pull/55864#discussion_r4768289125,False,False,,,
 apache/arrow,55864,2026-12-14,line,https://github.com/apache/arrow/pull/55864#discussion_r4773865571,True,False,,,
-apache/arrow,55864,2026-12-14,line,https://github.com/apache/arrow/pull/55864#discussion_r4776768880,True,True,S:R-003,,match checked by hand
+apache/arrow,55864,2026-12-14,line,https://github.com/apache/arrow/pull/55864#discussion_r4776768880,True,True,S:R-003,,"match checked, held up"
 apache/arrow,55864,2026-12-14,review,https://github.com/apache/arrow/pull/55864#pullrequestreview-6149206058,False,False,,,
 apache/arrow,55864,2026-12-14,review,https://github.com/apache/arrow/pull/55864#pullrequestreview-6159264879,False,False,,,
 apache/arrow,55864,2026-12-14,review,https://github.com/apache/arrow/pull/55864#pullrequestreview-6246044288,False,False,,,
-apache/arrow,56033,2026-12-14,line,https://github.com/apache/arrow/pull/56033#discussion_r4878954835,True,True,,F:R-009,match checked by hand
+apache/arrow,56033,2026-12-14,line,https://github.com/apache/arrow/pull/56033#discussion_r4878954835,True,True,,F:R-009,"match checked, held up"
 apache/arrow,56033,2026-12-14,line,https://github.com/apache/arrow/pull/56033#discussion_r4879116298,True,False,,,
 apache/arrow,56033,2026-12-14,review,https://github.com/apache/arrow/pull/56033#pullrequestreview-6287960508,False,False,,,
 apache/arrow,56223,2026-12-14,line,https://github.com/apache/arrow/pull/56223#discussion_r4911798468,False,False,,,
@@ -1014,7 +1014,7 @@ apache/arrow,55506,2026-12-15,line,https://github.com/apache/arrow/pull/55506#di
 apache/arrow,55506,2026-12-15,line,https://github.com/apache/arrow/pull/55506#discussion_r4896447770,True,False,,,
 apache/arrow,55506,2026-12-15,review,https://github.com/apache/arrow/pull/55506#pullrequestreview-6144016434,False,False,,,
 apache/arrow,55506,2026-12-15,review,https://github.com/apache/arrow/pull/55506#pullrequestreview-6309961182,False,False,,,
-apache/arrow,56233,2026-12-15,line,https://github.com/apache/arrow/pull/56233#discussion_r4923355147,True,True,S:R-001,F:R-002,match checked by hand
+apache/arrow,56233,2026-12-15,line,https://github.com/apache/arrow/pull/56233#discussion_r4923355147,True,True,S:R-001,F:R-002,"match checked, held up"
 apache/arrow,56233,2026-12-15,review,https://github.com/apache/arrow/pull/56233#pullrequestreview-6336157654,False,False,,,
 apache/arrow,56225,2026-12-15,line,https://github.com/apache/arrow/pull/56225#discussion_r4916911550,True,False,,,
 apache/arrow,56225,2026-12-15,line,https://github.com/apache/arrow/pull/56225#discussion_r4916931866,False,False,,,
@@ -1028,7 +1028,7 @@ apache/arrow,56056,2026-12-16,review,https://github.com/apache/arrow/pull/56056#
 huggingface/transformers,52006,2026-12-11,review,https://github.com/huggingface/transformers/pull/52006#pullrequestreview-6298167045,False,False,,,
 huggingface/transformers,51923,2026-12-11,line,https://github.com/huggingface/transformers/pull/51923#discussion_r4857472311,True,True,,,
 huggingface/transformers,51923,2026-12-11,line,https://github.com/huggingface/transformers/pull/51923#discussion_r4857491854,True,False,,,
-huggingface/transformers,51923,2026-12-11,line,https://github.com/huggingface/transformers/pull/51923#discussion_r4857516985,True,True,S:R-006,F:R-001,match checked by hand
+huggingface/transformers,51923,2026-12-11,line,https://github.com/huggingface/transformers/pull/51923#discussion_r4857516985,True,True,S:R-006,F:R-001,"match checked, held up"
 huggingface/transformers,51923,2026-12-11,line,https://github.com/huggingface/transformers/pull/51923#discussion_r4886367588,False,False,,,
 huggingface/transformers,51923,2026-12-11,line,https://github.com/huggingface/transformers/pull/51923#discussion_r4886376081,True,False,,,
 huggingface/transformers,51923,2026-12-11,review,https://github.com/huggingface/transformers/pull/51923#pullrequestreview-6261430186,False,False,,,
@@ -1044,7 +1044,7 @@ huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/tr
 huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/transformers/pull/51947#discussion_r4870307281,False,False,,,
 huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/transformers/pull/51947#discussion_r4870335048,False,False,,,
 huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/transformers/pull/51947#discussion_r4870347171,False,False,,,
-huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/transformers/pull/51947#discussion_r4870381201,True,True,S:R-005,,match checked by hand
+huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/transformers/pull/51947#discussion_r4870381201,True,True,S:R-005,,"match checked, held up"
 huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/transformers/pull/51947#discussion_r4874595164,True,False,,,
 huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/transformers/pull/51947#discussion_r4886073515,True,False,,,
 huggingface/transformers,51947,2026-12-14,line,https://github.com/huggingface/transformers/pull/51947#discussion_r4886265114,False,False,,,
@@ -1055,7 +1055,7 @@ huggingface/transformers,51947,2026-12-14,review,https://github.com/huggingface/
 huggingface/transformers,51947,2026-12-14,review,https://github.com/huggingface/transformers/pull/51947#pullrequestreview-6327439808,False,False,,,
 huggingface/transformers,52074,2026-12-14,line,https://github.com/huggingface/transformers/pull/52074#discussion_r4911941692,False,False,,,
 huggingface/transformers,52074,2026-12-14,review,https://github.com/huggingface/transformers/pull/52074#pullrequestreview-6329272938,False,False,,,
-huggingface/transformers,51931,2026-12-14,line,https://github.com/huggingface/transformers/pull/51931#discussion_r4874068479,True,True,,F:R-014,match checked by hand
+huggingface/transformers,51931,2026-12-14,line,https://github.com/huggingface/transformers/pull/51931#discussion_r4874068479,True,True,,F:R-014,"match checked, held up"
 huggingface/transformers,51931,2026-12-14,review,https://github.com/huggingface/transformers/pull/51931#pullrequestreview-6282012033,False,False,,,
 huggingface/transformers,52081,2026-12-14,review,https://github.com/huggingface/transformers/pull/52081#pullrequestreview-6333221117,False,False,,,
 huggingface/transformers,51928,2026-12-14,review,https://github.com/huggingface/transformers/pull/51928#pullrequestreview-6334251600,False,False,,,
@@ -1064,10 +1064,10 @@ huggingface/transformers,52083,2026-12-14,line,https://github.com/huggingface/tr
 huggingface/transformers,52083,2026-12-14,line,https://github.com/huggingface/transformers/pull/52083#discussion_r4916173923,True,False,,,
 huggingface/transformers,52083,2026-12-14,review,https://github.com/huggingface/transformers/pull/52083#pullrequestreview-6334573964,False,False,,,
 huggingface/transformers,52085,2026-12-14,review,https://github.com/huggingface/transformers/pull/52085#pullrequestreview-6335322439,False,False,,,
-huggingface/transformers,51954,2026-12-14,line,https://github.com/huggingface/transformers/pull/51954#discussion_r4872536365,True,True,S:R-001,F:R-002,match checked by hand
-huggingface/transformers,51954,2026-12-14,line,https://github.com/huggingface/transformers/pull/51954#discussion_r4872539076,True,True,S:R-001,F:R-002,match checked by hand
-huggingface/transformers,51979,2026-12-14,line,https://github.com/huggingface/transformers/pull/51979#discussion_r4886501792,True,True,S:R-001,F:R-002,match checked by hand
-huggingface/transformers,51979,2026-12-14,line,https://github.com/huggingface/transformers/pull/51979#discussion_r4886509109,True,True,S:R-001,F:R-002,match checked by hand
+huggingface/transformers,51954,2026-12-14,line,https://github.com/huggingface/transformers/pull/51954#discussion_r4872536365,True,True,S:R-001,F:R-002,"match checked, held up"
+huggingface/transformers,51954,2026-12-14,line,https://github.com/huggingface/transformers/pull/51954#discussion_r4872539076,True,True,S:R-001,F:R-002,"match checked, held up"
+huggingface/transformers,51979,2026-12-14,line,https://github.com/huggingface/transformers/pull/51979#discussion_r4886501792,True,True,S:R-001,F:R-002,"match checked, held up"
+huggingface/transformers,51979,2026-12-14,line,https://github.com/huggingface/transformers/pull/51979#discussion_r4886509109,True,True,S:R-001,F:R-002,"match checked, held up"
 huggingface/transformers,51979,2026-12-14,line,https://github.com/huggingface/transformers/pull/51979#discussion_r4886511070,False,False,,,
 huggingface/transformers,51979,2026-12-14,line,https://github.com/huggingface/transformers/pull/51979#discussion_r4918482199,True,False,,,
 huggingface/transformers,51979,2026-12-14,review,https://github.com/huggingface/transformers/pull/51979#pullrequestreview-6297118570,False,False,,,
@@ -1080,10 +1080,10 @@ huggingface/transformers,52099,2026-12-15,review,https://github.com/huggingface/
 huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4885930563,True,False,,,
 huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4885939506,False,False,,,
 huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4885945816,True,True,,,
-huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4885951758,True,True,S:R-001,F:R-003,match checked by hand
+huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4885951758,True,True,S:R-001,F:R-003,"match checked, held up"
 huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4885955304,False,False,,,
 huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4885958758,True,False,,,
-huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4918570658,True,True,S:R-006,F:R-001,match checked by hand
+huggingface/transformers,51995,2026-12-15,line,https://github.com/huggingface/transformers/pull/51995#discussion_r4918570658,True,True,S:R-006,F:R-001,"match checked, held up"
 huggingface/transformers,51995,2026-12-15,review,https://github.com/huggingface/transformers/pull/51995#pullrequestreview-6348430907,False,False,,,
 huggingface/transformers,52100,2026-12-15,line,https://github.com/huggingface/transformers/pull/52100#discussion_r4927255252,True,True,,,
 huggingface/transformers,52100,2026-12-15,line,https://github.com/huggingface/transformers/pull/52100#discussion_r4927407432,False,False,,,
@@ -1129,7 +1129,7 @@ huggingface/transformers,52095,2026-12-16,line,https://github.com/huggingface/tr
 huggingface/transformers,52095,2026-12-16,line,https://github.com/huggingface/transformers/pull/52095#discussion_r4927107781,False,False,,,
 huggingface/transformers,52095,2026-12-16,line,https://github.com/huggingface/transformers/pull/52095#discussion_r4927119342,True,False,,,
 huggingface/transformers,52095,2026-12-16,line,https://github.com/huggingface/transformers/pull/52095#discussion_r4929628653,True,True,,,
-huggingface/transformers,52095,2026-12-16,line,https://github.com/huggingface/transformers/pull/52095#discussion_r4929641494,True,True,S:R-001,F:R-003,match checked by hand
+huggingface/transformers,52095,2026-12-16,line,https://github.com/huggingface/transformers/pull/52095#discussion_r4929641494,True,True,S:R-001,F:R-003,"match checked, held up"
 huggingface/transformers,52095,2026-12-16,review,https://github.com/huggingface/transformers/pull/52095#pullrequestreview-6348050985,True,False,,,
 huggingface/transformers,52095,2026-12-16,review,https://github.com/huggingface/transformers/pull/52095#pullrequestreview-6349376815,False,False,,,
 huggingface/transformers,51804,2026-12-16,line,https://github.com/huggingface/transformers/pull/51804#discussion_r4823686652,True,False,,,
@@ -1174,10 +1174,10 @@ matplotlib/matplotlib,32638,2026-11-23,line,https://github.com/matplotlib/matplo
 matplotlib/matplotlib,32638,2026-11-23,review,https://github.com/matplotlib/matplotlib/pull/32638#pullrequestreview-6009115658,False,False,,,
 matplotlib/matplotlib,32638,2026-11-23,review,https://github.com/matplotlib/matplotlib/pull/32638#pullrequestreview-6023155726,False,False,,,
 matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660074283,True,False,,,
-matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660090647,True,True,,F:R-009,match checked by hand
+matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660090647,True,True,,F:R-009,"match checked, held up"
 matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660092592,True,False,,,
-matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660095265,True,True,,F:R-009,match checked by hand
-matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660100236,True,True,,F:R-009,match checked by hand
+matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660095265,True,True,,F:R-009,"match checked, held up"
+matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660100236,True,True,,F:R-009,"match checked, held up"
 matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660120594,True,False,,,
 matplotlib/matplotlib,32643,2026-11-23,line,https://github.com/matplotlib/matplotlib/pull/32643#discussion_r4660123572,True,False,,,
 matplotlib/matplotlib,32612,2026-11-24,line,https://github.com/matplotlib/matplotlib/pull/32612#discussion_r4584096373,True,False,,,
@@ -1290,8 +1290,8 @@ rust-lang/rust-clippy,18041,2026-11-18,review,https://github.com/rust-lang/rust-
 rust-lang/rust-clippy,18041,2026-11-18,review,https://github.com/rust-lang/rust-clippy/pull/18041#pullrequestreview-5942427280,False,False,,,
 rust-lang/rust-clippy,18092,2026-11-18,review,https://github.com/rust-lang/rust-clippy/pull/18092#pullrequestreview-5962406326,False,False,,,
 rust-lang/rust-clippy,18086,2026-11-19,review,https://github.com/rust-lang/rust-clippy/pull/18086#pullrequestreview-5967570805,False,False,,,
-rust-lang/rust-clippy,18103,2026-11-19,line,https://github.com/rust-lang/rust-clippy/pull/18103#discussion_r4628916077,True,True,S:R-003,,match checked by hand
-rust-lang/rust-clippy,18103,2026-11-19,review,https://github.com/rust-lang/rust-clippy/pull/18103#pullrequestreview-5975285698,True,True,S:R-003,,match checked by hand
+rust-lang/rust-clippy,18103,2026-11-19,line,https://github.com/rust-lang/rust-clippy/pull/18103#discussion_r4628916077,True,True,S:R-003,,"match checked, held up"
+rust-lang/rust-clippy,18103,2026-11-19,review,https://github.com/rust-lang/rust-clippy/pull/18103#pullrequestreview-5975285698,True,True,S:R-003,,"match checked, held up"
 rust-lang/rust-clippy,18103,2026-11-19,review,https://github.com/rust-lang/rust-clippy/pull/18103#pullrequestreview-5982520957,False,False,,,
 rust-lang/rust-clippy,18101,2026-11-19,review,https://github.com/rust-lang/rust-clippy/pull/18101#pullrequestreview-5978785719,False,False,,,
 rust-lang/rust-clippy,18078,2026-11-20,line,https://github.com/rust-lang/rust-clippy/pull/18078#discussion_r4604802858,True,False,,,
@@ -1316,7 +1316,7 @@ rust-lang/rust-clippy,18164,2026-12-02,review,https://github.com/rust-lang/rust-
 rust-lang/rust-clippy,18164,2026-12-02,review,https://github.com/rust-lang/rust-clippy/pull/18164#pullrequestreview-6156634649,False,False,,,
 rust-lang/rust-clippy,17970,2026-12-03,review,https://github.com/rust-lang/rust-clippy/pull/17970#pullrequestreview-5758891131,False,False,,,
 rust-lang/rust-clippy,18050,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/18050#discussion_r4566274489,True,True,,,removed: match did not hold up
-rust-lang/rust-clippy,18050,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/18050#discussion_r4575122474,True,True,S:R-008,F:R-009,match checked by hand
+rust-lang/rust-clippy,18050,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/18050#discussion_r4575122474,True,True,S:R-008,F:R-009,"match checked, held up"
 rust-lang/rust-clippy,18050,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/18050#discussion_r4575142819,True,True,,,
 rust-lang/rust-clippy,18050,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/18050#discussion_r4575360417,True,True,,,
 rust-lang/rust-clippy,18050,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/18050#discussion_r4575361367,True,False,,,
@@ -1327,11 +1327,11 @@ rust-lang/rust-clippy,18050,2026-12-04,review,https://github.com/rust-lang/rust-
 rust-lang/rust-clippy,18050,2026-12-04,review,https://github.com/rust-lang/rust-clippy/pull/18050#pullrequestreview-6147846152,True,True,,,
 rust-lang/rust-clippy,18192,2026-12-04,review,https://github.com/rust-lang/rust-clippy/pull/18192#pullrequestreview-6185354323,False,False,,,
 rust-lang/rust-clippy,18192,2026-12-04,review,https://github.com/rust-lang/rust-clippy/pull/18192#pullrequestreview-6190729732,False,False,,,
-rust-lang/rust-clippy,17852,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/17852#discussion_r4286124673,True,True,S:R-014,F:R-015,match checked by hand
+rust-lang/rust-clippy,17852,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/17852#discussion_r4286124673,True,True,S:R-014,F:R-015,"match checked, held up"
 rust-lang/rust-clippy,17852,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/17852#discussion_r4307131903,True,False,,,
-rust-lang/rust-clippy,17852,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/17852#discussion_r4307134685,True,True,S:R-005,F:R-007,match checked by hand
+rust-lang/rust-clippy,17852,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/17852#discussion_r4307134685,True,True,S:R-005,F:R-007,"match checked, held up"
 rust-lang/rust-clippy,17852,2026-12-04,line,https://github.com/rust-lang/rust-clippy/pull/17852#discussion_r4307137497,False,False,,,
-rust-lang/rust-clippy,17852,2026-12-04,review,https://github.com/rust-lang/rust-clippy/pull/17852#pullrequestreview-5459073736,True,True,S:R-005,,match checked by hand
+rust-lang/rust-clippy,17852,2026-12-04,review,https://github.com/rust-lang/rust-clippy/pull/17852#pullrequestreview-5459073736,True,True,S:R-005,,"match checked, held up"
 rust-lang/rust-clippy,17852,2026-12-04,review,https://github.com/rust-lang/rust-clippy/pull/17852#pullrequestreview-5604959260,False,False,,,
 rust-lang/rust-clippy,17852,2026-12-04,review,https://github.com/rust-lang/rust-clippy/pull/17852#pullrequestreview-5962956863,False,False,,,
 rust-lang/rust-clippy,18125,2026-12-08,line,https://github.com/rust-lang/rust-clippy/pull/18125#discussion_r4664880984,False,False,,,
@@ -1370,7 +1370,7 @@ rust-lang/rust-clippy,18166,2026-12-13,line,https://github.com/rust-lang/rust-cl
 rust-lang/rust-clippy,18166,2026-12-13,line,https://github.com/rust-lang/rust-clippy/pull/18166#discussion_r4729668385,True,False,,,
 rust-lang/rust-clippy,18166,2026-12-13,line,https://github.com/rust-lang/rust-clippy/pull/18166#discussion_r4729676993,True,False,,,
 rust-lang/rust-clippy,18166,2026-12-13,line,https://github.com/rust-lang/rust-clippy/pull/18166#discussion_r4732092424,True,False,,,
-rust-lang/rust-clippy,18166,2026-12-13,line,https://github.com/rust-lang/rust-clippy/pull/18166#discussion_r4744527274,True,True,S:R-002,F:R-017,match checked by hand
+rust-lang/rust-clippy,18166,2026-12-13,line,https://github.com/rust-lang/rust-clippy/pull/18166#discussion_r4744527274,True,True,S:R-002,F:R-017,"match checked, held up"
 rust-lang/rust-clippy,18166,2026-12-13,line,https://github.com/rust-lang/rust-clippy/pull/18166#discussion_r4904168997,False,False,,,
 rust-lang/rust-clippy,18166,2026-12-13,review,https://github.com/rust-lang/rust-clippy/pull/18166#pullrequestreview-6100982976,True,False,,,
 rust-lang/rust-clippy,18166,2026-12-13,review,https://github.com/rust-lang/rust-clippy/pull/18166#pullrequestreview-6103635906,False,False,,,
@@ -1379,10 +1379,10 @@ rust-lang/rust-clippy,18166,2026-12-13,review,https://github.com/rust-lang/rust-
 rust-lang/rust-clippy,18249,2026-12-13,review,https://github.com/rust-lang/rust-clippy/pull/18249#pullrequestreview-6320617055,False,False,,,
 rust-lang/rust-clippy,18250,2026-12-13,review,https://github.com/rust-lang/rust-clippy/pull/18250#pullrequestreview-6322157520,False,False,,,
 rust-lang/rust-clippy,18257,2026-12-16,review,https://github.com/rust-lang/rust-clippy/pull/18257#pullrequestreview-6364103103,False,False,,,
-rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r3987866201,True,True,S:R-007,F:R-004,match checked by hand
-rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r3987878258,True,True,S:R-019,,match checked by hand
-rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r4136304052,True,True,S:R-009,F:R-008,match checked by hand
-rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r4136385760,True,True,S:R-003,F:R-006,match checked by hand
+rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r3987866201,True,True,S:R-007,F:R-004,"match checked, held up"
+rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r3987878258,True,True,S:R-019,,"match checked, held up"
+rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r4136304052,True,True,S:R-009,F:R-008,"match checked, held up"
+rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r4136385760,True,True,S:R-003,F:R-006,"match checked, held up"
 rust-lang/rust-clippy,17720,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17720#discussion_r4136434834,True,False,,,
 rust-lang/rust-clippy,17720,2026-12-16,review,https://github.com/rust-lang/rust-clippy/pull/17720#pullrequestreview-5177175728,False,False,,,
 rust-lang/rust-clippy,17720,2026-12-16,review,https://github.com/rust-lang/rust-clippy/pull/17720#pullrequestreview-5356014348,False,False,,,
@@ -1390,7 +1390,7 @@ rust-lang/rust-clippy,17720,2026-12-16,review,https://github.com/rust-lang/rust-
 rust-lang/rust-clippy,17864,2026-12-16,line,https://github.com/rust-lang/rust-clippy/pull/17864#discussion_r4303164510,False,False,,,
 rust-lang/rust-clippy,17864,2026-12-16,review,https://github.com/rust-lang/rust-clippy/pull/17864#pullrequestreview-5558386340,True,True,,,
 rust-lang/rust-clippy,17864,2026-12-16,review,https://github.com/rust-lang/rust-clippy/pull/17864#pullrequestreview-5563059130,True,True,,,
-prometheus/prometheus,20695,2026-12-04,line,https://github.com/prometheus/prometheus/pull/20695#discussion_r4791791543,True,True,S:R-001,F:R-001,match checked by hand
+prometheus/prometheus,20695,2026-12-04,line,https://github.com/prometheus/prometheus/pull/20695#discussion_r4791791543,True,True,S:R-001,F:R-001,"match checked, held up"
 prometheus/prometheus,20695,2026-12-04,review,https://github.com/prometheus/prometheus/pull/20695#pullrequestreview-6178928747,False,False,,,
 prometheus/prometheus,20489,2026-12-04,line,https://github.com/prometheus/prometheus/pull/20489#discussion_r4708630798,True,True,,,
 prometheus/prometheus,20489,2026-12-04,review,https://github.com/prometheus/prometheus/pull/20489#pullrequestreview-5969584719,False,False,,,
@@ -1402,7 +1402,7 @@ prometheus/prometheus,20659,2026-12-04,review,https://github.com/prometheus/prom
 prometheus/prometheus,20678,2026-12-04,review,https://github.com/prometheus/prometheus/pull/20678#pullrequestreview-6188122869,False,False,,,
 prometheus/prometheus,20687,2026-12-04,line,https://github.com/prometheus/prometheus/pull/20687#discussion_r4783980316,True,True,,,
 prometheus/prometheus,20687,2026-12-04,line,https://github.com/prometheus/prometheus/pull/20687#discussion_r4788303769,True,False,,,
-prometheus/prometheus,20687,2026-12-04,line,https://github.com/prometheus/prometheus/pull/20687#discussion_r4788304061,True,True,S:R-002,F:R-002,match checked by hand
+prometheus/prometheus,20687,2026-12-04,line,https://github.com/prometheus/prometheus/pull/20687#discussion_r4788304061,True,True,S:R-002,F:R-002,"match checked, held up"
 prometheus/prometheus,20687,2026-12-04,line,https://github.com/prometheus/prometheus/pull/20687#discussion_r4788304305,True,False,,,
 prometheus/prometheus,20687,2026-12-04,review,https://github.com/prometheus/prometheus/pull/20687#pullrequestreview-6168829631,False,False,,,
 prometheus/prometheus,20687,2026-12-04,review,https://github.com/prometheus/prometheus/pull/20687#pullrequestreview-6189083656,False,False,,,
@@ -1412,35 +1412,35 @@ prometheus/prometheus,20725,2026-12-06,review,https://github.com/prometheus/prom
 prometheus/prometheus,20725,2026-12-06,review,https://github.com/prometheus/prometheus/pull/20725#pullrequestreview-6211575497,False,False,,,
 prometheus/prometheus,20701,2026-12-07,line,https://github.com/prometheus/prometheus/pull/20701#discussion_r4823922438,True,True,,,
 prometheus/prometheus,20701,2026-12-07,line,https://github.com/prometheus/prometheus/pull/20701#discussion_r4823928931,True,True,,,
-prometheus/prometheus,20701,2026-12-07,line,https://github.com/prometheus/prometheus/pull/20701#discussion_r4824026065,True,True,S:R-003,F:R-008,match checked by hand
+prometheus/prometheus,20701,2026-12-07,line,https://github.com/prometheus/prometheus/pull/20701#discussion_r4824026065,True,True,S:R-003,F:R-008,"match checked, held up"
 prometheus/prometheus,20701,2026-12-07,review,https://github.com/prometheus/prometheus/pull/20701#pullrequestreview-6219497627,True,True,,,
-prometheus/prometheus,20712,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20712#discussion_r4800982847,True,True,S:R-001,F:R-001,match checked by hand
+prometheus/prometheus,20712,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20712#discussion_r4800982847,True,True,S:R-001,F:R-001,"match checked, held up"
 prometheus/prometheus,20712,2026-12-08,review,https://github.com/prometheus/prometheus/pull/20712#pullrequestreview-6190544665,True,False,,,
-prometheus/prometheus,20730,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20730#discussion_r4831528607,True,True,,F:R-007,match checked by hand
+prometheus/prometheus,20730,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20730#discussion_r4831528607,True,True,,F:R-007,"match checked, held up"
 prometheus/prometheus,20730,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20730#discussion_r4831528894,True,True,,,
-prometheus/prometheus,20730,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20730#discussion_r4831529093,True,True,S:R-001,F:R-001,match checked by hand
-prometheus/prometheus,20730,2026-12-08,review,https://github.com/prometheus/prometheus/pull/20730#pullrequestreview-6215118356,True,True,S:R-001,F:R-001,match checked by hand
+prometheus/prometheus,20730,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20730#discussion_r4831529093,True,True,S:R-001,F:R-001,"match checked, held up"
+prometheus/prometheus,20730,2026-12-08,review,https://github.com/prometheus/prometheus/pull/20730#pullrequestreview-6215118356,True,True,S:R-001,F:R-001,"match checked, held up"
 prometheus/prometheus,20730,2026-12-08,review,https://github.com/prometheus/prometheus/pull/20730#pullrequestreview-6236275851,False,False,,,
 prometheus/prometheus,20730,2026-12-08,review,https://github.com/prometheus/prometheus/pull/20730#pullrequestreview-6237148726,False,False,,,
-prometheus/prometheus,20760,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20760#discussion_r4830492109,True,True,,F:R-003,match checked by hand
+prometheus/prometheus,20760,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20760#discussion_r4830492109,True,True,,F:R-003,"match checked, held up"
 prometheus/prometheus,20760,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20760#discussion_r4830492352,True,True,,,
 prometheus/prometheus,20760,2026-12-08,review,https://github.com/prometheus/prometheus/pull/20760#pullrequestreview-6247649409,False,False,,,
 prometheus/prometheus,20758,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20758#discussion_r4830498658,True,False,,,
-prometheus/prometheus,20758,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20758#discussion_r4830498984,True,True,S:R-011,,match checked by hand
-prometheus/prometheus,20758,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20758#discussion_r4830499282,True,True,S:R-003,F:R-005,match checked by hand
+prometheus/prometheus,20758,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20758#discussion_r4830498984,True,True,S:R-011,,"match checked, held up"
+prometheus/prometheus,20758,2026-12-08,line,https://github.com/prometheus/prometheus/pull/20758#discussion_r4830499282,True,True,S:R-003,F:R-005,"match checked, held up"
 prometheus/prometheus,20758,2026-12-08,review,https://github.com/prometheus/prometheus/pull/20758#pullrequestreview-6247669950,False,False,,,
 prometheus/prometheus,20601,2026-12-09,line,https://github.com/prometheus/prometheus/pull/20601#discussion_r4781275499,True,False,,,
 prometheus/prometheus,20601,2026-12-09,line,https://github.com/prometheus/prometheus/pull/20601#discussion_r4781275657,True,True,,,
 prometheus/prometheus,20601,2026-12-09,review,https://github.com/prometheus/prometheus/pull/20601#pullrequestreview-6258518083,False,False,,,
 prometheus/prometheus,20715,2026-12-09,review,https://github.com/prometheus/prometheus/pull/20715#pullrequestreview-6242729274,False,False,,,
-prometheus/prometheus,20790,2026-12-09,line,https://github.com/prometheus/prometheus/pull/20790#discussion_r4856355418,True,True,,F:R-003,match checked by hand
+prometheus/prometheus,20790,2026-12-09,line,https://github.com/prometheus/prometheus/pull/20790#discussion_r4856355418,True,True,,F:R-003,"match checked, held up"
 prometheus/prometheus,20790,2026-12-09,review,https://github.com/prometheus/prometheus/pull/20790#pullrequestreview-6260024112,False,False,,,
 prometheus/prometheus,20790,2026-12-09,review,https://github.com/prometheus/prometheus/pull/20790#pullrequestreview-6260790544,True,True,,,
-prometheus/prometheus,20729,2026-12-09,line,https://github.com/prometheus/prometheus/pull/20729#discussion_r4840242035,True,True,S:R-001,F:R-001,match checked by hand
-prometheus/prometheus,20729,2026-12-09,line,https://github.com/prometheus/prometheus/pull/20729#discussion_r4840242212,True,True,S:R-001,F:R-001,match checked by hand
-prometheus/prometheus,20729,2026-12-09,review,https://github.com/prometheus/prometheus/pull/20729#pullrequestreview-6213197023,True,True,S:R-001,F:R-001,match checked by hand
+prometheus/prometheus,20729,2026-12-09,line,https://github.com/prometheus/prometheus/pull/20729#discussion_r4840242035,True,True,S:R-001,F:R-001,"match checked, held up"
+prometheus/prometheus,20729,2026-12-09,line,https://github.com/prometheus/prometheus/pull/20729#discussion_r4840242212,True,True,S:R-001,F:R-001,"match checked, held up"
+prometheus/prometheus,20729,2026-12-09,review,https://github.com/prometheus/prometheus/pull/20729#pullrequestreview-6213197023,True,True,S:R-001,F:R-001,"match checked, held up"
 prometheus/prometheus,20729,2026-12-09,review,https://github.com/prometheus/prometheus/pull/20729#pullrequestreview-6261425637,False,False,,,
-prometheus/prometheus,20713,2026-12-10,line,https://github.com/prometheus/prometheus/pull/20713#discussion_r4799883489,True,True,,F:R-011,match checked by hand
+prometheus/prometheus,20713,2026-12-10,line,https://github.com/prometheus/prometheus/pull/20713#discussion_r4799883489,True,True,,F:R-011,"match checked, held up"
 prometheus/prometheus,20713,2026-12-10,line,https://github.com/prometheus/prometheus/pull/20713#discussion_r4799883671,True,False,,,
 prometheus/prometheus,20778,2026-12-10,review,https://github.com/prometheus/prometheus/pull/20778#pullrequestreview-6238628886,False,False,,,
 prometheus/prometheus,20741,2026-12-11,line,https://github.com/prometheus/prometheus/pull/20741#discussion_r4826939689,True,False,,,
@@ -1456,16 +1456,16 @@ prometheus/prometheus,20819,2026-12-14,review,https://github.com/prometheus/prom
 prometheus/prometheus,20819,2026-12-14,review,https://github.com/prometheus/prometheus/pull/20819#pullrequestreview-6327182066,False,False,,,
 prometheus/prometheus,20797,2026-12-14,review,https://github.com/prometheus/prometheus/pull/20797#pullrequestreview-6262633553,True,True,,,removed: match did not hold up
 prometheus/prometheus,20797,2026-12-14,review,https://github.com/prometheus/prometheus/pull/20797#pullrequestreview-6330935145,False,False,,,
-prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275199,True,True,S:R-001,F:R-001,match checked by hand
-prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275235,True,True,,F:R-003,match checked by hand
-prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275247,True,True,,F:R-003,match checked by hand
-prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275258,True,True,S:R-001,F:R-001,match checked by hand
+prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275199,True,True,S:R-001,F:R-001,"match checked, held up"
+prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275235,True,True,,F:R-003,"match checked, held up"
+prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275247,True,True,,F:R-003,"match checked, held up"
+prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275258,True,True,S:R-001,F:R-001,"match checked, held up"
 prometheus/prometheus,20793,2026-12-14,line,https://github.com/prometheus/prometheus/pull/20793#discussion_r4913275266,True,True,,,
 prometheus/prometheus,20793,2026-12-14,review,https://github.com/prometheus/prometheus/pull/20793#pullrequestreview-6330931247,True,True,,,removed: match did not hold up
 prometheus/prometheus,20863,2026-12-14,review,https://github.com/prometheus/prometheus/pull/20863#pullrequestreview-6335015208,False,False,,,
 prometheus/prometheus,20863,2026-12-14,review,https://github.com/prometheus/prometheus/pull/20863#pullrequestreview-6335634038,False,False,,,
-prometheus/prometheus,20786,2026-12-15,review,https://github.com/prometheus/prometheus/pull/20786#pullrequestreview-6243193843,True,True,S:R-001,F:R-001,match checked by hand
-prometheus/prometheus,20786,2026-12-15,review,https://github.com/prometheus/prometheus/pull/20786#pullrequestreview-6254112304,True,True,S:R-011,,match checked by hand
+prometheus/prometheus,20786,2026-12-15,review,https://github.com/prometheus/prometheus/pull/20786#pullrequestreview-6243193843,True,True,S:R-001,F:R-001,"match checked, held up"
+prometheus/prometheus,20786,2026-12-15,review,https://github.com/prometheus/prometheus/pull/20786#pullrequestreview-6254112304,True,True,S:R-011,,"match checked, held up"
 prometheus/prometheus,20786,2026-12-15,review,https://github.com/prometheus/prometheus/pull/20786#pullrequestreview-6349986860,False,False,,,
 prometheus/prometheus,20855,2026-12-15,review,https://github.com/prometheus/prometheus/pull/20855#pullrequestreview-6349678205,False,False,,,
 prometheus/prometheus,20818,2026-12-15,review,https://github.com/prometheus/prometheus/pull/20818#pullrequestreview-6347881566,False,False,,,
@@ -1478,15 +1478,15 @@ prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/promet
 prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4916583839,True,False,,,
 prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4916584212,True,False,,,
 prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4916584507,True,True,,,
-prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4916584770,True,True,,F:R-022,match checked by hand
-prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4916585034,True,True,,F:R-022,match checked by hand
+prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4916584770,True,True,,F:R-022,"match checked, held up"
+prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4916585034,True,True,,F:R-022,"match checked, held up"
 prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4942259053,True,False,,,
-prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4942259164,True,True,,F:R-003,match checked by hand
+prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4942259164,True,True,,F:R-003,"match checked, held up"
 prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4942259320,True,True,,,
-prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4942259515,True,True,S:R-001,F:R-001,match checked by hand
-prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4942259651,True,True,S:R-002,F:R-002,match checked by hand
+prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4942259515,True,True,S:R-001,F:R-001,"match checked, held up"
+prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4942259651,True,True,S:R-002,F:R-002,"match checked, held up"
 prometheus/prometheus,20798,2026-12-16,line,https://github.com/prometheus/prometheus/pull/20798#discussion_r4943172379,True,True,,,
-prometheus/prometheus,20798,2026-12-16,review,https://github.com/prometheus/prometheus/pull/20798#pullrequestreview-6335093017,True,True,,F:R-022,match checked by hand
+prometheus/prometheus,20798,2026-12-16,review,https://github.com/prometheus/prometheus/pull/20798#pullrequestreview-6335093017,True,True,,F:R-022,"match checked, held up"
 prometheus/prometheus,20798,2026-12-16,review,https://github.com/prometheus/prometheus/pull/20798#pullrequestreview-6366644442,True,True,,,
 prometheus/prometheus,20798,2026-12-16,review,https://github.com/prometheus/prometheus/pull/20798#pullrequestreview-6377364867,False,False,,,
 prometheus/prometheus,20897,2026-12-17,review,https://github.com/prometheus/prometheus/pull/20897#pullrequestreview-6387728424,False,False,,,

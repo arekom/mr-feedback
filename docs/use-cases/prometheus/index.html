@@ -77,7 +77,7 @@
   <ul>
     <li>Mr.&nbsp;Feedback ran from its main branch, once on Sonnet and once on Fable, as a dry run that could not post, push or save.</li>
     <li>One judge, Fable, read each comment once: did it ask for a change, had a person asked for the same on an older PR, and which rule from each model would have flagged it in the diff. A second judge, Sonnet, gave the same answers on 89 to 99% of comments.</li>
-    <li>Every match was then read by hand. 3 matchs didn’t hold up and were removed.</li>
+    <li>Claude then read every match again, one at a time, in a separate pass from the judges. 3 matchs didn’t hold up and were removed.</li>
     <li>Rules that need the PR description, the commits or CI rather than the code don’t count, since this test reads the diff.</li>
     <li>Some reviewers posted text drafted by AI tools under their own name. Those count as theirs.</li>
     <li>It assumes the author ran <code>check</code> and fixed what it flagged. It’s one run per model, so small gaps between them may not repeat.</li>
