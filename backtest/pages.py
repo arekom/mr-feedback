@@ -14,6 +14,9 @@ esc = html.escape
 pc = lambda a, b: round(100 * a / b) if b else 0
 day = lambda s: datetime.date.fromisoformat(s).strftime("%-d %B %Y")
 num = lambda n: f"{n:,}"
+# Mr. Feedback ran twice, on two models. Pages give one figure, or the range the two runs span.
+rng = lambda a, b, s="": f"{a}{s}" if a == b else f'<span style="white-space:nowrap">{min(a, b)}–{max(a, b)}{s}</span>'
+txt = lambda a, b: f"{a}" if a == b else f"{min(a, b)} to {max(a, b)}"
 plural = lambda n, w: f"{n} {w}" + ("" if n == 1 else "es" if w.endswith(("ch", "sh", "s", "x")) else "s")
 
 HAT = '<svg viewBox="-104 -72 208 98" aria-hidden="true"><g class="tip"><g fill="currentColor"><path d="M-68.6 -17A72 72 0 0 1 68.6 -17V0H-68.6Z"/><path d="M-69.5 -18H69.5V1H-69.5Z" fill="#d9301a"/><path d="M-76 0H76C78.0 0.3 84.8 0.9 88.0 1.6C91.2 2.4 93.2 3.4 95.0 4.5C96.8 5.6 98.2 6.8 99.0 8.0C99.8 9.2 100.0 10.3 100.0 11.5C100.0 12.7 99.8 13.9 99.0 15.0C98.2 16.1 97.3 17.1 95.5 18.0C93.7 18.9 91.2 19.6 88.0 20.3C84.8 21.0 80.3 21.6 76.0 22.0C71.7 22.4 64.3 22.7 62.0 22.8H-62C-64.3 22.7 -71.7 22.4 -76.0 22.0C-80.3 21.6 -84.8 21.0 -88.0 20.3C-91.2 19.6 -93.7 18.9 -95.5 18.0C-97.3 17.1 -98.2 16.1 -99.0 15.0C-99.8 13.9 -100.0 12.7 -100.0 11.5C-100.0 10.3 -99.8 9.2 -99.0 8.0C-98.2 6.8 -96.8 5.6 -95.0 4.5C-93.2 3.4 -91.2 2.4 -88.0 1.6C-84.8 0.9 -78.0 0.3 -76.0 0.0Z"/></g></g></svg>'
@@ -55,7 +58,7 @@ def page(up, path, title, desc, body, script="", alt=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}style.css?v=30">
-<link rel="stylesheet" href="{up}use-cases/uc.css?v=2">
+<link rel="stylesheet" href="{up}use-cases/uc.css?v=3">
 </head>
 <body>
 <header><a class="logo" href="{up}">{HAT}Mr.&nbsp;Feedback</a><a href="{up}docs/">Docs</a><a href="{up}use-cases/" aria-current="page">Use cases</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a></header>
@@ -106,66 +109,56 @@ for i, p in enumerate(P):
 ''')
         rows_html.append(f'<tr><th scope="row">{esc(name)}<span>{esc(p["lang"])}</span></th>'
                          f'<td>{d["feedback"]}</td><td><b class="red">{pc(d["said"], d["feedback"])}%</b> <span>{d["said"]} of {d["feedback"]}</span></td>'
-                         f'<td><b class="green">{d["cs_said"]}</b> <span>of {d["said"]}</span></td><td><b class="green">{d["cf_said"]}</b> <span>of {d["said"]}</span></td></tr>')
+                         f'<td><b class="green">{rng(d["cs_said"], d["cf_said"])}</b> <span>of {d["said"]}</span></td></tr>')
         continue
     nxt = PAGES[(PAGES.index(p) + 1) % len(PAGES)]
     gone = [r for r in ROWS if r["project"] == p["repo"] and r["second_check"].startswith("removed")]
     mine = sum(r["project"] == p["repo"] and r["second_check"] != "" for r in ROWS)
     rows_html.append(f'<tr><th scope="row"><a href="{slug}/">{esc(name)}</a><span>{esc(p["lang"])}</span></th>'
                      f'<td>{fb}</td><td><b class="red">{big}</b> <span>{said} of {fb}</span></td>'
-                     f'<td><b class="green">{css}</b> <span>of {said}</span></td><td><b class="green">{cfs}</b> <span>of {said}</span></td></tr>')
+                     f'<td><b class="green">{rng(css, cfs)}</b> <span>of {said}</span></td></tr>')
     title = f"{name}: {big} of review requests had been asked before"
-    desc = f"We ran Mr. Feedback over {name}’s last 150 merged PRs. {said} of {fb} change requests on the newer PRs had been asked before; rules learned from older PRs would have caught {css} of them."
+    desc = f"We ran Mr. Feedback over {name}’s last 150 merged PRs. {said} of {fb} change requests on the newer PRs had been asked before; rules learned from older PRs would have caught {txt(css, cfs)} of them."
     extra = f" {plural(nd, 'more repeat')} {'was' if nd == 1 else 'were'} about how commits are split or described. Learned rules cover {'it' if nd == 1 else 'them'}, but this test only counts what’s in the code." if nd else ""
-    if css > cfs:
-        cmp = f"Here the rules learned on Sonnet caught more."
-    elif cfs > css:
-        cmp = f"Here the rules learned on Fable caught more."
-    else:
-        cmp = "Here both caught the same number."
+    # Show the rules of the run that caught more here; the method notes say which model that was.
+    top, top_model = (d["rules_f"], "Fable") if cfs > css else (d["rules_s"], "Sonnet")
     hand = (f"Claude then read every match again, one at a time, in a separate pass from the judges. {plural(len(gone), 'match')} didn’t hold up and {'was' if len(gone) == 1 else 'were'} removed."
             if gone else ("Claude then read every match again, one at a time, in a separate pass from the judges, and " + ("it held up." if mine == 1 else "both held up." if mine == 2 else f"all {mine} held up."))) if mine else "No rule matched, so there was nothing to check by hand."
     body = f"""<section class="hero">
   <p class="crumb soft"><a href="../">Use cases</a> / {esc(name)}</p>
   <h1><span class="red">{big}</span> of what {esc(name)}’s reviewers asked for had been asked&nbsp;before.</h1>
-  <p class="lead">People asked for {fb} changes on {esc(name)}’s newer 60 PRs. {said} of them repeated a point a person had made on an older PR. Rules Mr.&nbsp;Feedback learned from those older PRs would have flagged {css} of the repeats before review with Sonnet, and {cfs} with Fable.{extra}</p>
+  <p class="lead">People asked for {fb} changes on {esc(name)}’s newer 60 PRs. {said} of them repeated a point a person had made on an older PR. Rules Mr.&nbsp;Feedback learned from those older PRs would have flagged {rng(css, cfs)} of the repeats before review.{extra}</p>
   <p class="meta soft">150 merged PRs of <a href="https://github.com/{p['repo']}">{p['repo']}</a>, {day(d['range'][0])} to {day(d['range'][1])}. Rules learned from the older 90, tested on the newer 60.</p>
   <div class="figs">
     <div class="fig"><b class="red">{big}</b><span>of change requests had been asked before on an older PR ({said} of {fb})</span></div>
-    <div class="fig"><b class="green">{css} of {said}</b><span>of those repeats caught with rules learned on Sonnet</span></div>
-    <div class="fig"><b class="green">{cfs} of {said}</b><span>caught with rules learned on Fable</span></div>
+    <div class="fig"><b class="green">{rng(css, cfs)} of {said}</b><span>of those repeats caught before review by rules learned from older PRs</span></div>
     <div class="fig"><b>{d['comments']}</b><span>comments from people on the newer 60 PRs</span></div>
   </div>
 </section>
 <section id="chart">
   <h2>The gap grows PR by PR.</h2>
   <p class="lead soft sub">Change requests from people, added up over the newer PRs in the order they merged, and what would have been left if the author had run <code>check</code> with the rules learned on older PRs.</p>
-  <div class="key"><span><i style="border-color:var(--ink)"></i>Asked for by reviewers</span><span><i style="border-color:var(--green)"></i>Left with rules learned on Sonnet</span><span><i class="dash" style="border-color:var(--green)"></i>Left with rules learned on Fable</span></div>
-  <svg class="plot" role="img" aria-label="{fb} change requests over the newer 60 PRs; after check, {fb - d['cs']} would have been left with rules learned on Sonnet and {fb - d['cf']} with rules learned on Fable"></svg>
+  <div class="key"><span><i style="border-color:var(--ink)"></i>Asked for by reviewers</span><span><i style="border-color:var(--green)"></i>Left after <code>check</code></span></div>
+  <svg class="plot" role="img" aria-label="{fb} change requests over the newer 60 PRs; after check, {txt(fb - d['cs'], fb - d['cf'])} would have been left"></svg>
   <p class="ptip soft">Point at the chart to see the numbers at any PR.</p>
 </section>
 <section id="rules">
   <h2>The rules that caught them.</h2>
-  <p class="lead soft sub">Sonnet learned {len(d['rules_s'])} rules and Fable {len(d['rules_f'])}. {cmp} The top rules by catches on the newer PRs:</p>
-  <div class="cols">
-    <div><h3>Learned on Sonnet</h3><ol>
-      {rules(d['rules_s'])}
-    </ol></div>
-    <div><h3>Learned on Fable</h3><ol>
-      {rules(d['rules_f'])}
-    </ol></div>
-  </div>
+  <p class="lead soft sub">Mr.&nbsp;Feedback learned {plural(len(top), 'rule')} from the older 90 PRs. The ones that caught the most on the newer PRs:</p>
+  <ol class="one">
+      {rules(top)}
+  </ol>
 </section>
 <section id="method" class="how">
   <h2>How we measured.</h2>
   <p>We took {esc(name)}’s last 150 merged PRs from GitHub’s public data and split them by merge date. Mr.&nbsp;Feedback learned rules from the older 90. Then each of the {d['comments']} comments people left on the newer 60 was sorted: {fb} asked for a change, and {said} of those made the same kind of point a person had made on an older PR, such as asking for a test of an untested branch. The same topic alone didn’t count.</p>
   <ul>
-    <li>Mr.&nbsp;Feedback ran from its main branch, once on Sonnet and once on Fable, as a dry run that could not post, push or save.</li>
-    <li>One judge, Fable, read each comment once: did it ask for a change, had a person asked for the same on an older PR, and which rule from each model would have flagged it in the diff. A second judge, Sonnet, gave the same answers on {agreement(d)} of comments.</li>
+    <li>Mr.&nbsp;Feedback ran from its main branch as a dry run that could not post, push or save. It ran twice, once on Sonnet and once on Fable, since people use both; where the two runs differ, this page gives the range. The rules above are from the {top_model} run{", which caught more here" if css != cfs else ""}.</li>
+    <li>One judge, Fable, read each comment once: did it ask for a change, had a person asked for the same on an older PR, and which rule from each run would have flagged it in the diff. A second judge, Sonnet, gave the same answers on {agreement(d)} of comments.</li>
     <li>{hand}</li>
     <li>Rules that need the PR description, the commits or CI rather than the code don’t count, since this test reads the diff.</li>
     <li>Some reviewers posted text drafted by AI tools under their own name. Those count as theirs.</li>
-    <li>It assumes the author ran <code>check</code> and fixed what it flagged. It’s one run per model, so small gaps between them may not repeat.</li>
+    <li>It assumes the author ran <code>check</code> and fixed what it flagged. Each model ran once, so the exact counts could shift on another run.</li>
   </ul>
   <div class="cta"><a class="btn alt" href="../data.csv">Data: every comment and its verdicts (CSV)</a><a class="btn alt" href="https://github.com/arekom/mr-feedback/tree/main/backtest">How to run it again</a></div>
   <p><a href="../{nxt['slug']}/">Next: {esc(nxt['name'])} →</a></p>
@@ -173,31 +166,31 @@ for i, p in enumerate(P):
     series = json.dumps(d["series"], separators=(",", ":"))
     (out / slug).mkdir(parents=True, exist_ok=True)
     (out / slug / "index.html").write_text(page("../../", f"use-cases/{slug}/", title, desc, body,
-        f'<script type="application/json" id="series">{series}</script>\n<script src="../uc.js?v=1"></script>\n'))
+        f'<script type="application/json" id="series">{series}</script>\n<script src="../uc.js?v=2"></script>\n'))
 
 said_pct = pc(T["said"], T["feedback"])
+CAUGHT = rng(pc(T['cs_said'], T['said']), pc(T['cf_said'], T['said']), "%")
 _d = [CB["older_bot_decisions"], CB["newer_bot_decisions"]]
 CBD = {k: sum(x.get(k, 0) for x in _d) for k in ("fixed", "applied", "replied", "none")}
 CBD["all"] = sum(CBD.values())
 index = f"""<section class="hero">
   <h1>Real reviews. <span class="red">Same</span> requests.</h1>
-  <p class="lead">We ran Mr.&nbsp;Feedback over the last 150 merged PRs of 10 big open source projects. Across them, {said_pct}% of what reviewers asked for had been asked before on an older PR. Rules it learned from those older PRs would have flagged {pc(T['cs_said'], T['said'])}% of the repeats before review.</p>
+  <p class="lead">We ran Mr.&nbsp;Feedback over the last 150 merged PRs of 10 big open source projects. Across them, {said_pct}% of what reviewers asked for had been asked before on an older PR. Rules it learned from those older PRs would have flagged {CAUGHT} of the repeats before review.</p>
   <div class="figs">
     <div class="fig"><b class="red">{said_pct}%</b><span>of change requests had been asked before ({T['said']} of {T['feedback']})</span></div>
-    <div class="fig"><b class="green">{pc(T['cs_said'], T['said'])}%</b><span>of those repeats caught with rules learned on Sonnet ({T['cs_said']})</span></div>
-    <div class="fig"><b class="green">{pc(T['cf_said'], T['said'])}%</b><span>caught with rules learned on Fable ({T['cf_said']})</span></div>
+    <div class="fig"><b class="green">{CAUGHT}</b><span>of those repeats caught before review by rules learned from older PRs ({rng(T['cs_said'], T['cf_said'])})</span></div>
     <div class="fig"><b>{num(T['comments'])}</b><span>review comments from people, every match checked one by one</span></div>
   </div>
 </section>
 <section id="projects">
   <h2>Project by project.</h2>
   <div class="ds"><table>
-    <thead><tr><th scope="col">Project</th><th scope="col">Change requests</th><th scope="col">Asked before</th><th scope="col">Caught, Sonnet rules</th><th scope="col">Caught, Fable rules</th></tr></thead>
+    <thead><tr><th scope="col">Project</th><th scope="col">Change requests</th><th scope="col">Asked before</th><th scope="col">Caught before review</th></tr></thead>
     <tbody>
     {chr(10).join(rows_html)}
     </tbody>
   </table></div>
-  <p class="meta soft">Each project’s newer 60 merged PRs, tested with rules learned from its older 90. <a href="data.csv">Every comment and its verdicts (CSV)</a>.</p>
+  <p class="meta soft">Each project’s newer 60 merged PRs, tested with rules learned from its older 90. Mr.&nbsp;Feedback ran twice, on Sonnet and on Fable; a range covers both runs. <a href="data.csv">Every comment and its verdicts (CSV)</a>.</p>
 </section>
 <section>
   <div class="two">
@@ -207,8 +200,8 @@ index = f"""<section class="hero">
 </section>
 <section id="bots">
   <div class="two">
-    <h2>Learns from your team, and from what it does about your bots.</h2>
-    <p class="lead soft">AI reviewers wrote {num(BOT_TOTAL)} review comments in the PRs we read. Their words never become rules. What a person does about them can: a fix they pushed at the flagged spot, or a reply that says why not. On Cal.com, where bots wrote {BOTS['calcom']['bot']} of {BOTS['calcom']['bot'] + BOTS['calcom']['human']} review comments, people pushed a fix at the flagged spot for {CBD['fixed']} of {CBD['all']} bot line comments and answered {CBD['replied']} more. Learning from those decisions, Fable kept {CB['after']['rules_f']} rules instead of {CB['before']['rules_f']}, and Sonnet {CB['after']['rules_s']} instead of {CB['before']['rules_s']}. It didn’t catch more yet: of the {CB['after']['bot_fixed']['items']} bot points people fixed on the newer 60 PRs, {CB['after']['bot_fixed']['said']} had come up before. Some bot comments hid instructions aimed at AI tools, and it followed none.</p>
+    <h2>Learns from your team, even when a bot reviews first.</h2>
+    <p class="lead soft">AI reviewers wrote {num(BOT_TOTAL)} review comments in the PRs we read. A bot’s words never become a rule. What your team does about them does: a fix someone pushed at the flagged spot, or a reply that says why not, counts as that person’s feedback. On Cal.com, bots wrote {BOTS['calcom']['bot']} of {BOTS['calcom']['bot'] + BOTS['calcom']['human']} review comments, and people acted on {CBD['fixed'] + CBD['replied']} of {CBD['all']} bot line comments: {CBD['fixed']} fixes and {CBD['replied']} replies. Mr.&nbsp;Feedback now learns from those decisions. Over 150 PRs only {plural(CB['after']['bot_fixed']['said'], 'bot point')} came back after people fixed it, so there are no catches to show yet. Some bot comments hid instructions aimed at AI tools, and it followed none.</p>
   </div>
 </section>
 <section>
@@ -218,6 +211,6 @@ index = f"""<section class="hero">
   </div>
 </section>"""
 (out / "index.html").write_text(page("../", "use-cases/", f"Use cases: {said_pct}% of review requests had been asked before",
-    f"We ran Mr. Feedback over 10 big open source projects. {T['said']} of {T['feedback']} change requests had been asked before on an older PR; rules learned from older PRs would have caught {T['cs_said']} of them.", index))
+    f"We ran Mr. Feedback over 10 big open source projects. {T['said']} of {T['feedback']} change requests had been asked before on an older PR; rules learned from older PRs would have caught {txt(T['cs_said'], T['cf_said'])} of them.", index))
 shutil.copy(here / "results" / "comments.csv", out / "data.csv")
 print("totals", T, "| hand:", checked, "held,", removed, "removed | bots:", BOT_TOTAL, "on", BOT_PROJECTS)

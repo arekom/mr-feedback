@@ -26,12 +26,13 @@ def shot(target, main):
     print("wrote", target.relative_to(here.parent))
 
 P = json.load(open(here / "projects.json"))
-T = {k: sum(D[p["key"]][k] for p in P) for k in ("feedback", "said", "cs_said")}
+T = {k: sum(D[p["key"]][k] for p in P) for k in ("feedback", "said", "cs_said", "cf_said")}
+rng = lambda a, b, s="": f"{a}{s}" if a == b else f"{min(a, b)}–{max(a, b)}{s}"
 shot(out / "og.png", f'<h1><span class="red">{pc(T["said"], T["feedback"])}%</span> of review requests had been asked before.</h1>'
-     f'<p>10 open source projects, {T["feedback"]} change requests. Rules learned on Sonnet would have caught <span class="green">{pc(T["cs_said"], T["said"])}%</span> of the repeats.</p>')
+     f'<p>10 open source projects, {T["feedback"]} change requests. Rules learned from older PRs would have caught <span class="green">{rng(pc(T["cs_said"], T["said"]), pc(T["cf_said"], T["said"]), "%")}</span> of the repeats.</p>')
 for p in P:
     if not p.get("page"):
         continue
     d = D[p["key"]]
     shot(out / p["slug"] / "og.png", f'<h1><span class="red">{pc(d["said"], d["feedback"])}%</span> of what {p["name"]}’s reviewers asked for had been asked&nbsp;before.</h1>'
-         f'<p>Rules learned on Sonnet from older PRs would have caught <span class="green">{d["cs_said"]} of {d["said"]}</span>.</p>')
+         f'<p>Rules learned from older PRs would have caught <span class="green">{rng(d["cs_said"], d["cf_said"])} of {d["said"]}</span>.</p>')

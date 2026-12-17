@@ -180,7 +180,7 @@ Rules your team agrees on can live in the repo, so everyone gets them with a `gi
 
 ## Use cases
 
-We ran Mr. Feedback over the last 150 merged PRs of 10 big open source projects, as a dry run that posted and saved nothing. Across them, 31% of what reviewers asked for (239 of 766 change requests) had been asked before on an older PR. Rules it learned from those older PRs would have caught 46% of the repeats when it ran on Sonnet, and 41% on Fable.
+We ran Mr. Feedback over the last 150 merged PRs of 10 big open source projects, as a dry run that posted and saved nothing. Across them, 31% of what reviewers asked for (239 of 766 change requests) had been asked before on an older PR. Rules it learned from those older PRs would have caught 41–46% of the repeats before review.
 
 See the [results for each project](https://arekom.github.io/mr-feedback/use-cases/): Django, Cargo, Apache Kafka, SciPy, scikit-learn, Apache Arrow, Transformers, Matplotlib, Clippy and Prometheus. Every comment, link and verdict is in the data file, and [`backtest/`](backtest/) has the scripts to run it again.
 
