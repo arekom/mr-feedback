@@ -53,3 +53,12 @@ rules.md for this repo (`acme/garden`):
 - last_seen: 2026-04-22
 - last_caught: 2026-12-01
 - check: default exports in src
+
+## R-006 Sort plants by name
+- status: proposed
+- seen: 2 (Kim (@kim-dev))
+- from: PR 9 (Kim (@kim-dev)), PR 14 (Kim (@kim-dev))
+- ignored: 0
+- last_seen: 2026-07-01
+- check: plant lists rendered in the order the API returns
+- why: people look plants up by name

@@ -5,6 +5,9 @@ What changed in each version of Mr. Feedback. The newest is at the top.
 ## Unreleased
 
 - Reviewers are now saved with their username on your code host, such as Kim (@kim-dev), and counted by it, so one person under two names counts once and two people with the same name count twice. Each PR in a rule's `from` also keeps a link to the comment it came from. `check` shows that link on its From line, and `rules` names who raised a stale rule and links to it. Older rules with names only keep working, and the links are never posted.
+- Approval now counts people: `respond` suggests approving a rule only once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, with a line saying how many PRs, so you can approve it yourself.
+- AI reviewers and other bots no longer count, reversing 0.19.0: their comments never create a rule or change its counts, and they get no drafted reply. Their threads are listed in one line, and you can ask for replies or save a point with `rules add`.
+- A proposed rule raised on two or more PRs is no longer offered for retirement as stale, so a solo developer's most repeated rules stay.
 
 ## 0.20.0, 16 December 2026
 

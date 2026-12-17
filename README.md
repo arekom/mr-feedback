@@ -106,7 +106,7 @@ Then:
 
 **Someone else's PR?** He only suggests rules from it, with no replies or fixes.
 
-**Working solo, or reviewed by an AI?** Comments from an automated code reviewer count like anyone's. Only CI and tooling bots are skipped. If the PR's branch isn't the one checked out, he drafts the replies and leaves the code alone.
+**Reviewed by an AI?** Bots never shape your rules: he drafts no replies to them and lists their threads in one line instead. Ask if you want replies, or save a point you agree with with `rules add`. If the PR's branch isn't the one checked out, he drafts the replies and leaves the code alone.
 
 ### Before your next PR: check
 
@@ -157,7 +157,7 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 - Both files are private to you, so teammates never see them. "Team" only ever means the shared rules below. If you ask him to move a rule "to the team", he asks which you mean: your own rules for all those repos, or sharing it.
 - He reads only the files for the repo you're in. The one exception is when you ask which rules repeat across your projects: then he reads the rules of the other repos in the same owner's folder, and nothing outside it.
 - Each rule says what to look for, why, who asked and on which PR, with their username and a link to the comment when the review came from your code host. You can check that in the file at any time.
-- He suggests approving a rule once it has come from two reviewers or two PRs. Reviewers are told apart by their username on your code host when he has it, so one person under two names counts once and two people with the same name count twice.
+- He suggests approving a rule once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, and he tells you so you can approve it yourself. A proposed rule that came up on two or more PRs is never offered for retirement as stale. Reviewers are told apart by their username on your code host when he has it, so one person under two names counts once and two people with the same name count twice.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
 - Before 0.7.0 the files were in `~/.claude/review-memory`, or in the folder you had set yourself. If you have files there, copy everything inside that folder to `~/mr-feedback`.
 
