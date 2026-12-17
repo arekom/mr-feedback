@@ -33,8 +33,16 @@ These are the promises the skills make to the people who use them. Every review 
 
 ## Reviewing a change
 
+**No failing example, no fix.** Asking "are there gaps?" always turns something up, so a finding only counts as a bug when it comes with a concrete example that goes wrong: a PR, a comment, a rules file or another input, and the wrong result the skills give for it (a wrong rule, a wrong count, a broken promise from this list). Without one, it's a known limit or a nice-to-have: note it and move on, don't change the skills for it.
+
+1. **Write the example as an eval first,** in `evals/`, and run it. If it passes, there's no bug: keep the eval if it's useful and change nothing else.
+2. **Fix only what the failing eval shows,** with the smallest change to the skill text, then run that eval and the ones your change touches again.
+3. **Keep the eval,** so the same bug can't come back unnoticed.
+4. **Stop when a sweep finds no failing example.** The change is done; write any remaining edge cases down as known limits.
+
+The same bar holds for the backtest scripts and the website: a wrong number, a broken page or a script that crashes on a given input.
+
 - For a pull request that touches the skills, review the diff against this list. Don't audit the whole plugin.
 - Run a full multi-agent audit only after a big feature or before a major release.
-- Turn every real finding into an eval in `evals/`, so it can't come back unnoticed.
 - If an audit finds nothing that breaks this list, the change is done. Write down any remaining edge cases as known limits.
 - `scripts/check-plugin.sh` runs on every push and catches the mechanical problems: web addresses, shell commands, code blocks, images or fonts, and version mismatches, and shared paragraphs that differ between the skills.
