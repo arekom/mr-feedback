@@ -15,7 +15,7 @@ pc = lambda a, b: round(100 * a / b) if b else 0
 day = lambda s: datetime.date.fromisoformat(s).strftime("%-d %B %Y")
 num = lambda n: f"{n:,}"
 # Mr. Feedback ran twice, on two models. Pages give one figure, or the range the two runs span.
-rng = lambda a, b, s="": f"{a}{s}" if a == b else f'<span style="white-space:nowrap">{min(a, b)}–{max(a, b)}{s}</span>'
+rng = lambda a, b, s="": f"{a}{s}" if a == b else f"{min(a, b)}\u2060–\u2060{max(a, b)}{s}"  # word joiners keep a range on one line without an element the page styles
 txt = lambda a, b: f"{a}" if a == b else f"{min(a, b)} to {max(a, b)}"
 plural = lambda n, w: f"{n} {w}" + ("" if n == 1 else "es" if w.endswith(("ch", "sh", "s", "x")) else "s")
 
