@@ -107,7 +107,7 @@ Then:
 
 **Someone else's PR?** He only suggests rules from it, with no replies or fixes.
 
-**Reviewed by an AI?** Bots never shape your rules: he drafts no replies to them and lists their threads in one line instead. Ask if you want replies, or save a point you agree with with `rules add`. If the PR's branch isn't the one checked out, he drafts the replies and leaves the code alone.
+**Reviewed by an AI?** A bot's words never shape your rules, and he drafts no replies to bots unless you ask. What people do about a bot's comment does count: a fix someone wrote at that spot, or a reply saying why not. Working alone, fixing the same kind of point on 3 PRs makes it a rule worth approving. If the PR's branch isn't the one checked out, he drafts the replies and leaves the code alone.
 
 ### Before your next PR: check
 
