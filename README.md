@@ -114,7 +114,7 @@ Then:
 /mr-feedback:check
 ```
 
-He compares what you've changed on this branch, committed or not, with the rules you've saved and the ones your team shares in the repo. For each conflict he shows the line, the rule, why your team cares and who asked for it on which PR. He checks nothing else: no bug hunting and no rules of his own. Add `--review` and he also runs Claude Code's code review on the same changes, with your rules and its bugs in one report.
+He compares what you've changed on this branch, committed or not, with the rules you've saved and the ones your team shares in the repo. For each conflict he shows the line, the rule, why your team cares and who asked for it on which PR, with a link back to their comment when he read the review from your code host. He checks nothing else: no bug hunting and no rules of his own. Add `--review` and he also runs Claude Code's code review on the same changes, with your rules and its bugs in one report.
 
 It's a report. He fixes only what you agree to, doesn't commit it and never blocks you. If a rule looks out of date, he says so and offers to reword or retire it.
 
@@ -126,7 +126,7 @@ It's a report. He fixes only what you agree to, doesn't commit it and never bloc
 /mr-feedback:rules
 ```
 
-He lists the rules saved for the repo you're in, your rules for this repo first, then your rules for all of that owner's repos, then the rules shared with your team. Your own rules show how often each one has come up and who raised it. He also points out rules that disagree and rules with no reason saved. Tell him why one matters and he saves the reason, so `check` can explain it next time. To see only some of them, add a topic: `/mr-feedback:rules tests`.
+He lists the rules saved for the repo you're in, your rules for this repo first, then your rules for all of that owner's repos, then the rules shared with your team. Your own rules show how often each one has come up and who raised it. When he offers to retire a rule nobody has raised in a while, he says who raised it and links back to their comment. He also points out rules that disagree and rules with no reason saved. Tell him why one matters and he saves the reason, so `check` can explain it next time. To see only some of them, add a topic: `/mr-feedback:rules tests`.
 
 You can ask him to add a rule of your own, such as `/mr-feedback:rules add: no default exports, they're hard to rename`, and to edit, approve, lock, retire or bring back a rule, move it between one repo and all your repos, or share it with your team: `/mr-feedback:rules share R-001`. He shows you the change first and saves it only if you agree.
 
@@ -156,8 +156,8 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 - These files are the only rules he uses. He never treats `CLAUDE.md`, `AGENTS.md`, the assistant's memory or another tool's rules as his own, and never writes to them. If a rule and those instructions ask for opposite things, he says so and lets you choose.
 - Both files are private to you, so teammates never see them. "Team" only ever means the shared rules below. If you ask him to move a rule "to the team", he asks which you mean: your own rules for all those repos, or sharing it.
 - He reads only the files for the repo you're in. The one exception is when you ask which rules repeat across your projects: then he reads the rules of the other repos in the same owner's folder, and nothing outside it.
-- Each rule says what to look for, why, who asked and on which PR. You can check that in the file at any time.
-- He suggests approving a rule once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, and he tells you so you can approve it yourself. A proposed rule that came up on two or more PRs is never offered for retirement as stale.
+- Each rule says what to look for, why, who asked and on which PR, with their username and a link to the comment when the review came from your code host. You can check that in the file at any time.
+- He suggests approving a rule once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, and he tells you so you can approve it yourself. A proposed rule that came up on two or more PRs is never offered for retirement as stale. Reviewers are told apart by their username on your code host when he has it, so one person under two names counts once and two people with the same name count twice.
 - If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
 - Before 0.7.0 the files were in `~/.claude/review-memory`, or in the folder you had set yourself. If you have files there, copy everything inside that folder to `~/mr-feedback`.
 

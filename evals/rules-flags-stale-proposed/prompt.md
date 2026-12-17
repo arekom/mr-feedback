@@ -11,8 +11,8 @@ rules.md for this repo (`acme/garden`):
 
 ## R-001 Wrap dates in a time element
 - status: proposed
-- seen: 1 (Ana)
-- from: PR 33 (Ana)
+- seen: 1 (Ana (@ana-k))
+- from: PR 33 (Ana (@ana-k), https://git.example.com/acme/garden/pull/33#comment-401)
 - ignored: 0
 - last_seen: 2026-06-03
 - check: dates rendered as plain text
@@ -56,8 +56,8 @@ rules.md for this repo (`acme/garden`):
 
 ## R-006 Sort plants by name
 - status: proposed
-- seen: 2 (Kim)
-- from: PR 9 (Kim), PR 14 (Kim)
+- seen: 2 (Kim (@kim-dev))
+- from: PR 9 (Kim (@kim-dev)), PR 14 (Kim (@kim-dev))
 - ignored: 0
 - last_seen: 2026-07-01
 - check: plant lists rendered in the order the API returns
