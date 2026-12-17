@@ -1,0 +1,83 @@
+{
+ "newer_prs": 60,
+ "older_prs": 90,
+ "range": [
+  "2026-04-01",
+  "2026-11-13"
+ ],
+ "cut": "2026-06-16",
+ "older_bot_decisions": {
+  "fixed": 6,
+  "none": 26,
+  "applied": 2,
+  "replied": 1
+ },
+ "newer_bot_decisions": {
+  "fixed": 20,
+  "none": 6,
+  "replied": 5
+ },
+ "before": {
+  "rules_s": 5,
+  "rules_f": 4,
+  "approved_s": 2,
+  "approved_f": 1,
+  "human": {
+   "items": 64,
+   "feedback": 21,
+   "said": 3,
+   "cs": 1,
+   "cf": 0,
+   "agree_said": 98,
+   "caught": [
+    {
+     "id": "3988288751",
+     "s": "S:R-005",
+     "f": null
+    }
+   ]
+  },
+  "bot_fixed": {
+   "items": 20,
+   "feedback": 20,
+   "said": 1,
+   "cs": 0,
+   "cf": 0,
+   "agree_said": 100,
+   "caught": []
+  }
+ },
+ "after": {
+  "rules_s": 6,
+  "rules_f": 8,
+  "approved_s": 4,
+  "approved_f": 3,
+  "human": {
+   "items": 64,
+   "feedback": 24,
+   "said": 5,
+   "cs": 1,
+   "cf": 1,
+   "agree_said": 94,
+   "caught": [
+    {
+     "id": "5678126376",
+     "s": "S:R-005",
+     "f": "F:R-007"
+    }
+   ]
+  },
+  "bot_fixed": {
+   "items": 20,
+   "feedback": 20,
+   "said": 1,
+   "cs": 0,
+   "cf": 0,
+   "agree_said": 100,
+   "caught": []
+  }
+ },
+ "bot_says_addressed": 18,
+ "bot_says_addressed_and_commit_touched_spot": 15,
+ "people_who_fixed": 19
+}

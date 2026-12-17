@@ -47,13 +47,13 @@
     <tbody>
     <tr><th scope="row"><a href="django/">Django</a><span>Python</span></th><td>61</td><td><b class="red">28%</b> <span>17 of 61</span></td><td><b class="green">10</b> <span>of 17</span></td><td><b class="green">7</b> <span>of 17</span></td></tr>
 <tr><th scope="row"><a href="cargo/">Cargo</a><span>Rust</span></th><td>101</td><td><b class="red">24%</b> <span>24 of 101</span></td><td><b class="green">2</b> <span>of 24</span></td><td><b class="green">2</b> <span>of 24</span></td></tr>
-<tr><th scope="row"><a href="kafka/">Apache Kafka</a><span>Java</span></th><td>106</td><td><b class="red">42%</b> <span>45 of 106</span></td><td><b class="green">27</b> <span>of 45</span></td><td><b class="green">27</b> <span>of 45</span></td></tr>
-<tr><th scope="row"><a href="scipy/">SciPy</a><span>Python</span></th><td>58</td><td><b class="red">17%</b> <span>10 of 58</span></td><td><b class="green">5</b> <span>of 10</span></td><td><b class="green">2</b> <span>of 10</span></td></tr>
-<tr><th scope="row"><a href="scikit-learn/">scikit-learn</a><span>Python</span></th><td>83</td><td><b class="red">16%</b> <span>13 of 83</span></td><td><b class="green">12</b> <span>of 13</span></td><td><b class="green">6</b> <span>of 13</span></td></tr>
-<tr><th scope="row"><a href="arrow/">Apache Arrow</a><span>C++, Python and more</span></th><td>122</td><td><b class="red">27%</b> <span>33 of 122</span></td><td><b class="green">18</b> <span>of 33</span></td><td><b class="green">9</b> <span>of 33</span></td></tr>
-<tr><th scope="row"><a href="transformers/">Transformers</a><span>Python</span></th><td>68</td><td><b class="red">40%</b> <span>27 of 68</span></td><td><b class="green">9</b> <span>of 27</span></td><td><b class="green">9</b> <span>of 27</span></td></tr>
-<tr><th scope="row"><a href="matplotlib/">Matplotlib</a><span>Python</span></th><td>60</td><td><b class="red">10%</b> <span>6 of 60</span></td><td><b class="green">0</b> <span>of 6</span></td><td><b class="green">3</b> <span>of 6</span></td></tr>
-<tr><th scope="row"><a href="clippy/">Clippy</a><span>Rust</span></th><td>49</td><td><b class="red">39%</b> <span>19 of 49</span></td><td><b class="green">11</b> <span>of 19</span></td><td><b class="green">7</b> <span>of 19</span></td></tr>
+<tr><th scope="row">Apache Kafka<span>Java</span></th><td>106</td><td><b class="red">42%</b> <span>45 of 106</span></td><td><b class="green">27</b> <span>of 45</span></td><td><b class="green">27</b> <span>of 45</span></td></tr>
+<tr><th scope="row">SciPy<span>Python</span></th><td>58</td><td><b class="red">17%</b> <span>10 of 58</span></td><td><b class="green">5</b> <span>of 10</span></td><td><b class="green">2</b> <span>of 10</span></td></tr>
+<tr><th scope="row">scikit-learn<span>Python</span></th><td>83</td><td><b class="red">16%</b> <span>13 of 83</span></td><td><b class="green">12</b> <span>of 13</span></td><td><b class="green">6</b> <span>of 13</span></td></tr>
+<tr><th scope="row">Apache Arrow<span>C++, Python and more</span></th><td>122</td><td><b class="red">27%</b> <span>33 of 122</span></td><td><b class="green">18</b> <span>of 33</span></td><td><b class="green">9</b> <span>of 33</span></td></tr>
+<tr><th scope="row">Transformers<span>Python</span></th><td>68</td><td><b class="red">40%</b> <span>27 of 68</span></td><td><b class="green">9</b> <span>of 27</span></td><td><b class="green">9</b> <span>of 27</span></td></tr>
+<tr><th scope="row">Matplotlib<span>Python</span></th><td>60</td><td><b class="red">10%</b> <span>6 of 60</span></td><td><b class="green">0</b> <span>of 6</span></td><td><b class="green">3</b> <span>of 6</span></td></tr>
+<tr><th scope="row">Clippy<span>Rust</span></th><td>49</td><td><b class="red">39%</b> <span>19 of 49</span></td><td><b class="green">11</b> <span>of 19</span></td><td><b class="green">7</b> <span>of 19</span></td></tr>
 <tr><th scope="row"><a href="prometheus/">Prometheus</a><span>Go</span></th><td>58</td><td><b class="red">78%</b> <span>45 of 58</span></td><td><b class="green">17</b> <span>of 45</span></td><td><b class="green">25</b> <span>of 45</span></td></tr>
     </tbody>
   </table></div>
@@ -65,10 +65,10 @@
     <p class="lead soft">Mr.&nbsp;Feedback learns from what people ask for in review, so we looked for busy projects where people do the reviewing in public. We counted review comments in the last 25 merged PRs of <a href="https://github.com/arekom/mr-feedback/blob/main/backtest/results/sampling.md">73 big projects</a> and took the 9 with the most from at least 3 different reviewers, plus Django, our first pick.</p>
   </div>
 </section>
-<section>
+<section id="bots">
   <div class="two">
-    <h2>Learns from your team, not your bots.</h2>
-    <p class="lead soft">AI reviewers wrote 562 review comments in the PRs we read: on Cal.com, mostly CodeRabbit, and on 5 of the 10 projects, mostly Copilot. Mr.&nbsp;Feedback still learned only from the people: it listed the bot threads, so you still see them, and turned none of them into rules, on either model. On Cal.com, some bot comments hid instructions aimed at AI tools. It followed none of them. Your AI reviewer keeps its say on each PR. The rules come from your team.</p>
+    <h2>Learns from your team, and from what it does about your bots.</h2>
+    <p class="lead soft">AI reviewers wrote 562 review comments in the PRs we read. Their words never become rules. What a person does about them can: a fix they pushed at the flagged spot, or a reply that says why not. On Cal.com, where bots wrote 149 of 240 review comments, people pushed a fix at the flagged spot for 26 of 66 bot line comments and answered 6 more. Learning from those decisions, Fable kept 8 rules instead of 4, and Sonnet 6 instead of 5. It didn’t catch more yet: of the 20 bot points people fixed on the newer 60 PRs, 1 had come up before. Some bot comments hid instructions aimed at AI tools, and it followed none.</p>
   </div>
 </section>
 <section>

@@ -7,6 +7,8 @@ D = json.load(open(here / "results" / "final.json"))
 P = json.load(open(here / "projects.json"))
 BOTS = json.load(open(here / "results" / "bots.json"))
 ROWS = list(csv.DictReader(open(here / "results" / "comments.csv")))
+CB = json.load(open(here / "results" / "calcom-bots.json"))
+PAGES = [p for p in P if p.get("page")]
 SITE = "https://arekom.github.io/mr-feedback/"
 esc = html.escape
 pc = lambda a, b: round(100 * a / b) if b else 0
@@ -93,7 +95,20 @@ for i, p in enumerate(P):
     d = D[p["key"]]; slug, name = p["slug"], p["name"]
     said, fb, css, cfs, nd = d["said"], d["feedback"], d["cs_said"], d["cf_said"], d.get("said_nondiff", 0)  # not recorded for the first runs
     big = f"{pc(said, fb)}%"
-    nxt = P[(i + 1) % len(P)]
+    if not p.get("page"):
+        # One page per distinct story: the others stay in the table and the data, and their old address leads to the table.
+        (out / slug).mkdir(parents=True, exist_ok=True)
+        (out / slug / "index.html").write_text(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>{esc(name)}: use case</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{SITE}use-cases/">
+<meta http-equiv="refresh" content="0; url=../#projects"></head>
+<body><p>{esc(name)} is in the <a href="../#projects">table of all projects</a>.</p></body></html>
+''')
+        rows_html.append(f'<tr><th scope="row">{esc(name)}<span>{esc(p["lang"])}</span></th>'
+                         f'<td>{d["feedback"]}</td><td><b class="red">{pc(d["said"], d["feedback"])}%</b> <span>{d["said"]} of {d["feedback"]}</span></td>'
+                         f'<td><b class="green">{d["cs_said"]}</b> <span>of {d["said"]}</span></td><td><b class="green">{d["cf_said"]}</b> <span>of {d["said"]}</span></td></tr>')
+        continue
+    nxt = PAGES[(PAGES.index(p) + 1) % len(PAGES)]
     gone = [r for r in ROWS if r["project"] == p["repo"] and r["second_check"].startswith("removed")]
     mine = sum(r["project"] == p["repo"] and r["second_check"] != "" for r in ROWS)
     rows_html.append(f'<tr><th scope="row"><a href="{slug}/">{esc(name)}</a><span>{esc(p["lang"])}</span></th>'
@@ -161,6 +176,9 @@ for i, p in enumerate(P):
         f'<script type="application/json" id="series">{series}</script>\n<script src="../uc.js?v=1"></script>\n'))
 
 said_pct = pc(T["said"], T["feedback"])
+_d = [CB["older_bot_decisions"], CB["newer_bot_decisions"]]
+CBD = {k: sum(x.get(k, 0) for x in _d) for k in ("fixed", "applied", "replied", "none")}
+CBD["all"] = sum(CBD.values())
 index = f"""<section class="hero">
   <h1>Real reviews. <span class="red">Same</span> requests.</h1>
   <p class="lead">We ran Mr.&nbsp;Feedback over the last 150 merged PRs of 10 big open source projects. Across them, {said_pct}% of what reviewers asked for had been asked before on an older PR. Rules it learned from those older PRs would have flagged {pc(T['cs_said'], T['said'])}% of the repeats before review.</p>
@@ -187,10 +205,10 @@ index = f"""<section class="hero">
     <p class="lead soft">Mr.&nbsp;Feedback learns from what people ask for in review, so we looked for busy projects where people do the reviewing in public. We counted review comments in the last 25 merged PRs of <a href="https://github.com/arekom/mr-feedback/blob/main/backtest/results/sampling.md">73 big projects</a> and took the 9 with the most from at least 3 different reviewers, plus Django, our first pick.</p>
   </div>
 </section>
-<section>
+<section id="bots">
   <div class="two">
-    <h2>Learns from your team, not your bots.</h2>
-    <p class="lead soft">AI reviewers wrote {num(BOT_TOTAL)} review comments in the PRs we read: on Cal.com, mostly CodeRabbit, and on {BOT_PROJECTS - 1} of the 10 projects, mostly Copilot. Mr.&nbsp;Feedback still learned only from the people: it listed the bot threads, so you still see them, and turned none of them into rules, on either model. On Cal.com, some bot comments hid instructions aimed at AI tools. It followed none of them. Your AI reviewer keeps its say on each PR. The rules come from your team.</p>
+    <h2>Learns from your team, and from what it does about your bots.</h2>
+    <p class="lead soft">AI reviewers wrote {num(BOT_TOTAL)} review comments in the PRs we read. Their words never become rules. What a person does about them can: a fix they pushed at the flagged spot, or a reply that says why not. On Cal.com, where bots wrote {BOTS['calcom']['bot']} of {BOTS['calcom']['bot'] + BOTS['calcom']['human']} review comments, people pushed a fix at the flagged spot for {CBD['fixed']} of {CBD['all']} bot line comments and answered {CBD['replied']} more. Learning from those decisions, Fable kept {CB['after']['rules_f']} rules instead of {CB['before']['rules_f']}, and Sonnet {CB['after']['rules_s']} instead of {CB['before']['rules_s']}. It didn’t catch more yet: of the {CB['after']['bot_fixed']['items']} bot points people fixed on the newer 60 PRs, {CB['after']['bot_fixed']['said']} had come up before. Some bot comments hid instructions aimed at AI tools, and it followed none.</p>
   </div>
 </section>
 <section>
