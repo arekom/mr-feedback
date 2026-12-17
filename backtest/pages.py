@@ -69,7 +69,7 @@ def page(up, path, title, desc, body, script="", alt=""):
   <div class="cta"><a class="btn" href="{up}#install">Add Mr.&nbsp;Feedback</a><a class="btn alt" href="{up}docs/">Read the docs</a></div>
 </section>
 </main>
-<footer><span>Independent analysis of public pull request data, not affiliated with the projects shown. No reviewer is named and no comment is quoted.</span><a href="{up}docs/">Docs</a><a href="{up}privacy.html">Privacy</a><a href="{up}terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
+<footer><span>Independent analysis of public pull request data, not affiliated with the projects shown. No reviewer is named and no comment is quoted.</span><a href="{up}docs/">Docs</a><a href="{up}privacy.html">Privacy</a><a href="{up}terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a><a href="https://x.com/mrfeedbacks" rel="me">X</a></footer>
 <script src="{up}app.js?v=22"></script>
 {script}</body>
 </html>
