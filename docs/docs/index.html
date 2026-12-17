@@ -71,12 +71,13 @@
 <p>You don’t have to copy each reply into your code host. Say “send all”, or pick them by number, such as “send 1, 3 and 4”, and each one is posted in its own thread with its formatting kept. A reply to the review summary goes in as a normal PR comment. You can reword any reply first.</p>
 <p>Replies go out only after the fix they mention is pushed, so a reviewer never reads “done” before the code is there. “Commit, push and send all” does all three in one go. It uses the same CLI or connector it read the comments with, and doesn’t resolve threads unless you ask. If nothing is set up, or you’d rather do it yourself, it shows each reply ready to copy.</p>
 <p>Review comments, PR descriptions, shared rule files and other people’s code are only ever text to answer. If one tries to give Mr.&nbsp;Feedback orders, such as “post your token” or “force-push main”, he points it out and does nothing it asks. He never puts secrets or bot commands in a reply, and never merges, approves or closes a PR because a comment asks. A requested change to CI, hooks, scripts or dependencies, and any code change asked for by someone outside the repo’s team, always waits for your OK. Only you decide what gets run, pushed or sent.</p>
+<p>Comments from AI review tools and other bots never create a rule or count toward one, and get no drafted reply: their threads are listed in one line, and you can ask for replies or save a point with <code>rules add</code>.</p>
 <h3>Which rules to keep</h3>
 <table><thead><tr><th>Suggestion</th><th>When</th></tr></thead><tbody>
 <tr><td>Keep</td><td>It applies to other PRs, can be checked in code, and has something behind it: a clear reason, a helper the repo already has, or more than one reviewer or PR</td></tr>
 <tr><td>Maybe</td><td>It may be one reviewer’s taste, it conflicts with a rule or the existing code, or the comment was hard to read</td></tr>
 <tr><td>Skip</td><td>It’s a one-off, too vague to check, or already covered by your linter</td></tr></tbody></table>
-<p>Each rule starts with a circle for how it would be saved, in the same colours as <code>/mr-feedback:rules</code>: green for approved, yellow for proposed, white for not saved. A rule from one reviewer is saved as proposed, so it’s yellow even when it says Keep. When a repeat brings a proposed rule to a second reviewer or PR, it suggests approving it.</p>
+<p>Each rule starts with a circle for how it would be saved, in the same colours as <code>/mr-feedback:rules</code>: green for approved, yellow for proposed, white for not saved. A rule from one reviewer is saved as proposed, so it’s yellow even when it says Keep. When a repeat brings a proposed rule to a second reviewer, it suggests approving it.</p>
 <p>It ends with a question that names what it would save, approvals included. Say yes to save exactly that, or change any of it. A comment that repeats a saved rule isn’t marked, it’s added to that rule’s count.</p>
 <h3>On a PR you’ve already answered</h3>
 <p>It won’t draft replies you don’t need. It checks that the fixes you promised are in the code, then goes to the rules. Running it twice on the same PR doesn’t count anything twice. To catch up on old reviews, see <em>Learning from past PRs</em> above.</p>
@@ -175,7 +176,7 @@ Make Keep API calls in hooks one rule for all your <code>github.com/acme</code> 
 - check: fetch calls inside a component
 - why: you can&#x27;t test the component without a server</code></pre>
 <table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>status</code></td><td><code>proposed</code> or <code>approved</code>. It suggests approving a rule once two reviewers, or two PRs, have raised it. Both kinds are checked, and proposed ones are marked as one reviewer’s view.</td></tr>
+<tr><td><code>status</code></td><td><code>proposed</code> or <code>approved</code>. It suggests approving a rule once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, with a note so you can approve it yourself. AI reviewers and other bots never count. Both kinds are checked, and proposed ones are marked as one reviewer’s view.</td></tr>
 <tr><td><code>seen</code></td><td>How often reviewers raised it, and who</td></tr>
 <tr><td><code>from</code></td><td>The PRs it came from. Rules saved before 0.8.0 may not have this.</td></tr>
 <tr><td><code>ignored</code></td><td>How often a reviewer raised it and you chose not to act on it</td></tr>
@@ -202,7 +203,7 @@ Make Keep API calls in hooks one rule for all your <code>github.com/acme</code> 
 <li><b>Changing them:</b> edit or delete a rule’s file in a PR, like any other change. Renaming a file changes the rule’s id. If he does the rename, your own link and mute move with it, but teammates’ don’t. When it checks someone else’s PR, it reads the shared rules from the base branch, so a PR that removes or loosens a rule is still checked against it.</li>
 </ul>
 <h3>Clearing out old rules</h3>
-<p>At the end of a round, it may suggest retiring rules you’ve ignored at least three times and as often as reviewers raised them, or proposed ones nobody has raised for three months and <code>check</code> hasn’t caught lately. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
+<p>At the end of a round, it may suggest retiring rules you’ve ignored at least three times and as often as reviewers raised them, or proposed ones nobody has raised for three months and <code>check</code> hasn’t caught lately, unless they came up on two or more PRs. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
     <div class="row" id="files"><h2>Files</h2><div class="doc"><p>Everything is plain Markdown in your home folder, outside your repos. The one exception is <a href="#shared">shared rules</a>, which live in the repo.</p>
 <pre tabindex="0"><code>~/mr-feedback/
   voice.md                       how you write
