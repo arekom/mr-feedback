@@ -28,8 +28,10 @@ These are the promises the skills make to the people who use them. Every review 
 ## It stands alone
 
 12. **Only Mr. Feedback's own files are rules.** Project instructions for agents, the assistant's memory, linter settings and other tools' rule files are never read as rules and never written to. When a rule and the project's instructions disagree, the skills say so and leave the choice to you.
-13. **Bots never shape rules.** Comments from AI review tools and other bots never create a rule, raise its counts, add a reviewer or count toward approval.
+13. **Bots never shape rules.** Comments from AI review tools and other bots never create a rule, raise its counts, add a reviewer or count toward approval, and their words never go into a rule. What a person does about a bot's comment, a fix they wrote at that spot or a reply that says why not, counts as that person's feedback. A bot's own note that it was addressed proves nothing, and applying its suggested code as it is doesn't count.
 14. **The three skills agree.** The paragraphs they share on finding rules are word for word the same, and `scripts/check-plugin.sh` fails when they drift.
+
+15. **Nothing is retired because people pushed back.** When people keep going against a rule, the skills suggest it may be outdated and leave the decision to you.
 
 ## Reviewing a change
 
