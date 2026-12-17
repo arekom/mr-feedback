@@ -37,3 +37,12 @@
 .how li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
 .how .btn { margin-top: 26px; }
 @media (max-width: 760px) { .two, .cols, .case { grid-template-columns: minmax(0, 1fr); } }
+.ds { margin-top: 36px; overflow-x: auto; border-top: 2px solid var(--ink); }
+.ds table { width: 100%; min-width: 640px; border-collapse: collapse; }
+.ds th, .ds td { padding: 14px 18px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; font-size: 17px; }
+.ds thead th { color: var(--soft); font-size: 15px; font-weight: 500; }
+.ds tbody th a { font-weight: 700; }
+.ds tbody th span { display: block; color: var(--soft); font-size: 15px; font-weight: 500; }
+.ds td b { font-size: 26px; letter-spacing: -.04em; }
+.ds td span { color: var(--soft); font-size: 15px; }
+@media (max-width: 560px) { .ds table { min-width: 0; } .ds th:nth-child(2), .ds td:nth-child(2) { display: none; } .ds td b { font-size: 21px; } .ds th, .ds td { padding-right: 10px; } }

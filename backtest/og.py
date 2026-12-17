@@ -25,8 +25,11 @@ def shot(target, main):
                        check=True, capture_output=True)
     print("wrote", target.relative_to(here.parent))
 
-shot(out / "og.png", '<h1>Real reviews. <span class="red">Same</span> requests.</h1><p>What Mr.&nbsp;Feedback would have caught on Django and scikit-learn.</p>')
-for slug, key, name in [("django", "django", "Django"), ("scikit-learn", "sklearn", "scikit-learn")]:
-    d = D[key]
-    shot(out / slug / "og.png", f'<h1><span class="red">{pc(d["said"], d["feedback"])}%</span> of what {name}’s reviewers asked for had been asked&nbsp;before.</h1>'
+P = json.load(open(here / "projects.json"))
+T = {k: sum(D[p["key"]][k] for p in P) for k in ("feedback", "said", "cs_said")}
+shot(out / "og.png", f'<h1><span class="red">{pc(T["said"], T["feedback"])}%</span> of review requests had been asked before.</h1>'
+     f'<p>10 open source projects, {T["feedback"]} change requests. Rules learned on Sonnet would have caught <span class="green">{pc(T["cs_said"], T["said"])}%</span> of the repeats.</p>')
+for p in P:
+    d = D[p["key"]]
+    shot(out / p["slug"] / "og.png", f'<h1><span class="red">{pc(d["said"], d["feedback"])}%</span> of what {p["name"]}’s reviewers asked for had been asked&nbsp;before.</h1>'
          f'<p>Rules learned on Sonnet from older PRs would have caught <span class="green">{d["cs_said"]} of {d["said"]}</span>.</p>')

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matplotlib: 10% of review requests had been asked before</title>
+<meta name="description" content="We ran Mr. Feedback over Matplotlib’s last 150 merged PRs. 6 of 60 change requests on the newer PRs had been asked before; rules learned from older PRs would have caught 0 of them.">
+<link rel="canonical" href="https://arekom.github.io/mr-feedback/use-cases/matplotlib/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mr. Feedback">
+<meta property="og:title" content="Matplotlib: 10% of review requests had been asked before">
+<meta property="og:description" content="We ran Mr. Feedback over Matplotlib’s last 150 merged PRs. 6 of 60 change requests on the newer PRs had been asked before; rules learned from older PRs would have caught 0 of them.">
+<meta property="og:url" content="https://arekom.github.io/mr-feedback/use-cases/matplotlib/">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/use-cases/matplotlib/og.png?v=2">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Matplotlib: 10% of review requests had been asked before">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Matplotlib: 10% of review requests had been asked before">
+<meta name="twitter:description" content="We ran Mr. Feedback over Matplotlib’s last 150 merged PRs. 6 of 60 change requests on the newer PRs had been asked before; rules learned from older PRs would have caught 0 of them.">
+<meta name="twitter:image" content="https://arekom.github.io/mr-feedback/use-cases/matplotlib/og.png?v=2">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../hat.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../use-cases/uc.css?v=2">
+</head>
+<body>
+<header><a class="logo" href="../../"><svg viewBox="-104 -72 208 98" aria-hidden="true"><g class="tip"><g fill="currentColor"><path d="M-68.6 -17A72 72 0 0 1 68.6 -17V0H-68.6Z"/><path d="M-69.5 -18H69.5V1H-69.5Z" fill="#d9301a"/><path d="M-76 0H76C78.0 0.3 84.8 0.9 88.0 1.6C91.2 2.4 93.2 3.4 95.0 4.5C96.8 5.6 98.2 6.8 99.0 8.0C99.8 9.2 100.0 10.3 100.0 11.5C100.0 12.7 99.8 13.9 99.0 15.0C98.2 16.1 97.3 17.1 95.5 18.0C93.7 18.9 91.2 19.6 88.0 20.3C84.8 21.0 80.3 21.6 76.0 22.0C71.7 22.4 64.3 22.7 62.0 22.8H-62C-64.3 22.7 -71.7 22.4 -76.0 22.0C-80.3 21.6 -84.8 21.0 -88.0 20.3C-91.2 19.6 -93.7 18.9 -95.5 18.0C-97.3 17.1 -98.2 16.1 -99.0 15.0C-99.8 13.9 -100.0 12.7 -100.0 11.5C-100.0 10.3 -99.8 9.2 -99.0 8.0C-98.2 6.8 -96.8 5.6 -95.0 4.5C-93.2 3.4 -91.2 2.4 -88.0 1.6C-84.8 0.9 -78.0 0.3 -76.0 0.0Z"/></g></g></svg>Mr.&nbsp;Feedback</a><a href="../../docs/">Docs</a><a href="../../use-cases/" aria-current="page">Use cases</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a></header>
+<main class="uc">
+<section class="hero">
+  <p class="crumb soft"><a href="../">Use cases</a> / Matplotlib</p>
+  <h1><span class="red">10%</span> of what Matplotlib’s reviewers asked for had been asked&nbsp;before.</h1>
+  <p class="lead">People asked for 60 changes on Matplotlib’s newer 60 PRs. 6 of them repeated a point a person had made on an older PR. Rules Mr.&nbsp;Feedback learned from those older PRs would have flagged 0 of the repeats before review with Sonnet, and 3 with Fable.</p>
+  <p class="meta soft">150 merged PRs of <a href="https://github.com/matplotlib/matplotlib">matplotlib/matplotlib</a>, 10 October 2026 to 17 December 2026. Rules learned from the older 90, tested on the newer 60.</p>
+  <div class="figs">
+    <div class="fig"><b class="red">10%</b><span>of change requests had been asked before on an older PR (6 of 60)</span></div>
+    <div class="fig"><b class="green">0 of 6</b><span>of those repeats caught with rules learned on Sonnet</span></div>
+    <div class="fig"><b class="green">3 of 6</b><span>caught with rules learned on Fable</span></div>
+    <div class="fig"><b>89</b><span>comments from people on the newer 60 PRs</span></div>
+  </div>
+</section>
+<section id="chart">
+  <h2>The gap grows PR by PR.</h2>
+  <p class="lead soft sub">Change requests from people, added up over the newer PRs in the order they merged, and what would have been left if the author had run <code>check</code> with the rules learned on older PRs.</p>
+  <div class="key"><span><i style="border-color:var(--ink)"></i>Asked for by reviewers</span><span><i style="border-color:var(--green)"></i>Left with rules learned on Sonnet</span><span><i class="dash" style="border-color:var(--green)"></i>Left with rules learned on Fable</span></div>
+  <svg class="plot" role="img" aria-label="60 change requests over the newer 60 PRs; after check, 60 would have been left with rules learned on Sonnet and 57 with rules learned on Fable"></svg>
+  <p class="ptip soft">Point at the chart to see the numbers at any PR.</p>
+</section>
+<section id="rules">
+  <h2>The rules that caught them.</h2>
+  <p class="lead soft sub">Sonnet learned 7 rules and Fable 10. Here the rules learned on Fable caught more. The top rules by catches on the newer PRs:</p>
+  <div class="cols">
+    <div><h3>Learned on Sonnet</h3><ol>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Apply a change to every matching place</b><span class="c soft">caught 0</span><p>Approved: raised on 5 older PRs by 3 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Cover new branches with tests</b><span class="c soft">caught 0</span><p>Approved: raised on 2 older PRs by 2 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Test the result, not private members</b><span class="c soft">caught 0</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Use reserved example domains in tests</b><span class="c soft">caught 0</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Spell out test values</b><span class="c soft">caught 0</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Rely on defaults in examples</b><span class="c soft">caught 0</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+    </ol></div>
+    <div><h3>Learned on Fable</h3><ol>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Don&#x27;t pass default values in gallery examples</b><span class="c green">caught 3</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Cover new code paths with tests</b><span class="c soft">caught 0</span><p>Approved: raised on 2 older PRs by 2 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Show the offending value in error messages</b><span class="c soft">caught 0</span><p>Proposed: raised on 2 older PRs by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Test only cases that exercise distinct logic</b><span class="c soft">caught 0</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Put new tests in the existing test class</b><span class="c soft">caught 0</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Spell out inputs and expected values in assertions</b><span class="c soft">caught 0</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+    </ol></div>
+  </div>
+</section>
+<section id="method" class="how">
+  <h2>How we measured.</h2>
+  <p>We took Matplotlib’s last 150 merged PRs from GitHub’s public data and split them by merge date. Mr.&nbsp;Feedback learned rules from the older 90. Then each of the 89 comments people left on the newer 60 was sorted: 60 asked for a change, and 6 of those made the same kind of point a person had made on an older PR, such as asking for a test of an untested branch. The same topic alone didn’t count.</p>
+  <ul>
+    <li>Mr.&nbsp;Feedback ran from its main branch, once on Sonnet and once on Fable, as a dry run that could not post, push or save.</li>
+    <li>One judge, Fable, read each comment once: did it ask for a change, had a person asked for the same on an older PR, and which rule from each model would have flagged it in the diff. A second judge, Sonnet, gave the same answers on 96 to 100% of comments.</li>
+    <li>Claude then read every match again, one at a time, in a separate pass from the judges, and all 3 held up.</li>
+    <li>Rules that need the PR description, the commits or CI rather than the code don’t count, since this test reads the diff.</li>
+    <li>Some reviewers posted text drafted by AI tools under their own name. Those count as theirs.</li>
+    <li>It assumes the author ran <code>check</code> and fixed what it flagged. It’s one run per model, so small gaps between them may not repeat.</li>
+  </ul>
+  <div class="cta"><a class="btn alt" href="../data.csv">Data: every comment and its verdicts (CSV)</a><a class="btn alt" href="https://github.com/arekom/mr-feedback/tree/main/backtest">How to run it again</a></div>
+  <p><a href="../clippy/">Next: Clippy →</a></p>
+</section>
+<section>
+  <h2>Stop answering the same comment.</h2>
+  <div class="cta"><a class="btn" href="../../#install">Add Mr.&nbsp;Feedback</a><a class="btn alt" href="../../docs/">Read the docs</a></div>
+</section>
+</main>
+<footer><span>Independent analysis of public pull request data, not affiliated with the projects shown. No reviewer is named and no comment is quoted.</span><a href="../../docs/">Docs</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
+<script src="../../app.js?v=22"></script>
+<script type="application/json" id="series">[[32634,0,0,0],[32639,0,0,0],[32647,0,0,0],[32649,0,0,0],[32638,1,1,1],[32643,8,8,5],[32654,8,8,5],[32653,8,8,5],[32612,13,13,10],[32659,13,13,10],[32635,15,15,12],[32666,16,16,13],[32667,16,16,13],[32664,16,16,13],[32670,16,16,13],[32671,16,16,13],[32640,16,16,13],[32672,16,16,13],[32673,16,16,13],[32588,25,25,22],[32669,26,26,23],[32681,26,26,23],[32668,26,26,23],[32676,26,26,23],[32687,27,27,24],[32693,27,27,24],[32690,27,27,24],[32696,27,27,24],[32657,29,29,26],[32700,29,29,26],[32702,29,29,26],[32701,29,29,26],[32720,29,29,26],[32719,29,29,26],[32716,34,34,31],[32741,34,34,31],[32748,35,35,32],[32747,35,35,32],[32746,35,35,32],[32738,36,36,33],[32631,36,36,33],[32754,45,45,42],[32759,45,45,42],[32760,45,45,42],[32758,45,45,42],[32761,45,45,42],[32766,45,45,42],[32651,45,45,42],[32566,47,47,44],[32737,51,51,48],[32504,54,54,51],[32770,54,54,51],[32783,54,54,51],[32789,54,54,51],[32755,57,57,54],[32791,57,57,54],[32792,57,57,54],[32788,58,58,55],[32778,60,60,57],[32795,60,60,57]]</script>
+<script src="../uc.js?v=1"></script>
+</body>
+</html>

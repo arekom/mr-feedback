@@ -7,5 +7,6 @@
 *-one-prompt.md
 *-match-*.md
 *-one.md
-audit-sample.md
+matches.md
 !results/*.json
+!projects.json
