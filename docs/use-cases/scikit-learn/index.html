@@ -46,7 +46,7 @@
   <h2>The gap grows PR by PR.</h2>
   <p class="lead soft sub">Change requests from people, added up over the newer PRs in the order they merged, and what would have been left if the author had run <code>check</code> with the rules learned on older PRs.</p>
   <div class="key"><span><i style="border-color:var(--ink)"></i>Asked for by reviewers</span><span><i style="border-color:var(--green)"></i>Left with rules learned on Sonnet</span><span><i class="dash" style="border-color:var(--green)"></i>Left with rules learned on Fable</span></div>
-  <svg class="plot" role="img" aria-label="83 change requests over the newer 60 PRs; after check, 70 would have been left with rules learned on Sonnet and 77 with rules learned on Fable"></svg>
+  <svg class="plot" role="img" aria-label="83 change requests over the newer 60 PRs; after check, 71 would have been left with rules learned on Sonnet and 77 with rules learned on Fable"></svg>
   <p class="ptip soft">Point at the chart to see the numbers at any PR.</p>
 </section>
 <section id="rules">
@@ -55,7 +55,7 @@
   <div class="cols">
     <div><h3>Learned on Sonnet</h3><ol>
       <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Extend an existing or common test instead of adding a new one</b><span class="c green">caught 5</span><p>Approved: raised on 3 older PRs by 2 reviewers</p></li>
-      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Remove what the change makes redundant</b><span class="c green">caught 4</span><p>Approved: raised on 5 older PRs by 3 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Remove what the change makes redundant</b><span class="c green">caught 3</span><p>Approved: raised on 5 older PRs by 3 reviewers</p></li>
       <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Changelog entries: state the exact effect, briefly</b><span class="c green">caught 2</span><p>Approved: raised on 8 older PRs by 5 reviewers</p></li>
       <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Comment the why of non-obvious code</b><span class="c green">caught 1</span><p>Approved: raised on 4 older PRs by 3 reviewers</p></li>
       <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Add a changelog entry for user-visible changes</b><span class="c green">caught 1</span><p>Approved: raised on 3 older PRs by 3 reviewers</p></li>
@@ -77,7 +77,7 @@
   <ul>
     <li>Mr.&nbsp;Feedback ran from its main branch, once on Sonnet and once on Fable, as a dry run that could not post, push or save.</li>
     <li>One judge, Fable, read each comment once: did it ask for a change, had a person asked for the same on an older PR, and which rule from each model would have flagged it in the diff. A second judge, Sonnet, gave the same answers on 95 to 99% of comments.</li>
-    <li>Claude then read every match again, one at a time, in a separate pass from the judges, and all 13 held up.</li>
+    <li>Claude then read every match again, one at a time, in a separate pass from the judges, and all 12 held up.</li>
     <li>Rules that need the PR description, the commits or CI rather than the code don’t count, since this test reads the diff.</li>
     <li>Some reviewers posted text drafted by AI tools under their own name. Those count as theirs.</li>
     <li>It assumes the author ran <code>check</code> and fixed what it flagged. It’s one run per model, so small gaps between them may not repeat.</li>
@@ -92,7 +92,7 @@
 </main>
 <footer><span>Independent analysis of public pull request data, not affiliated with the projects shown. No reviewer is named and no comment is quoted.</span><a href="../../docs/">Docs</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
 <script src="../../app.js?v=22"></script>
-<script type="application/json" id="series">[[35564,0,0,0],[35531,0,0,0],[35568,0,0,0],[35582,0,0,0],[35570,0,0,0],[35547,0,0,0],[35472,1,1,1],[35584,1,1,1],[35543,1,1,1],[35598,1,1,1],[35588,1,1,1],[35577,1,1,1],[35586,1,1,1],[35604,1,1,1],[35558,1,1,1],[35599,2,2,2],[35619,2,2,2],[35605,2,2,2],[35595,2,2,2],[35295,7,7,7],[35603,8,8,8],[35609,8,8,8],[35413,8,8,8],[35412,8,8,8],[35411,8,8,8],[35410,8,8,8],[35606,11,9,10],[35601,18,15,16],[35633,18,15,16],[35644,19,15,16],[35591,19,15,16],[35333,41,37,38],[35565,41,37,38],[35670,41,37,38],[35669,41,37,38],[35671,41,37,38],[35673,41,37,38],[35680,41,37,38],[35679,41,37,38],[35646,46,42,43],[35686,46,42,43],[35596,46,42,43],[35674,48,43,45],[35688,48,43,45],[35593,49,44,46],[35683,49,44,46],[35639,49,44,46],[35335,54,48,51],[35715,54,48,51],[35696,67,61,64],[35665,70,63,67],[35677,75,68,72],[35544,77,68,74],[35590,77,68,74],[35691,82,70,76],[35743,82,70,76],[35736,82,70,76],[35710,82,70,76],[35756,82,70,76],[35734,83,70,77]]</script>
+<script type="application/json" id="series">[[35564,0,0,0],[35531,0,0,0],[35568,0,0,0],[35582,0,0,0],[35570,0,0,0],[35547,0,0,0],[35472,1,1,1],[35584,1,1,1],[35543,1,1,1],[35598,1,1,1],[35588,1,1,1],[35577,1,1,1],[35586,1,1,1],[35604,1,1,1],[35558,1,1,1],[35599,2,2,2],[35619,2,2,2],[35605,2,2,2],[35595,2,2,2],[35295,7,7,7],[35603,8,8,8],[35609,8,8,8],[35413,8,8,8],[35412,8,8,8],[35411,8,8,8],[35410,8,8,8],[35606,11,9,10],[35601,18,15,16],[35633,18,15,16],[35644,19,15,16],[35591,19,15,16],[35333,41,37,38],[35565,41,37,38],[35670,41,37,38],[35669,41,37,38],[35671,41,37,38],[35673,41,37,38],[35680,41,37,38],[35679,41,37,38],[35646,46,42,43],[35686,46,42,43],[35596,46,42,43],[35674,48,43,45],[35688,48,43,45],[35593,49,44,46],[35683,49,44,46],[35639,49,44,46],[35335,54,48,51],[35715,54,48,51],[35696,67,61,64],[35665,70,64,67],[35677,75,69,72],[35544,77,69,74],[35590,77,69,74],[35691,82,71,76],[35743,82,71,76],[35736,82,71,76],[35710,82,71,76],[35756,82,71,76],[35734,83,71,77]]</script>
 <script src="../uc.js?v=1"></script>
 </body>
 </html>

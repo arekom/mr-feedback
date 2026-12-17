@@ -14,7 +14,7 @@ The numbers on the [use cases](https://arekom.github.io/mr-feedback/use-cases/) 
 4. **Judge.** `one.py` and `one-prompt.md` give one judge, Fable, both models' rules, the older comments and the newer comments. It reads each newer comment once and says whether it asks for a change, whether a person made the same kind of point on an older PR, and which rule from each model would have flagged it in the diff. It also marks rules that need more than the diff, such as the PR description or the commits, so they don't count. A second judge, Sonnet, answers the same questions, to measure how much the verdicts depend on the judge.
 5. **Count.** `final.py` turns the verdicts into the numbers, the data file and `matches.md`, a list of every match to read one by one.
 
-Claude then read every match again, one at a time, in a separate pass from the judges: 144 in all. No person has checked them yet. Eight didn't hold up and are listed in `EXCLUDE` in `final.py`, so they don't count.
+Claude then read every match again, one at a time, in a separate pass from the judges: 143 in all. No person has checked them yet. Eight didn't hold up and are listed in `EXCLUDE` in `final.py`, so they don't count.
 
 ## Results
 
