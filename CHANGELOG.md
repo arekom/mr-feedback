@@ -2,7 +2,7 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
-## Unreleased
+## 0.21.0, 17 December 2026
 
 - Reviewers are now saved with their username on your code host, such as Kim (@kim-dev), and counted by it, so one person under two names counts once and two people with the same name count twice. Each PR in a rule's `from` also keeps a link to the comment it came from. `check` shows that link on its From line, and `rules` names who raised a stale rule and links to it. Older rules with names only keep working, and the links are never posted.
 - Approval now counts people: `respond` suggests approving a rule only once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, with a line saying how many PRs, so you can approve it yourself.
