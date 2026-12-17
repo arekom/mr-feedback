@@ -1,1 +1,46 @@
-{"sampled": 14, "bot": 149, "human": 91}
+{
+ "calcom": {
+  "bot": 149,
+  "human": 91
+ },
+ "kafka": {
+  "bot": 72,
+  "human": 414,
+  "by": {
+   "Copilot": 41,
+   "copilot-pull-request-reviewer[bot]": 31
+  }
+ },
+ "scipy": {
+  "bot": 1,
+  "human": 300,
+  "by": {
+   "copilot-pull-request-reviewer[bot]": 1
+  }
+ },
+ "arrow": {
+  "bot": 280,
+  "human": 384,
+  "by": {
+   "copilot-pull-request-reviewer[bot]": 224,
+   "Copilot": 56
+  }
+ },
+ "transformers": {
+  "bot": 12,
+  "human": 353,
+  "by": {
+   "sergereview[bot]": 9,
+   "copilot-pull-request-reviewer[bot]": 2,
+   "Copilot": 1
+  }
+ },
+ "prometheus": {
+  "bot": 48,
+  "human": 281,
+  "by": {
+   "copilot-pull-request-reviewer[bot]": 35,
+   "Copilot": 13
+  }
+ }
+}

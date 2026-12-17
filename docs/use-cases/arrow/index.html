@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Arrow: 27% of review requests had been asked before</title>
+<meta name="description" content="We ran Mr. Feedback over Apache Arrow’s last 150 merged PRs. 33 of 122 change requests on the newer PRs had been asked before; rules learned from older PRs would have caught 18 of them.">
+<link rel="canonical" href="https://arekom.github.io/mr-feedback/use-cases/arrow/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mr. Feedback">
+<meta property="og:title" content="Apache Arrow: 27% of review requests had been asked before">
+<meta property="og:description" content="We ran Mr. Feedback over Apache Arrow’s last 150 merged PRs. 33 of 122 change requests on the newer PRs had been asked before; rules learned from older PRs would have caught 18 of them.">
+<meta property="og:url" content="https://arekom.github.io/mr-feedback/use-cases/arrow/">
+<meta property="og:image" content="https://arekom.github.io/mr-feedback/use-cases/arrow/og.png?v=2">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Apache Arrow: 27% of review requests had been asked before">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apache Arrow: 27% of review requests had been asked before">
+<meta name="twitter:description" content="We ran Mr. Feedback over Apache Arrow’s last 150 merged PRs. 33 of 122 change requests on the newer PRs had been asked before; rules learned from older PRs would have caught 18 of them.">
+<meta name="twitter:image" content="https://arekom.github.io/mr-feedback/use-cases/arrow/og.png?v=2">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../../hat.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=30">
+<link rel="stylesheet" href="../../use-cases/uc.css?v=2">
+</head>
+<body>
+<header><a class="logo" href="../../"><svg viewBox="-104 -72 208 98" aria-hidden="true"><g class="tip"><g fill="currentColor"><path d="M-68.6 -17A72 72 0 0 1 68.6 -17V0H-68.6Z"/><path d="M-69.5 -18H69.5V1H-69.5Z" fill="#d9301a"/><path d="M-76 0H76C78.0 0.3 84.8 0.9 88.0 1.6C91.2 2.4 93.2 3.4 95.0 4.5C96.8 5.6 98.2 6.8 99.0 8.0C99.8 9.2 100.0 10.3 100.0 11.5C100.0 12.7 99.8 13.9 99.0 15.0C98.2 16.1 97.3 17.1 95.5 18.0C93.7 18.9 91.2 19.6 88.0 20.3C84.8 21.0 80.3 21.6 76.0 22.0C71.7 22.4 64.3 22.7 62.0 22.8H-62C-64.3 22.7 -71.7 22.4 -76.0 22.0C-80.3 21.6 -84.8 21.0 -88.0 20.3C-91.2 19.6 -93.7 18.9 -95.5 18.0C-97.3 17.1 -98.2 16.1 -99.0 15.0C-99.8 13.9 -100.0 12.7 -100.0 11.5C-100.0 10.3 -99.8 9.2 -99.0 8.0C-98.2 6.8 -96.8 5.6 -95.0 4.5C-93.2 3.4 -91.2 2.4 -88.0 1.6C-84.8 0.9 -78.0 0.3 -76.0 0.0Z"/></g></g></svg>Mr.&nbsp;Feedback</a><a href="../../docs/">Docs</a><a href="../../use-cases/" aria-current="page">Use cases</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a></header>
+<main class="uc">
+<section class="hero">
+  <p class="crumb soft"><a href="../">Use cases</a> / Apache Arrow</p>
+  <h1><span class="red">27%</span> of what Apache Arrow’s reviewers asked for had been asked&nbsp;before.</h1>
+  <p class="lead">People asked for 122 changes on Apache Arrow’s newer 60 PRs. 33 of them repeated a point a person had made on an older PR. Rules Mr.&nbsp;Feedback learned from those older PRs would have flagged 18 of the repeats before review with Sonnet, and 9 with Fable. 1 more repeat was about how commits are split or described. Learned rules cover it, but this test only counts what’s in the code.</p>
+  <p class="meta soft">150 merged PRs of <a href="https://github.com/apache/arrow">apache/arrow</a>, 30 October 2026 to 17 December 2026. Rules learned from the older 90, tested on the newer 60.</p>
+  <div class="figs">
+    <div class="fig"><b class="red">27%</b><span>of change requests had been asked before on an older PR (33 of 122)</span></div>
+    <div class="fig"><b class="green">18 of 33</b><span>of those repeats caught with rules learned on Sonnet</span></div>
+    <div class="fig"><b class="green">9 of 33</b><span>caught with rules learned on Fable</span></div>
+    <div class="fig"><b>201</b><span>comments from people on the newer 60 PRs</span></div>
+  </div>
+</section>
+<section id="chart">
+  <h2>The gap grows PR by PR.</h2>
+  <p class="lead soft sub">Change requests from people, added up over the newer PRs in the order they merged, and what would have been left if the author had run <code>check</code> with the rules learned on older PRs.</p>
+  <div class="key"><span><i style="border-color:var(--ink)"></i>Asked for by reviewers</span><span><i style="border-color:var(--green)"></i>Left with rules learned on Sonnet</span><span><i class="dash" style="border-color:var(--green)"></i>Left with rules learned on Fable</span></div>
+  <svg class="plot" role="img" aria-label="122 change requests over the newer 60 PRs; after check, 104 would have been left with rules learned on Sonnet and 113 with rules learned on Fable"></svg>
+  <p class="ptip soft">Point at the chart to see the numbers at any PR.</p>
+</section>
+<section id="rules">
+  <h2>The rules that caught them.</h2>
+  <p class="lead soft sub">Sonnet learned 15 rules and Fable 19. Here the rules learned on Sonnet caught more. The top rules by catches on the newer PRs:</p>
+  <div class="cols">
+    <div><h3>Learned on Sonnet</h3><ol>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Add regression tests for fixes and edge cases</b><span class="c green">caught 6</span><p>Approved: raised on 3 older PRs by 3 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Remove redundant code and tests</b><span class="c green">caught 5</span><p>Approved: raised on 4 older PRs by 3 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Update every related place</b><span class="c green">caught 4</span><p>Approved: raised on 6 older PRs by 6 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Explain non-obvious code</b><span class="c green">caught 1</span><p>Approved: raised on 6 older PRs by 4 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Extract repeated logic into a helper</b><span class="c green">caught 1</span><p>Approved: raised on 2 older PRs by 2 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Keep internal helpers in internal headers</b><span class="c green">caught 1</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+    </ol></div>
+    <div><h3>Learned on Fable</h3><ol>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Keep comments exact about what the code does</b><span class="c green">caught 3</span><p>Proposed: raised on 2 older PRs by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Carry a change through every place that depends on it</b><span class="c green">caught 2</span><p>Approved: raised on 3 older PRs by 3 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Add a regression test for each behaviour fix</b><span class="c green">caught 2</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Don&#x27;t repeat the same logic</b><span class="c green">caught 1</span><p>Approved: raised on 4 older PRs by 5 reviewers</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--red)"></span>Put internal helpers in an internal header</b><span class="c green">caught 1</span><p>Proposed: raised on 1 older PR by 1 reviewer</p></li>
+      <li class="rule"><b><span class="dot" style="background:var(--green)"></span>Say when a workaround can be removed</b><span class="c soft">caught 0</span><p>Approved: raised on 3 older PRs by 2 reviewers</p></li>
+    </ol></div>
+  </div>
+</section>
+<section id="method" class="how">
+  <h2>How we measured.</h2>
+  <p>We took Apache Arrow’s last 150 merged PRs from GitHub’s public data and split them by merge date. Mr.&nbsp;Feedback learned rules from the older 90. Then each of the 201 comments people left on the newer 60 was sorted: 122 asked for a change, and 33 of those made the same kind of point a person had made on an older PR, such as asking for a test of an untested branch. The same topic alone didn’t count.</p>
+  <ul>
+    <li>Mr.&nbsp;Feedback ran from its main branch, once on Sonnet and once on Fable, as a dry run that could not post, push or save.</li>
+    <li>One judge, Fable, read each comment once: did it ask for a change, had a person asked for the same on an older PR, and which rule from each model would have flagged it in the diff. A second judge, Sonnet, gave the same answers on 92 to 95% of comments.</li>
+    <li>Every match was then read by hand, and all 20 held up.</li>
+    <li>Rules that need the PR description, the commits or CI rather than the code don’t count, since this test reads the diff.</li>
+    <li>Some reviewers posted text drafted by AI tools under their own name. Those count as theirs.</li>
+    <li>It assumes the author ran <code>check</code> and fixed what it flagged. It’s one run per model, so small gaps between them may not repeat.</li>
+  </ul>
+  <div class="cta"><a class="btn alt" href="../data.csv">Data: every comment and its verdicts (CSV)</a><a class="btn alt" href="https://github.com/arekom/mr-feedback/tree/main/backtest">How to run it again</a></div>
+  <p><a href="../transformers/">Next: Transformers →</a></p>
+</section>
+<section>
+  <h2>Stop answering the same comment.</h2>
+  <div class="cta"><a class="btn" href="../../#install">Add Mr.&nbsp;Feedback</a><a class="btn alt" href="../../docs/">Read the docs</a></div>
+</section>
+</main>
+<footer><span>Independent analysis of public pull request data, not affiliated with the projects shown. No reviewer is named and no comment is quoted.</span><a href="../../docs/">Docs</a><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
+<script src="../../app.js?v=22"></script>
+<script type="application/json" id="series">[[55850,0,0,0],[55854,0,0,0],[55604,7,5,7],[55804,8,6,8],[55856,8,6,8],[55862,9,7,9],[55887,10,8,10],[55771,13,9,12],[55686,15,11,14],[55608,17,12,15],[55592,19,14,17],[55891,19,14,17],[55585,21,14,18],[55811,49,38,45],[55863,49,38,45],[55946,49,38,45],[55897,50,39,46],[55881,52,40,48],[55940,52,40,48],[55944,52,40,48],[55953,52,40,48],[55986,52,40,48],[55819,53,41,49],[55901,56,44,52],[55974,56,44,52],[55963,56,44,52],[55759,66,52,61],[55612,69,55,64],[55983,74,60,69],[56013,74,60,69],[55972,74,60,69],[55990,80,65,74],[56026,80,65,74],[55785,80,65,74],[55995,80,65,74],[55841,80,65,74],[55869,84,69,77],[56036,84,69,77],[56041,84,69,77],[56021,85,70,78],[56024,85,70,78],[55803,91,76,84],[56017,96,80,89],[55786,102,86,95],[55864,104,87,97],[56052,104,87,97],[56033,106,89,98],[56015,106,89,98],[56223,107,90,99],[56159,107,90,99],[56236,107,90,99],[55981,109,92,101],[55506,116,99,108],[56233,117,99,108],[56225,118,100,109],[56220,118,100,109],[55444,118,100,109],[56251,122,104,113],[56056,122,104,113],[56054,122,104,113]]</script>
+<script src="../uc.js?v=1"></script>
+</body>
+</html>
