@@ -1,12 +1,12 @@
 [
- {"slug": "django", "key": "django", "name": "Django", "repo": "django/django", "lang": "Python"},
- {"slug": "cargo", "key": "cargo", "name": "Cargo", "repo": "rust-lang/cargo", "lang": "Rust"},
- {"slug": "kafka", "key": "kafka", "name": "Apache Kafka", "repo": "apache/kafka", "lang": "Java"},
- {"slug": "scipy", "key": "scipy", "name": "SciPy", "repo": "scipy/scipy", "lang": "Python"},
- {"slug": "scikit-learn", "key": "sklearn", "name": "scikit-learn", "repo": "scikit-learn/scikit-learn", "lang": "Python"},
- {"slug": "arrow", "key": "arrow", "name": "Apache Arrow", "repo": "apache/arrow", "lang": "C++, Python and more"},
- {"slug": "transformers", "key": "transformers", "name": "Transformers", "repo": "huggingface/transformers", "lang": "Python"},
- {"slug": "matplotlib", "key": "matplotlib", "name": "Matplotlib", "repo": "matplotlib/matplotlib", "lang": "Python"},
- {"slug": "clippy", "key": "clippy", "name": "Clippy", "repo": "rust-lang/rust-clippy", "lang": "Rust"},
- {"slug": "prometheus", "key": "prometheus", "name": "Prometheus", "repo": "prometheus/prometheus", "lang": "Go"}
+ {"slug": "django", "key": "django", "name": "Django", "repo": "django/django", "lang": "Python", "page": true},
+ {"slug": "cargo", "key": "cargo", "name": "Cargo", "repo": "rust-lang/cargo", "lang": "Rust", "page": true},
+ {"slug": "kafka", "key": "kafka", "name": "Apache Kafka", "repo": "apache/kafka", "lang": "Java", "page": false},
+ {"slug": "scipy", "key": "scipy", "name": "SciPy", "repo": "scipy/scipy", "lang": "Python", "page": false},
+ {"slug": "scikit-learn", "key": "sklearn", "name": "scikit-learn", "repo": "scikit-learn/scikit-learn", "lang": "Python", "page": false},
+ {"slug": "arrow", "key": "arrow", "name": "Apache Arrow", "repo": "apache/arrow", "lang": "C++, Python and more", "page": false},
+ {"slug": "transformers", "key": "transformers", "name": "Transformers", "repo": "huggingface/transformers", "lang": "Python", "page": false},
+ {"slug": "matplotlib", "key": "matplotlib", "name": "Matplotlib", "repo": "matplotlib/matplotlib", "lang": "Python", "page": false},
+ {"slug": "clippy", "key": "clippy", "name": "Clippy", "repo": "rust-lang/rust-clippy", "lang": "Rust", "page": false},
+ {"slug": "prometheus", "key": "prometheus", "name": "Prometheus", "repo": "prometheus/prometheus", "lang": "Go", "page": true}
 ]
