@@ -1,0 +1,11 @@
+# Inputs and model outputs from a run. Only results/ is kept.
+*.json
+*.log
+*.err
+*-learn.md
+*-prompt-*.md
+*-one-prompt.md
+*-match-*.md
+*-one.md
+audit-sample.md
+!results/*.json

@@ -1,0 +1,1712 @@
+{
+ "django": {
+  "comments": 118,
+  "feedback": 61,
+  "said": 17,
+  "cs": 10,
+  "cf": 7,
+  "cs_said": 10,
+  "cf_said": 7,
+  "missing": 0,
+  "said_pct": 28,
+  "cs_pct_said": 59,
+  "cf_pct_said": 41,
+  "cs_pct_fb": 16,
+  "cf_pct_fb": 11,
+  "said_agree_with_earlier_runs": "342/354 = 97%",
+  "range": [
+   "2026-09-23",
+   "2026-12-16"
+  ],
+  "cut": "2026-11-11",
+  "rules_s": [
+   {
+    "id": "S:R-001",
+    "name": "Tests must fail without the fix",
+    "status": "approved",
+    "prs": 9,
+    "reviewers": 4,
+    "diff": true,
+    "caught": 2
+   },
+   {
+    "id": "S:R-002",
+    "name": "Check sibling code paths for the same problem",
+    "status": "approved",
+    "prs": 5,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "S:R-003",
+    "name": "Keep the PR focused",
+    "status": "approved",
+    "prs": 4,
+    "reviewers": 4,
+    "diff": true,
+    "caught": 3
+   },
+   {
+    "id": "S:R-004",
+    "name": "Add a release note for user-visible changes",
+    "status": "approved",
+    "prs": 5,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "S:R-005",
+    "name": "Commit message must describe the change accurately",
+    "status": "approved",
+    "prs": 4,
+    "reviewers": 4,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "S:R-006",
+    "name": "Don't add tests that duplicate existing coverage",
+    "status": "approved",
+    "prs": 4,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "S:R-007",
+    "name": "Test names must match what the test checks",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "S:R-008",
+    "name": "Comments explain why and stay accurate",
+    "status": "approved",
+    "prs": 4,
+    "reviewers": 4,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "S:R-009",
+    "name": "Don't document incidental or unneeded details",
+    "status": "approved",
+    "prs": 5,
+    "reviewers": 4,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "S:R-010",
+    "name": "Match the style of surrounding tests",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 1
+   }
+  ],
+  "rules_f": [
+   {
+    "id": "F:R-001",
+    "name": "Cover each change with a test that fails without it",
+    "status": "approved",
+    "prs": 9,
+    "reviewers": 4,
+    "diff": true,
+    "caught": 2
+   },
+   {
+    "id": "F:R-003",
+    "name": "Keep unrelated changes out of the commit",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 4,
+    "diff": true,
+    "caught": 3
+   },
+   {
+    "id": "F:R-002",
+    "name": "Leave out tests another test already covers",
+    "status": "approved",
+    "prs": 4,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "F:R-007",
+    "name": "Leave out docs detail readers don't need",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 4,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-011",
+    "name": "Write new tests in the style of the tests around them",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-005",
+    "name": "Update comments and docstrings the change makes stale",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-008",
+    "name": "Name each test after what it asserts",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-004",
+    "name": "Put a comment beside the code it explains",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-006",
+    "name": "Use one term for one thing in docs",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-009",
+    "name": "Match the release note to the backport",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "F:R-010",
+    "name": "Make the commit message match what the commit does",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "F:R-013",
+    "name": "Compute loop-invariant values once",
+    "status": "proposed",
+    "prs": 2,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "F:R-012",
+    "name": "Add a test docstring only when it says something new",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-014",
+    "name": "Squash review fix-ups into a single commit",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "F:R-015",
+    "name": "Don't hardcode primary keys in tests",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-016",
+    "name": "Use a walrus operator for assign-then-test",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   }
+  ],
+  "series": [
+   [
+    22277,
+    0,
+    0,
+    0
+   ],
+   [
+    22250,
+    0,
+    0,
+    0
+   ],
+   [
+    22255,
+    2,
+    2,
+    2
+   ],
+   [
+    22235,
+    4,
+    4,
+    4
+   ],
+   [
+    22281,
+    4,
+    4,
+    4
+   ],
+   [
+    22280,
+    4,
+    4,
+    4
+   ],
+   [
+    22285,
+    4,
+    4,
+    4
+   ],
+   [
+    22244,
+    4,
+    4,
+    4
+   ],
+   [
+    22282,
+    4,
+    4,
+    4
+   ],
+   [
+    22286,
+    4,
+    4,
+    4
+   ],
+   [
+    22208,
+    11,
+    10,
+    9
+   ],
+   [
+    22279,
+    18,
+    15,
+    15
+   ],
+   [
+    22143,
+    18,
+    15,
+    15
+   ],
+   [
+    22294,
+    18,
+    15,
+    15
+   ],
+   [
+    22302,
+    18,
+    15,
+    15
+   ],
+   [
+    22323,
+    19,
+    15,
+    16
+   ],
+   [
+    22296,
+    19,
+    15,
+    16
+   ],
+   [
+    22319,
+    22,
+    18,
+    19
+   ],
+   [
+    22322,
+    23,
+    19,
+    20
+   ],
+   [
+    22247,
+    24,
+    20,
+    21
+   ],
+   [
+    22328,
+    24,
+    20,
+    21
+   ],
+   [
+    22320,
+    24,
+    20,
+    21
+   ],
+   [
+    22335,
+    24,
+    20,
+    21
+   ],
+   [
+    22333,
+    25,
+    20,
+    22
+   ],
+   [
+    22308,
+    26,
+    21,
+    23
+   ],
+   [
+    22338,
+    26,
+    21,
+    23
+   ],
+   [
+    22332,
+    27,
+    22,
+    24
+   ],
+   [
+    22340,
+    27,
+    22,
+    24
+   ],
+   [
+    22345,
+    27,
+    22,
+    24
+   ],
+   [
+    22362,
+    28,
+    23,
+    25
+   ],
+   [
+    22372,
+    28,
+    23,
+    25
+   ],
+   [
+    22374,
+    28,
+    23,
+    25
+   ],
+   [
+    22381,
+    28,
+    23,
+    25
+   ],
+   [
+    22380,
+    28,
+    23,
+    25
+   ],
+   [
+    22384,
+    28,
+    23,
+    25
+   ],
+   [
+    22385,
+    28,
+    23,
+    25
+   ],
+   [
+    22133,
+    28,
+    23,
+    25
+   ],
+   [
+    22394,
+    28,
+    23,
+    25
+   ],
+   [
+    22331,
+    28,
+    23,
+    25
+   ],
+   [
+    22326,
+    28,
+    23,
+    25
+   ],
+   [
+    22350,
+    29,
+    23,
+    25
+   ],
+   [
+    22414,
+    30,
+    24,
+    26
+   ],
+   [
+    22417,
+    30,
+    24,
+    26
+   ],
+   [
+    22410,
+    30,
+    24,
+    26
+   ],
+   [
+    22370,
+    33,
+    25,
+    27
+   ],
+   [
+    22262,
+    37,
+    29,
+    31
+   ],
+   [
+    22348,
+    38,
+    30,
+    32
+   ],
+   [
+    22422,
+    38,
+    30,
+    32
+   ],
+   [
+    22427,
+    38,
+    30,
+    32
+   ],
+   [
+    22040,
+    50,
+    42,
+    44
+   ],
+   [
+    22258,
+    57,
+    48,
+    51
+   ],
+   [
+    22421,
+    57,
+    48,
+    51
+   ],
+   [
+    22404,
+    59,
+    49,
+    52
+   ],
+   [
+    22409,
+    59,
+    49,
+    52
+   ],
+   [
+    22443,
+    59,
+    49,
+    52
+   ],
+   [
+    22462,
+    60,
+    50,
+    53
+   ],
+   [
+    22413,
+    61,
+    51,
+    54
+   ],
+   [
+    22467,
+    61,
+    51,
+    54
+   ],
+   [
+    22464,
+    61,
+    51,
+    54
+   ],
+   [
+    22452,
+    61,
+    51,
+    54
+   ]
+  ]
+ },
+ "calcom": {
+  "comments": 64,
+  "feedback": 24,
+  "said": 5,
+  "cs": 0,
+  "cf": 1,
+  "cs_said": 0,
+  "cf_said": 1,
+  "missing": 0,
+  "said_pct": 21,
+  "cs_pct_said": 0,
+  "cf_pct_said": 20,
+  "cs_pct_fb": 0,
+  "cf_pct_fb": 4,
+  "said_agree_with_earlier_runs": "189/192 = 98%",
+  "range": [
+   "2026-04-01",
+   "2026-11-13"
+  ],
+  "cut": "2026-06-16",
+  "rules_s": [
+   {
+    "id": "S:R-001",
+    "name": "Add a before/after demo for visible changes",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "S:R-002",
+    "name": "Address automated review comments before merge",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "S:R-003",
+    "name": "Run lint and format on touched files before committing",
+    "status": "proposed",
+    "prs": 2,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "S:R-004",
+    "name": "Repository integration tests use repository methods, not direct Prisma calls",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "S:R-005",
+    "name": "Fix failing tests before merge",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "S:R-006",
+    "name": "Reuse existing DI modules in the common di folder",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   }
+  ],
+  "rules_f": [
+   {
+    "id": "F:R-001",
+    "name": "Show UI changes with a demo",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "F:R-002",
+    "name": "Use the repository in its integration tests",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-003",
+    "name": "Reuse the common DI folder",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-004",
+    "name": "Deal with automated review comments first",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": false,
+    "caught": 0
+   },
+   {
+    "id": "F:R-005",
+    "name": "Don't test the same condition twice in a block",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 1
+   }
+  ],
+  "series": [
+   [
+    29541,
+    2,
+    2,
+    2
+   ],
+   [
+    29593,
+    5,
+    5,
+    5
+   ],
+   [
+    29529,
+    5,
+    5,
+    5
+   ],
+   [
+    29571,
+    5,
+    5,
+    5
+   ],
+   [
+    29588,
+    5,
+    5,
+    5
+   ],
+   [
+    29617,
+    5,
+    5,
+    5
+   ],
+   [
+    29612,
+    5,
+    5,
+    5
+   ],
+   [
+    29638,
+    5,
+    5,
+    5
+   ],
+   [
+    29639,
+    5,
+    5,
+    5
+   ],
+   [
+    29657,
+    5,
+    5,
+    5
+   ],
+   [
+    29558,
+    5,
+    5,
+    5
+   ],
+   [
+    29583,
+    10,
+    10,
+    10
+   ],
+   [
+    29695,
+    10,
+    10,
+    10
+   ],
+   [
+    29648,
+    15,
+    15,
+    15
+   ],
+   [
+    29708,
+    15,
+    15,
+    15
+   ],
+   [
+    29707,
+    15,
+    15,
+    15
+   ],
+   [
+    29724,
+    15,
+    15,
+    15
+   ],
+   [
+    29580,
+    15,
+    15,
+    15
+   ],
+   [
+    29673,
+    15,
+    15,
+    15
+   ],
+   [
+    29703,
+    15,
+    15,
+    15
+   ],
+   [
+    29685,
+    15,
+    15,
+    15
+   ],
+   [
+    29773,
+    15,
+    15,
+    15
+   ],
+   [
+    29865,
+    15,
+    15,
+    15
+   ],
+   [
+    29857,
+    15,
+    15,
+    15
+   ],
+   [
+    29819,
+    15,
+    15,
+    15
+   ],
+   [
+    29740,
+    16,
+    16,
+    16
+   ],
+   [
+    29901,
+    18,
+    18,
+    18
+   ],
+   [
+    29940,
+    18,
+    18,
+    18
+   ],
+   [
+    30084,
+    18,
+    18,
+    18
+   ],
+   [
+    29970,
+    18,
+    18,
+    18
+   ],
+   [
+    30039,
+    18,
+    18,
+    18
+   ],
+   [
+    29984,
+    18,
+    18,
+    18
+   ],
+   [
+    30096,
+    18,
+    18,
+    18
+   ],
+   [
+    30088,
+    18,
+    18,
+    18
+   ],
+   [
+    30107,
+    18,
+    18,
+    18
+   ],
+   [
+    30111,
+    19,
+    19,
+    19
+   ],
+   [
+    30124,
+    19,
+    19,
+    19
+   ],
+   [
+    30140,
+    19,
+    19,
+    19
+   ],
+   [
+    30134,
+    19,
+    19,
+    19
+   ],
+   [
+    30135,
+    20,
+    20,
+    19
+   ],
+   [
+    30190,
+    20,
+    20,
+    19
+   ],
+   [
+    30171,
+    20,
+    20,
+    19
+   ],
+   [
+    30354,
+    20,
+    20,
+    19
+   ],
+   [
+    30328,
+    20,
+    20,
+    19
+   ],
+   [
+    30327,
+    20,
+    20,
+    19
+   ],
+   [
+    30409,
+    20,
+    20,
+    19
+   ],
+   [
+    30385,
+    20,
+    20,
+    19
+   ],
+   [
+    30198,
+    21,
+    21,
+    20
+   ],
+   [
+    30447,
+    21,
+    21,
+    20
+   ],
+   [
+    30448,
+    21,
+    21,
+    20
+   ],
+   [
+    30457,
+    21,
+    21,
+    20
+   ],
+   [
+    30470,
+    21,
+    21,
+    20
+   ],
+   [
+    30416,
+    21,
+    21,
+    20
+   ],
+   [
+    30359,
+    21,
+    21,
+    20
+   ],
+   [
+    30434,
+    22,
+    22,
+    21
+   ],
+   [
+    30442,
+    23,
+    23,
+    22
+   ],
+   [
+    30445,
+    23,
+    23,
+    22
+   ],
+   [
+    30461,
+    24,
+    24,
+    23
+   ],
+   [
+    30546,
+    24,
+    24,
+    23
+   ],
+   [
+    30478,
+    24,
+    24,
+    23
+   ]
+  ]
+ },
+ "sklearn": {
+  "comments": 156,
+  "feedback": 83,
+  "said": 13,
+  "cs": 13,
+  "cf": 6,
+  "cs_said": 12,
+  "cf_said": 6,
+  "missing": 0,
+  "said_pct": 16,
+  "cs_pct_said": 92,
+  "cf_pct_said": 46,
+  "cs_pct_fb": 16,
+  "cf_pct_fb": 7,
+  "said_agree_with_earlier_runs": "450/468 = 96%",
+  "range": [
+   "2026-11-01",
+   "2026-12-17"
+  ],
+  "cut": "2026-11-30",
+  "rules_s": [
+   {
+    "id": "S:R-001",
+    "name": "Changelog entries: state the exact effect, briefly",
+    "status": "approved",
+    "prs": 8,
+    "reviewers": 5,
+    "diff": true,
+    "caught": 2
+   },
+   {
+    "id": "S:R-002",
+    "name": "Follow the repo's existing naming, placement and ordering",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 4,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "S:R-003",
+    "name": "Remove what the change makes redundant",
+    "status": "approved",
+    "prs": 5,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 4
+   },
+   {
+    "id": "S:R-004",
+    "name": "Add a changelog entry for user-visible changes",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "S:R-005",
+    "name": "Comment the why of non-obvious code",
+    "status": "approved",
+    "prs": 4,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "S:R-006",
+    "name": "Extend an existing or common test instead of adding a new one",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 5
+   },
+   {
+    "id": "S:R-007",
+    "name": "Test both dense and sparse input when the code path differs",
+    "status": "approved",
+    "prs": 1,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "S:R-008",
+    "name": "Changelog byline in the standard form",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "S:R-009",
+    "name": "Reuse an existing helper instead of adding a new one",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "S:R-010",
+    "name": "No issue numbers or restating comments in tests",
+    "status": "proposed",
+    "prs": 2,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   }
+  ],
+  "rules_f": [
+   {
+    "id": "F:R-001",
+    "name": "Extend existing tests instead of adding redundant ones",
+    "status": "approved",
+    "prs": 4,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 5
+   },
+   {
+    "id": "F:R-002",
+    "name": "Explain non-obvious code in a comment",
+    "status": "approved",
+    "prs": 3,
+    "reviewers": 3,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-003",
+    "name": "Update text that describes the behaviour you changed",
+    "status": "approved",
+    "prs": 2,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-004",
+    "name": "No issue numbers in test docstrings",
+    "status": "proposed",
+    "prs": 2,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-005",
+    "name": "Add a changelog entry for user-facing changes",
+    "status": "proposed",
+    "prs": 2,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 1
+   },
+   {
+    "id": "F:R-006",
+    "name": "Test both dense and sparse input",
+    "status": "approved",
+    "prs": 1,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-007",
+    "name": "Name test switches like the existing SKLEARN_TESTS_* variables",
+    "status": "approved",
+    "prs": 1,
+    "reviewers": 2,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-008",
+    "name": "Reuse the existing array API helpers",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-009",
+    "name": "Deprecation versions match the release the PR ships in",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-010",
+    "name": "Document new environment variables",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-011",
+    "name": "Key workflow concurrency groups on the PR number",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-012",
+    "name": "Put PR-event scripts in .github/scripts",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-013",
+    "name": "Keep changelog entries short",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   },
+   {
+    "id": "F:R-014",
+    "name": "Avoid magic numeric constants",
+    "status": "proposed",
+    "prs": 1,
+    "reviewers": 1,
+    "diff": true,
+    "caught": 0
+   }
+  ],
+  "series": [
+   [
+    35564,
+    0,
+    0,
+    0
+   ],
+   [
+    35531,
+    0,
+    0,
+    0
+   ],
+   [
+    35568,
+    0,
+    0,
+    0
+   ],
+   [
+    35582,
+    0,
+    0,
+    0
+   ],
+   [
+    35570,
+    0,
+    0,
+    0
+   ],
+   [
+    35547,
+    0,
+    0,
+    0
+   ],
+   [
+    35472,
+    1,
+    1,
+    1
+   ],
+   [
+    35584,
+    1,
+    1,
+    1
+   ],
+   [
+    35543,
+    1,
+    1,
+    1
+   ],
+   [
+    35598,
+    1,
+    1,
+    1
+   ],
+   [
+    35588,
+    1,
+    1,
+    1
+   ],
+   [
+    35577,
+    1,
+    1,
+    1
+   ],
+   [
+    35586,
+    1,
+    1,
+    1
+   ],
+   [
+    35604,
+    1,
+    1,
+    1
+   ],
+   [
+    35558,
+    1,
+    1,
+    1
+   ],
+   [
+    35599,
+    2,
+    2,
+    2
+   ],
+   [
+    35619,
+    2,
+    2,
+    2
+   ],
+   [
+    35605,
+    2,
+    2,
+    2
+   ],
+   [
+    35595,
+    2,
+    2,
+    2
+   ],
+   [
+    35295,
+    7,
+    7,
+    7
+   ],
+   [
+    35603,
+    8,
+    8,
+    8
+   ],
+   [
+    35609,
+    8,
+    8,
+    8
+   ],
+   [
+    35413,
+    8,
+    8,
+    8
+   ],
+   [
+    35412,
+    8,
+    8,
+    8
+   ],
+   [
+    35411,
+    8,
+    8,
+    8
+   ],
+   [
+    35410,
+    8,
+    8,
+    8
+   ],
+   [
+    35606,
+    11,
+    9,
+    10
+   ],
+   [
+    35601,
+    18,
+    15,
+    16
+   ],
+   [
+    35633,
+    18,
+    15,
+    16
+   ],
+   [
+    35644,
+    19,
+    15,
+    16
+   ],
+   [
+    35591,
+    19,
+    15,
+    16
+   ],
+   [
+    35333,
+    41,
+    37,
+    38
+   ],
+   [
+    35565,
+    41,
+    37,
+    38
+   ],
+   [
+    35670,
+    41,
+    37,
+    38
+   ],
+   [
+    35669,
+    41,
+    37,
+    38
+   ],
+   [
+    35671,
+    41,
+    37,
+    38
+   ],
+   [
+    35673,
+    41,
+    37,
+    38
+   ],
+   [
+    35680,
+    41,
+    37,
+    38
+   ],
+   [
+    35679,
+    41,
+    37,
+    38
+   ],
+   [
+    35646,
+    46,
+    42,
+    43
+   ],
+   [
+    35686,
+    46,
+    42,
+    43
+   ],
+   [
+    35596,
+    46,
+    42,
+    43
+   ],
+   [
+    35674,
+    48,
+    43,
+    45
+   ],
+   [
+    35688,
+    48,
+    43,
+    45
+   ],
+   [
+    35593,
+    49,
+    44,
+    46
+   ],
+   [
+    35683,
+    49,
+    44,
+    46
+   ],
+   [
+    35639,
+    49,
+    44,
+    46
+   ],
+   [
+    35335,
+    54,
+    48,
+    51
+   ],
+   [
+    35715,
+    54,
+    48,
+    51
+   ],
+   [
+    35696,
+    67,
+    61,
+    64
+   ],
+   [
+    35665,
+    70,
+    63,
+    67
+   ],
+   [
+    35677,
+    75,
+    68,
+    72
+   ],
+   [
+    35544,
+    77,
+    68,
+    74
+   ],
+   [
+    35590,
+    77,
+    68,
+    74
+   ],
+   [
+    35691,
+    82,
+    70,
+    76
+   ],
+   [
+    35743,
+    82,
+    70,
+    76
+   ],
+   [
+    35736,
+    82,
+    70,
+    76
+   ],
+   [
+    35710,
+    82,
+    70,
+    76
+   ],
+   [
+    35756,
+    82,
+    70,
+    76
+   ],
+   [
+    35734,
+    83,
+    70,
+    77
+   ]
+  ]
+ }
+}
