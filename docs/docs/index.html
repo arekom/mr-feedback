@@ -168,16 +168,16 @@ Make Keep API calls in hooks one rule for all your <code>github.com/acme</code> 
     <div class="row" id="rules"><h2>Rules</h2><div class="doc"><h3>What a rule looks like</h3>
 <pre tabindex="0"><code>## R-001 Keep API calls in hooks
 - status: approved
-- seen: 2 (Kim, Lee)
-- from: PR 51 (Kim), PR 71 (Lee)
+- seen: 2 (Kim (@kim-dev), Lee)
+- from: PR 51 (Kim (@kim-dev), link to the comment), PR 71 (Lee)
 - ignored: 0
 - last_seen: 2026-12-10
 - check: fetch calls inside a component
 - why: you can&#x27;t test the component without a server</code></pre>
 <table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>status</code></td><td><code>proposed</code> or <code>approved</code>. It suggests approving a rule once two reviewers, or two PRs, have raised it. Both kinds are checked, and proposed ones are marked as one reviewer’s view.</td></tr>
-<tr><td><code>seen</code></td><td>How often reviewers raised it, and who</td></tr>
-<tr><td><code>from</code></td><td>The PRs it came from. Rules saved before 0.8.0 may not have this.</td></tr>
+<tr><td><code>seen</code></td><td>How often reviewers raised it, and who. When the review came from your code host, each name has the reviewer’s username after it, and reviewers are counted by username, so one person under two names counts once. Older rules with names only keep working: the username is added the next time that person raises the rule.</td></tr>
+<tr><td><code>from</code></td><td>The PRs it came from, who raised it on each and, when the host gives one, a link to their comment. <code>check</code> shows the link on its From line, and <code>rules</code> shows it when it offers to retire a stale rule. Links stay in your file and are never posted. Rules saved before 0.8.0 may not have this.</td></tr>
 <tr><td><code>ignored</code></td><td>How often a reviewer raised it and you chose not to act on it</td></tr>
 <tr><td><code>last_seen</code></td><td>When a reviewer last raised it</td></tr>
 <tr><td><code>last_caught</code></td><td>When <code>check</code> last caught a proposed rule before review, after your OK. <code>rules</code> doesn’t offer to retire those as stale.</td></tr>

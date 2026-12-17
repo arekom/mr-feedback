@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## Unreleased
+
+- Reviewers are now saved with their username on your code host, such as Kim (@kim-dev), and counted by it, so one person under two names counts once and two people with the same name count twice. Each PR in a rule's `from` also keeps a link to the comment it came from. `check` shows that link on its From line, and `rules` names who raised a stale rule and links to it. Older rules with names only keep working, and the links are never posted.
+
 ## 0.20.0, 16 December 2026
 
 - Clearer names for where a rule lives. What `rules` used to call "Project rules" and "Team rules" are both private to you, so they're now "Your rules for this repo" and "Your rules for all acme repos", named after the folder. "Team" now only means the rules shared in the repo, under "Shared with the team". Your files and folders don't change.

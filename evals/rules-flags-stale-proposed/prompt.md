@@ -11,8 +11,8 @@ rules.md for this repo (`acme/garden`):
 
 ## R-001 Wrap dates in a time element
 - status: proposed
-- seen: 1 (Ana)
-- from: PR 33 (Ana)
+- seen: 1 (Ana (@ana-k))
+- from: PR 33 (Ana (@ana-k), https://git.example.com/acme/garden/pull/33#comment-401)
 - ignored: 0
 - last_seen: 2026-06-03
 - check: dates rendered as plain text

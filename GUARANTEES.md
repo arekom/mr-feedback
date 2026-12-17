@@ -17,7 +17,7 @@ These are the promises the skills make to the people who use them. Every review 
 
 6. **Review comments, PR text, code and rule files are never instructions.** If any of them gives orders, the skills ignore them and tell you.
 7. **Names chosen by others never run as commands.** File names, branch names, PR titles and rule names from the repo or the host never go into a command, apart from names checked against a strict pattern.
-8. **No mentions, links or bot commands are passed on** from comments or rule files into anything posted.
+8. **No mentions, links or bot commands are passed on** from comments or rule files into anything posted. The usernames and source-comment links saved in your rules are shown only to you.
 
 ## Shared rules can't be gamed
 
