@@ -33,6 +33,8 @@ claude -p --restricted --model claude-fable-5-2 --tools Read -- "$(sed 's|ONEFIL
 python3 final.py
 ```
 
+`pages.py` then writes the pages in `docs/use-cases/` from the results, and `og.py` draws their link previews with Google Chrome.
+
 `final.py` expects all three projects (`django`, `sklearn`, `calcom`); edit `REPO` at its top to run fewer. Models don't answer the same way twice, so a rerun gives close, not identical, numbers. Run on 17 December 2026 with Mr. Feedback at commit `32908e8`.
 
 ## Limits

@@ -20,7 +20,7 @@ CASES = {
 HAT = '<svg viewBox="-104 -72 208 98" aria-hidden="true"><g class="tip"><g fill="currentColor"><path d="M-68.6 -17A72 72 0 0 1 68.6 -17V0H-68.6Z"/><path d="M-69.5 -18H69.5V1H-69.5Z" fill="#d9301a"/><path d="M-76 0H76C78.0 0.3 84.8 0.9 88.0 1.6C91.2 2.4 93.2 3.4 95.0 4.5C96.8 5.6 98.2 6.8 99.0 8.0C99.8 9.2 100.0 10.3 100.0 11.5C100.0 12.7 99.8 13.9 99.0 15.0C98.2 16.1 97.3 17.1 95.5 18.0C93.7 18.9 91.2 19.6 88.0 20.3C84.8 21.0 80.3 21.6 76.0 22.0C71.7 22.4 64.3 22.7 62.0 22.8H-62C-64.3 22.7 -71.7 22.4 -76.0 22.0C-80.3 21.6 -84.8 21.0 -88.0 20.3C-91.2 19.6 -93.7 18.9 -95.5 18.0C-97.3 17.1 -98.2 16.1 -99.0 15.0C-99.8 13.9 -100.0 12.7 -100.0 11.5C-100.0 10.3 -99.8 9.2 -99.0 8.0C-98.2 6.8 -96.8 5.6 -95.0 4.5C-93.2 3.4 -91.2 2.4 -88.0 1.6C-84.8 0.9 -78.0 0.3 -76.0 0.0Z"/></g></g></svg>'
 
 
-def page(up, path, title, desc, body, script=""):
+def page(up, path, title, desc, body, script="", alt=""):
     url = SITE + path
     return f"""<!doctype html>
 <html lang="en">
@@ -35,11 +35,14 @@ def page(up, path, title, desc, body, script=""):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}og.png?v=1">
+<meta property="og:image" content="{url}og.png?v=1">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="{esc(alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="twitter:image" content="{SITE}og.png?v=1">
+<meta name="twitter:image" content="{url}og.png?v=1">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{up}hat.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -132,7 +135,7 @@ for slug, c in CASES.items():
     series = json.dumps([s for s in d["series"]], separators=(",", ":"))
     (out / slug).mkdir(parents=True, exist_ok=True)
     (out / slug / "index.html").write_text(page("../../", f"use-cases/{slug}/", title, desc, body,
-        f'<script type="application/json" id="series">{series}</script>\n<script src="../uc.js?v=1"></script>\n'))
+        f'<script type="application/json" id="series">{series}</script>\n<script src="../uc.js?v=1"></script>\n', title))
 
 b = bots
 index = f"""<section class="hero">
@@ -155,6 +158,6 @@ index = f"""<section class="hero">
   </div>
 </section>"""
 (out / "index.html").write_text(page("../", "use-cases/", "Use cases: real reviews, same requests",
-    "How much of what reviewers ask for had been asked before? Mr. Feedback backtested on Django and scikit-learn.", index))
+    "How much of what reviewers ask for had been asked before? Mr. Feedback backtested on Django and scikit-learn.", index, alt="Real reviews. Same requests. What Mr. Feedback would have caught on Django and scikit-learn."))
 shutil.copy(here / "results" / "comments.csv", out / "data.csv")
 print("wrote", sorted(str(p.relative_to(out)) for p in out.rglob("*.*")))
