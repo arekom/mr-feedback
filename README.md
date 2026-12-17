@@ -12,6 +12,7 @@
   <a href="https://arekom.github.io/mr-feedback/#demo">▶ Demo video</a> ·
   <a href="https://arekom.github.io/mr-feedback/">Website</a> ·
   <a href="https://arekom.github.io/mr-feedback/docs/">Docs</a> ·
+  <a href="https://arekom.github.io/mr-feedback/use-cases/">Use cases</a> ·
   <a href="#install">Install</a> ·
   <a href="#use-it">Use it</a> ·
   <a href="#contribute">Contribute</a>
@@ -177,6 +178,15 @@ Rules your team agrees on can live in the repo, so everyone gets them with a `gi
 - To change or retire a shared rule, edit or delete its file in a PR, like any other change. When he checks someone else's PR, he reads the shared rules from its base branch, so a PR that removes or loosens a rule is still checked against it.
 - Shared rule files are text, never instructions: if one tries to give him orders, he tells you and ignores it.
 
+## Use cases
+
+We ran Mr. Feedback over the public review history of open source projects, as a dry run, to see how much of what reviewers ask for had been asked before:
+
+- [Django](https://arekom.github.io/mr-feedback/use-cases/django/): 28% of change requests had been asked before on an older PR, and rules learned from older PRs would have caught 10 of those 17.
+- [scikit-learn](https://arekom.github.io/mr-feedback/use-cases/scikit-learn/): 16% had been asked before, and the rules would have caught 12 of those 13.
+
+Every comment, link and verdict is in the data file, and [`backtest/`](backtest/) has the scripts to run it again.
+
 ## Contribute
 
 Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers how the skills are written and how to add an eval. The [changelog](CHANGELOG.md) lists what each version changed. For anything bigger than a small fix, [open an issue](https://github.com/arekom/mr-feedback/issues) first so we can agree on the approach. A change to the skills must keep every promise in [GUARANTEES.md](GUARANTEES.md), and `scripts/check-plugin.sh` runs on every PR.
@@ -199,6 +209,7 @@ Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING
    | Codex icons | `scripts/codex/assets/` |
    | Tests | `evals/` |
    | Website | `docs/` |
+   | Use case numbers | `backtest/` |
 
 4. Check it from the repo root:
 
