@@ -107,7 +107,7 @@ Then:
 
 **Someone else's PR?** He only suggests rules from it, with no replies or fixes.
 
-**Reviewed by an AI?** Bots never shape your rules: he drafts no replies to them and lists their threads in one line instead. Ask if you want replies, or save a point you agree with with `rules add`. If the PR's branch isn't the one checked out, he drafts the replies and leaves the code alone.
+**Reviewed by an AI?** A bot's words never shape your rules, and he drafts no replies to bots unless you ask. What people do about a bot's comment does count: a fix someone wrote at that spot, or a reply saying why not. Working alone, fixing the same kind of point on 3 PRs makes it a rule worth approving. If the PR's branch isn't the one checked out, he drafts the replies and leaves the code alone.
 
 ### Before your next PR: check
 
@@ -158,8 +158,8 @@ Rules are plain Markdown files on your machine, kept outside your repos:
 - Both files are private to you, so teammates never see them. "Team" only ever means the shared rules below. If you ask him to move a rule "to the team", he asks which you mean: your own rules for all those repos, or sharing it.
 - He reads only the files for the repo you're in. The one exception is when you ask which rules repeat across your projects: then he reads the rules of the other repos in the same owner's folder, and nothing outside it.
 - Each rule says what to look for, why, who asked and on which PR, with their username and a link to the comment when the review came from your code host. You can check that in the file at any time.
-- He suggests approving a rule once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, and he tells you so you can approve it yourself. A proposed rule that came up on two or more PRs is never offered for retirement as stale. Reviewers are told apart by their username on your code host when he has it, so one person under two names counts once and two people with the same name count twice.
-- If you keep ignoring a rule, he suggests dropping it. Add `locked: true` to a rule to keep it for good.
+- He suggests approving a rule once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, and he tells you so you can approve it yourself. Working alone, the same kind of point on 3 different PRs is enough. A proposed rule that came up on two or more PRs is never offered for retirement as stale. Reviewers are told apart by their username on your code host when he has it, so one person under two names counts once and two people with the same name count twice.
+- If you keep ignoring a rule, he suggests dropping it. If two different people write that the team does it differently now, or you do on 3 PRs when you work alone, he says it may be outdated and asks whether to keep, reword or retire it. Nothing is retired without your OK. Add `locked: true` to a rule to keep it for good.
 - Before 0.7.0 the files were in `~/.claude/review-memory`, or in the folder you had set yourself. If you have files there, copy everything inside that folder to `~/mr-feedback`.
 
 ### Shared rules
@@ -180,7 +180,7 @@ Rules your team agrees on can live in the repo, so everyone gets them with a `gi
 
 ## Use cases
 
-We ran Mr. Feedback over the last 150 merged PRs of 10 big open source projects, as a dry run that posted and saved nothing. Across them, 31% of what reviewers asked for (239 of 766 change requests) had been asked before on an older PR. Rules it learned from those older PRs would have caught 46% of the repeats when it ran on Sonnet, and 41% on Fable.
+We ran Mr. Feedback over the last 150 merged PRs of 10 big open source projects, as a dry run that posted and saved nothing. Across them, 31% of what reviewers asked for (239 of 766 change requests) had been asked before on an older PR. Rules it learned from those older PRs would have caught 41–46% of the repeats before review.
 
 See the [results for each project](https://arekom.github.io/mr-feedback/use-cases/): Django, Cargo, Apache Kafka, SciPy, scikit-learn, Apache Arrow, Transformers, Matplotlib, Clippy and Prometheus. Every comment, link and verdict is in the data file, and [`backtest/`](backtest/) has the scripts to run it again.
 

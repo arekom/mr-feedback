@@ -46,14 +46,15 @@ for n, repo in ((n, REPO[n]) for n in RUN):
             fb = bool(c["feedback"]); said = fb and bool(c["said_before"])
             kind = "review" if i["where"] == "review summary" else "line"
             url = f"https://github.com/{repo}/pull/{p['number']}" + (f"#pullrequestreview-{k}" if kind == "review" else f"#discussion_r{k}")
-            hs, hf = fb and ok(rs, S) and url not in EXCLUDE, fb and ok(rf, F) and url not in EXCLUDE
+            # Caught means a learned rule flagged a repeat: a comment that wasn't asked before can't be caught.
+            hs, hf = said and ok(rs, S) and url not in EXCLUDE, said and ok(rf, F) and url not in EXCLUDE
             for e in earlier:
                 if k in e:
                     st["stable"][1] += 1; st["stable"][0] += bool(e[k].get("feedback") and e[k].get("said_before")) == said
             if fb:
                 st["feedback"] += 1; fb_pr += 1
                 st["said"] += said; st["cs"] += hs; st["cf"] += hf
-                st["cs_said"] += said and hs; st["cf_said"] += said and hf
+                st["cs_said"] += hs; st["cf_said"] += hf
                 # A repeat that a learned rule matched, but only a rule that needs more than the diff (such as how commits are split).
                 st["said_nondiff"] += bool(said and not (hs or hf) and ((rs in S and not diff.get(rs, True)) or (rf in F and not diff.get(rf, True))))
                 ls_pr += not hs; lf_pr += not hf
@@ -61,7 +62,7 @@ for n, repo in ((n, REPO[n]) for n in RUN):
                 if hf: per_f[rf] = per_f.get(rf, 0) + 1
             rows.append({"project": repo, "pr": p["number"], "merged": p["mergedAt"][:10], "kind": kind, "comment_url": url,
                          "asks_for_change": fb, "asked_before": said,
-                         "caught_by_sonnet_rule": rs if hs else "", "caught_by_fable_rule": rf if hf else "", "second_check": ("removed: match did not hold up" if url in EXCLUDE else ("match checked, held up" if (hs or hf) else ""))})
+                         "caught_by_sonnet_rule": rs if hs else "", "caught_by_fable_rule": rf if hf else "", "second_check": ("removed: match did not hold up" if url in EXCLUDE else ("match checked, held up" if (hs or hf) else "")) if said else ""})
             if (hs or hf):
                 audit.append((n, url, rs if hs else None, rf if hf else None, i["text"]))
         tot += fb_pr; ls += ls_pr; lf += lf_pr

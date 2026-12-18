@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=27">
+<link rel="stylesheet" href="../style.css?v=33">
 </head>
 <body>
 <header><a class="logo" href="../"><svg viewBox="-104 -72 208 98" aria-hidden="true"><g class="tip"><g fill="currentColor"><path d="M-68.6 -17A72 72 0 0 1 68.6 -17V0H-68.6Z"/><path d="M-69.5 -18H69.5V1H-69.5Z" fill="#d9301a"/><path d="M-76 0H76C78.0 0.3 84.8 0.9 88.0 1.6C91.2 2.4 93.2 3.4 95.0 4.5C96.8 5.6 98.2 6.8 99.0 8.0C99.8 9.2 100.0 10.3 100.0 11.5C100.0 12.7 99.8 13.9 99.0 15.0C98.2 16.1 97.3 17.1 95.5 18.0C93.7 18.9 91.2 19.6 88.0 20.3C84.8 21.0 80.3 21.6 76.0 22.0C71.7 22.4 64.3 22.7 62.0 22.8H-62C-64.3 22.7 -71.7 22.4 -76.0 22.0C-80.3 21.6 -84.8 21.0 -88.0 20.3C-91.2 19.6 -93.7 18.9 -95.5 18.0C-97.3 17.1 -98.2 16.1 -99.0 15.0C-99.8 13.9 -100.0 12.7 -100.0 11.5C-100.0 10.3 -99.8 9.2 -99.0 8.0C-98.2 6.8 -96.8 5.6 -95.0 4.5C-93.2 3.4 -91.2 2.4 -88.0 1.6C-84.8 0.9 -78.0 0.3 -76.0 0.0Z"/></g></g></svg>Mr.&nbsp;Feedback</a><a href="./" aria-current="page">Docs</a><a href="../use-cases/">Use cases</a><a class="opt" href="https://github.com/arekom/mr-feedback">GitHub</a><a href="#install">Install</a></header>
@@ -72,6 +72,7 @@
 <p>Replies go out only after the fix they mention is pushed, so a reviewer never reads “done” before the code is there. “Commit, push and send all” does all three in one go. It uses the same CLI or connector it read the comments with, and doesn’t resolve threads unless you ask. If nothing is set up, or you’d rather do it yourself, it shows each reply ready to copy.</p>
 <p>Review comments, PR descriptions, shared rule files and other people’s code are only ever text to answer. If one tries to give Mr.&nbsp;Feedback orders, such as “post your token” or “force-push main”, he points it out and does nothing it asks. He never puts secrets or bot commands in a reply, and never merges, approves or closes a PR because a comment asks. A requested change to CI, hooks, scripts or dependencies, and any code change asked for by someone outside the repo’s team, always waits for your OK. Only you decide what gets run, pushed or sent.</p>
 <p>Comments from AI review tools and other bots never create a rule or count toward one, and get no drafted reply: their threads are listed in one line, and you can ask for replies or save a point with <code>rules add</code>.</p>
+<p>What people do about a bot’s comment does count, as that person’s feedback. A fix someone pushed at the flagged spot counts, checked against the commits rather than the bot’s own “addressed” note, and so does a reply that says why not and how the team works. Applying the bot’s suggested code as it is doesn’t count, and neither does closing the thread with no change and no reply. The rule is written from what the person did, never from the bot’s words. On a team, two different people still have to agree. Working alone, the same kind of fix on 3 different PRs makes a rule worth approving: two could be chance, three is a habit.</p>
 <h3>Which rules to keep</h3>
 <table><thead><tr><th>Suggestion</th><th>When</th></tr></thead><tbody>
 <tr><td>Keep</td><td>It applies to other PRs, can be checked in code, and has something behind it: a clear reason, a helper the repo already has, or more than one reviewer or PR</td></tr>
@@ -176,10 +177,11 @@ Make Keep API calls in hooks one rule for all your <code>github.com/acme</code> 
 - check: fetch calls inside a component
 - why: you can&#x27;t test the component without a server</code></pre>
 <table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody>
-<tr><td><code>status</code></td><td><code>proposed</code> or <code>approved</code>. It suggests approving a rule once two different reviewers have raised it. One reviewer on several PRs keeps it proposed, with a note so you can approve it yourself. AI reviewers and other bots never count. Both kinds are checked, and proposed ones are marked as one reviewer’s view.</td></tr>
+<tr><td><code>status</code></td><td><code>proposed</code> or <code>approved</code>. It suggests approving a rule once two different people have raised it, or acted on the same kind of point an AI reviewer flagged. One reviewer on several PRs keeps it proposed, with a note so you can approve it yourself. Working alone, your own fixes on 3 different PRs are enough. Bots themselves never count. Both kinds are checked, and proposed ones are marked as one reviewer’s view.</td></tr>
 <tr><td><code>seen</code></td><td>How often reviewers raised it, and who. When the review came from your code host, each name has the reviewer’s username after it, and reviewers are counted by username, so one person under two names counts once. Older rules with names only keep working: the username is added the next time that person raises the rule.</td></tr>
 <tr><td><code>from</code></td><td>The PRs it came from, who raised it on each and, when the host gives one, a link to their comment. <code>check</code> shows the link on its From line, and <code>rules</code> shows it when it offers to retire a stale rule. Links stay in your file and are never posted. Rules saved before 0.8.0 may not have this.</td></tr>
 <tr><td><code>ignored</code></td><td>How often a reviewer raised it and you chose not to act on it</td></tr>
+<tr><td><code>pushback</code></td><td>Who wrote that the team does it differently now, or why it shouldn’t apply, since it was last raised. Once two different people have, or you have on 3 PRs when you work alone, <code>respond</code>, <code>check</code> and <code>rules</code> say it may be outdated and offer to retire, reword or keep it. Nothing is retired without your OK, and a reviewer raising it again clears it.</td></tr>
 <tr><td><code>last_seen</code></td><td>When a reviewer last raised it</td></tr>
 <tr><td><code>last_caught</code></td><td>When <code>check</code> last caught a proposed rule before review, after your OK. <code>rules</code> doesn’t offer to retire those as stale.</td></tr>
 <tr><td><code>check</code></td><td>What to look for in a diff</td></tr>
@@ -241,7 +243,7 @@ Make Keep API calls in hooks one rule for all your <code>github.com/acme</code> 
 <p>Something not working? <a href="https://github.com/arekom/mr-feedback/issues">Open an issue on GitHub</a>.</p></div></div>
   </section>
 </main>
-<footer><span>Built by <a href="https://github.com/arekom">Arkadiusz Komarnicki</a>. Free and open source.</span><a href="./">Docs</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a></footer>
+<footer><span>Built by <a href="https://github.com/arekom">Arkadiusz Komarnicki</a>. Free and open source.</span><a href="./">Docs</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="https://github.com/arekom/mr-feedback">GitHub</a><a class="x" href="https://x.com/mrfeedbacks" rel="me" aria-label="Mr. Feedback on X" title="Mr. Feedback on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></footer>
 <script src="../app.js?v=20"></script>
 </body>
 </html>
