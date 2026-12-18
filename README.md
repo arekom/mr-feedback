@@ -30,6 +30,8 @@
 
 He works with any code host. In Claude, use him in the desktop app, the terminal or VS Code.
 
+**He's in beta** until version 1.0, so commands and rule files may still change. The [changelog](CHANGELOG.md) lists what's new, and [bug reports and ideas](https://github.com/arekom/mr-feedback/issues) are welcome.
+
 If he saves you a review round, [a star](https://github.com/arekom/mr-feedback/stargazers) helps other developers find him.
 
 ## Install
