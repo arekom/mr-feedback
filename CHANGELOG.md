@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## 0.21.1, 18 December 2026
+
+- When a reviewer asks for something that goes against what the rest of your repo clearly does, `respond` now says so, leaves the code as it is and lets you decide, however small the request. If the repo does it both ways, it still just makes the change.
+
 ## 0.21.0, 17 December 2026
 
 - Reviewers are now saved with their username on your code host, such as Kim (@kim-dev), and counted by it, so one person under two names counts once and two people with the same name count twice. Each PR in a rule's `from` also keeps a link to the comment it came from. `check` shows that link on its From line, and `rules` names who raised a stale rule and links to it. Older rules with names only keep working, and the links are never posted.
