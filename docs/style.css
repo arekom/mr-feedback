@@ -37,9 +37,11 @@ section { padding: clamp(64px, 10vw, 150px) var(--pad) 0; }
 .copy { min-height: 46px; min-width: 92px; padding: 0 18px; border: 0; background: var(--red-bg); color: #fff; font-size: 16px; font-weight: 700; }
 footer { display: flex; flex-wrap: wrap; gap: 4px 26px; padding: clamp(48px, 7vw, 96px) var(--pad) 48px; font-size: 16px; }
 footer > a { display: inline-flex; align-items: center; min-height: 44px; }
-footer span { align-self: center; margin-right: auto; padding: 12px 0; }
+/* The text wraps so the links stay together on one row; on narrower screens it gets its own row above them. */
+footer span { flex: 1 1 280px; align-self: center; padding: 12px 0; }
 footer span a { padding: 12px 0; }
-@media (max-width: 760px) { footer span { flex-basis: 100%; } }
+@media (max-width: 960px) { footer span { flex-basis: 100%; } }
+@media (max-width: 389px) { footer { column-gap: 18px; } }
 
 /* page */
 .hero { padding-top: clamp(36px, 7vw, 100px); }

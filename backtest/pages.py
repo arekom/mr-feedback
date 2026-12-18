@@ -57,7 +57,7 @@ def page(up, path, title, desc, body, script="", alt=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}style.css?v=33">
+<link rel="stylesheet" href="{up}style.css?v=34">
 <link rel="stylesheet" href="{up}use-cases/uc.css?v=3">
 </head>
 <body>
