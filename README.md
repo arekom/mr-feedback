@@ -3,12 +3,6 @@
 </p>
 
 <p align="center">
-  <a href="https://www.producthunt.com/posts/mr-feedback"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1355804&theme=light" alt="Mr. Feedback on Product Hunt" width="250" height="54"></a>
-  <br>
-  Mr. Feedback is on Product Hunt.
-</p>
-
-<p align="center">
   <a href="https://arekom.github.io/mr-feedback/#demo">▶ Demo video</a> ·
   <a href="https://arekom.github.io/mr-feedback/">Website</a> ·
   <a href="https://arekom.github.io/mr-feedback/docs/">Docs</a> ·
