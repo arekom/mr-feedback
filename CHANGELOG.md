@@ -2,6 +2,10 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
+## Unreleased
+
+- Stacked PRs: when your branch is built on another branch with its own open PR, `check` now looks only at what your branch adds, even before you open its PR. It used to compare with the main branch and count the lower PR's problems too.
+
 ## 0.21.1, 18 December 2026
 
 - When a reviewer asks for something that goes against what the rest of your repo clearly does, `respond` now says so, leaves the code as it is and lets you decide, however small the request. If the repo does it both ways, it still just makes the change.
