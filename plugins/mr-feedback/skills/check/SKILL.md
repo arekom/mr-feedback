@@ -28,7 +28,7 @@ If there are no rules, saved or shared, say which folder you looked in, suggest 
 
 ## 2. Find the changes
 
-Look only at what this branch changes: its commits since it left the base branch, plus anything staged, unstaged or new and untracked. The base is the target of the branch's PR/MR if you can see one, otherwise the repo's default branch. If the user names a different base, a folder or only the staged changes, use that.
+Look only at what this branch changes: its commits since it left the base branch, plus anything staged, unstaged or new and untracked. The base is the target of the branch's PR/MR if you can see one. If it has none yet but is built on top of another branch that has its own open PR/MR, as in a stack, that branch is the base: say so in one line, and leave its changes to its own PR/MR. Otherwise the base is the repo's default branch. If the user names a different base, a folder or only the staged changes, use that.
 
 If the user gives a PR/MR number or link, read its changes with whatever is already set up for that host: its CLI, or a connector in this session. Read only, and never switch branches or touch the working tree to get them. If nothing is set up, ask the user to check out the branch or paste the changes.
 
