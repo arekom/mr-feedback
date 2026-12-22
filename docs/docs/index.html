@@ -50,7 +50,7 @@
 <div class="cmd"><code>codex plugin add mr-feedback@mr-feedback</code><button class="copy" type="button">Copy</button></div>
 <p>In Codex the commands start with a dollar sign: <code>$mr-feedback:respond</code>, <code>$mr-feedback:check</code> and <code>$mr-feedback:rules</code>. Everything else on this page works the same way. Your rules live outside the repo, so Codex asks before it saves them.</p>
 <p>Both apps use the same files, so rules you save in one are there in the other.</p></div></div>
-    <div class="row" id="respond"><h2><code>/mr-feedback:respond</code></h2><div class="doc"><p class="lead">Run it after a review, on the PR’s branch. It works through the comments with you and suggests rules from them.</p>
+    <div class="row" id="respond"><h2><code>/mr-feedback:respond</code></h2><div class="doc"><p class="lead">Run it after a review, on the PR’s branch. It works through the comments with you and suggests rules from them. If you give it a PR and another branch is checked out, it drafts the replies and leaves the code alone.</p>
 <div class="cmd"><code>/mr-feedback:respond</code><button class="copy" type="button">Copy</button></div>
 <h3>What you can give it</h3>
 <table><thead><tr><th>Input</th><th>Needs</th></tr></thead><tbody>
@@ -61,7 +61,7 @@
 <ul>
 <li><b>A reply for each open comment,</b> written the way you write, saying what was changed.</li>
 <li><b>Fixes in your working tree,</b> uncommitted, with a suggestion for how to group them into commits.</li>
-<li><b>Comments it disagrees with</b> or can’t decide on, marked as your call, with the reason.</li>
+<li><b>Comments it disagrees with</b> or can’t decide on, marked as your call, with the reason. So is a request that goes against what the rest of your repo clearly does: it says what the repo does and leaves the code as it is.</li>
 <li><b>Suggested rules,</b> each new one marked Keep, Maybe or Skip with a short reason, and a note when a comment repeats a rule you already have. They’re saved once you say yes.</li>
 </ul>
 <p>When you say the round is done, it commits in the groups you picked and pushes.</p>
@@ -144,7 +144,7 @@ Flags fetch calls inside a component.
 ~/mr-feedback/github.com/acme/rules.md, private to you
 …</code></pre>
 <h3>Rules that repeat across repos</h3>
-<p>The same rule often gets saved separately in several of a team’s repos. Ask for it, and it compares your rules with the other repos in the same team folder and groups the ones that mean the same thing, however they’re worded. Rules on the same topic that ask for different things, such as hooks versus a services folder, stay apart.</p>
+<p>The same rule often gets saved separately in several of an owner’s repos. Ask for it, and it compares your rules with the other repos in the same owner’s folder and groups the ones that mean the same thing, however they’re worded. Rules on the same topic that ask for different things, such as hooks versus a services folder, stay apart.</p>
 <pre tabindex="0"><code>/mr-feedback:rules which rules repeat across my projects?
 
 <b>Rules that repeat · 1</b>
@@ -187,7 +187,7 @@ Make Keep API calls in hooks one rule for all your <code>github.com/acme</code> 
 <tr><td><code>check</code></td><td>What to look for in a diff</td></tr>
 <tr><td><code>why</code></td><td>The reason behind it</td></tr>
 <tr><td><code>locked</code></td><td>Optional. Add <code>locked: true</code> yourself, or ask for it, and it won’t suggest dropping the rule.</td></tr></tbody></table>
-<h3>Team and repo rules</h3>
+<h3>Rules for one repo or all of them</h3>
 <p>A rule is saved for the repo unless you say it’s for all your repos under that owner. Both are used, and if two of them disagree, the one closer to the repo wins. A <a href="#shared">shared rule</a> beats both. To move a rule from one to the other, use <a href="#rules-command"><code>/mr-feedback:rules</code></a>.</p>
 <p>Both files are private to you, so teammates never see them. “Team” only ever means <a href="#shared">shared rules</a>. If you ask to move a rule “to the team”, it asks which you mean: your own rules for all those repos, or sharing it.</p>
 <h3 id="shared">Shared rules</h3>
@@ -205,7 +205,7 @@ Make Keep API calls in hooks one rule for all your <code>github.com/acme</code> 
 <li><b>Changing them:</b> edit or delete a rule’s file in a PR, like any other change. Renaming a file changes the rule’s id. If he does the rename, your own link and mute move with it, but teammates’ don’t. When it checks someone else’s PR, it reads the shared rules from the base branch, so a PR that removes or loosens a rule is still checked against it.</li>
 </ul>
 <h3>Clearing out old rules</h3>
-<p>At the end of a round, it may suggest retiring rules you’ve ignored at least three times and as often as reviewers raised them, or proposed ones nobody has raised for three months and <code>check</code> hasn’t caught lately, unless they came up on two or more PRs. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
+<p>At the end of a round, it may suggest dropping rules you’ve ignored at least three times and as often as reviewers raised them: an approved one goes back to proposed, and a proposed one is retired. It may also suggest retiring proposed rules nobody has raised for three months and <code>check</code> hasn’t caught lately, unless they came up on two or more PRs. Retired rules move to a <code>## Retired</code> section with the date and reason. Nothing changes without your OK.</p></div></div>
     <div class="row" id="files"><h2>Files</h2><div class="doc"><p>Everything is plain Markdown in your home folder, outside your repos. The one exception is <a href="#shared">shared rules</a>, which live in the repo.</p>
 <pre tabindex="0"><code>~/mr-feedback/
   voice.md                       how you write
