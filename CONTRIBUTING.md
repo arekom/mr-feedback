@@ -60,11 +60,14 @@ Evals use your own Claude usage. Running only the scenarios your change touches,
 1. Run `scripts/check-plugin.sh`. It must print no problems.
 2. Run the evals your change touches.
 3. Add a line about your change to `CHANGELOG.md`, under a `## Unreleased` heading at the top (add the heading if it isn't there). Write it for users: what changes for them, not how.
-4. Don't change the version numbers. They're set when a release goes out.
+4. If your change affects what users see, update every page that describes it in the same PR: `README.md`, `plugins/mr-feedback/README.md`, the docs page (`docs/docs/index.html`) and the landing page (`docs/index.html`). If it changes what's read, saved or posted, update `docs/privacy.html` and `SECURITY.md` too. Search for the old wording, since the same thing is often described in several places.
+5. Don't change the version numbers. They're set when a release goes out.
 
 In the PR, say what you changed, why, and which evals you ran.
 
 ## Releases
+
+Before a release, compare each line under `## Unreleased` with the pages listed above and fix anything out of date.
 
 The maintainer bundles merged changes into a release, sets the version in both manifests and the changelog, and submits it to Claude's plugin directory. The directory reviews each version, so a merged change can take a day or two to reach users.
 
