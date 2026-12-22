@@ -2,7 +2,7 @@
 
 What changed in each version of Mr. Feedback. The newest is at the top.
 
-## Unreleased
+## 0.21.2, 22 December 2026
 
 - Stacked PRs: when your branch is built on another branch with its own open PR, `check` now looks only at what your branch adds, even before you open its PR. It used to compare with the main branch and count the lower PR's problems too.
 
