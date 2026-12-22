@@ -89,7 +89,7 @@
     <div class="row" id="check"><h2><code>/mr-feedback:check</code></h2><div class="doc"><p class="lead">Run it before you open a PR. It compares your changes with the rules you’ve saved.</p>
 <div class="cmd"><code>/mr-feedback:check</code><button class="copy" type="button">Copy</button></div>
 <h3>What it looks at</h3>
-<p>Everything the branch adds or changes compared with its base: commits, staged and unstaged changes, and new files. It doesn’t report lines you didn’t touch. The base is your PR’s target if there is one, otherwise the default branch. You can ask for something narrower in plain words:</p>
+<p>Everything the branch adds or changes compared with its base: commits, staged and unstaged changes, and new files. It doesn’t report lines you didn’t touch. The base is your PR’s target if there is one. With stacked PRs, before you open yours, it’s the branch below if that one has an open PR. Otherwise it’s the default branch. You can ask for something narrower in plain words:</p>
 <pre tabindex="0"><code>/mr-feedback:check only the staged changes
 /mr-feedback:check src/checkout
 /mr-feedback:check against release/2.4</code></pre>
