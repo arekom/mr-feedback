@@ -8,4 +8,5 @@ trap 'rm -rf "$tmp"' EXIT
 cp -R "$root/plugins/mr-feedback" "$tmp/mr-feedback"
 cp -R "$root/evals" "$tmp/mr-feedback/evals"
 # The default judge gave different verdicts on near-identical answers, so use a stronger one.
-claude plugin eval "$tmp/mr-feedback" --judge-model sonnet "$@"
+# Pinned: Sonnet 5.5 failed correct answers that 5.6 passed, and both caught the wrong ones.
+claude plugin eval "$tmp/mr-feedback" --judge-model claude-sonnet-5-6 "$@"
